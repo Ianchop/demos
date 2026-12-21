@@ -283,12 +283,29 @@
   /* ---------- pasos ---------- */
   .pasos{background:var(--crema);padding:110px 0 10px;text-align:center}
   .pasos h2{font-size:clamp(1.7rem,3.3vw,2.7rem);margin-bottom:50px}
-  .pasos ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:40px;counter-reset:x}
-  .pasos li{background:var(--blanco);border-radius:14px;padding:34px 26px 30px}
-  .pasos li span{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--azul);color:var(--manteca);font-family:var(--serif);font-size:1.3rem;margin-bottom:14px}
-  .pasos li h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin-bottom:6px}
+  /* pasos: línea de tiempo que se completa con el scroll */
+  .pasos ol{list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:44px}
+  .pasos .riel{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:3px;background:rgba(0,61,28,.14);overflow:hidden}
+  .pasos .riel::after{content:"";position:absolute;inset:0;background:var(--azul);transform:scaleX(var(--p,0));transform-origin:left}
+  .pasos li{position:relative;display:flex;flex-direction:column;align-items:center}
+  .pasos .num{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--crema);border:2px solid rgba(0,61,28,.25);color:rgba(0,61,28,.5);font-family:var(--serif);font-size:1.35rem;transition:background .4s,color .4s,border-color .4s}
+  .pasos .caja{margin-top:22px;width:100%;background:var(--blanco);border-radius:14px;padding:28px 24px 26px;opacity:.5;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .6s}
+  .pasos h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .pasos .ico{width:26px;height:26px;flex:none;color:var(--azul)}
+  .pasos .ico *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s .25s var(--ease)}
   .pasos li p{font-size:.95rem;max-width:30ch;margin-inline:auto}
-  @media (max-width:800px){.pasos ol{grid-template-columns:1fr}}
+  .pasos li.hecho .num{background:var(--azul);border-color:var(--azul);color:var(--manteca);animation:pop .55s var(--ease)}
+  .pasos li.hecho .caja{opacity:1;transform:none;box-shadow:0 16px 34px -22px rgba(0,42,19,.45)}
+  .pasos li.hecho .ico *{stroke-dashoffset:0}
+  @keyframes pop{40%{transform:scale(1.22)}}
+  @media (max-width:800px){
+    .pasos ol{grid-template-columns:1fr;gap:16px;max-width:520px;margin-inline:auto;text-align:left}
+    .pasos .riel::after{transform:scaleY(var(--p,0));transform-origin:top}
+    .pasos li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+    .pasos .caja{margin-top:0;padding:18px 20px;transform:translateX(16px)}
+    .pasos h3{justify-content:flex-start;font-size:1.25rem}
+    .pasos li p{margin-inline:0}
+  }
 
   /* ---------- cintas en movimiento ---------- */
   .cinta{background:var(--crema);padding:70px 0 20px;overflow:hidden;position:relative}
@@ -395,6 +412,7 @@
   .revela.visto img,.revela.visto video{transform:none}
   @media (prefers-reduced-motion:reduce){
     .aparece,.revela,.revela img,.revela video{opacity:1;transform:none;clip-path:none;transition:none}
+    .pasos .caja,.pasos .ico *{transition:none}
     .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
@@ -576,10 +594,11 @@
   <section class="pasos">
     <div class="ancho">
       <h2 class="titulo aparece">Encargar es fácil</h2>
-      <ol>
-        <li class="aparece"><span>1</span><h3>Escribinos</h3><p>Mandanos un WhatsApp al <b>2983 50-5050</b> con lo que necesitás.</p></li>
-        <li class="aparece"><span>2</span><h3>Elegí el día</h3><p>Contanos para cuándo y para cuántos, así lo preparamos a tiempo.</p></li>
-        <li class="aparece"><span>3</span><h3>Pasá a retirarlo</h3><p>Lo buscás por Lavalle 52, listo y recién hecho. No hacemos envíos.</p></li>
+      <ol class="linea">
+        <i class="riel" aria-hidden="true"></i>
+        <li><span class="num">1</span><div class="caja"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H9l-5 4z"/><path pathLength="1" d="M8 10h8"/></svg>Escribinos</h3><p>Mandanos un WhatsApp al <b>2983 50-5050</b> con lo que necesitás.</p></div></li>
+        <li><span class="num">2</span><div class="caja"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="4" y="5" width="16" height="15" rx="2"/><path pathLength="1" d="M4 10h16M9 3v4M15 3v4"/></svg>Elegí el día</h3><p>Contanos para cuándo y para cuántos, así lo preparamos a tiempo.</p></div></li>
+        <li><span class="num">3</span><div class="caja"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 8h14l-1 12H6z"/><path pathLength="1" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Pasá a retirarlo</h3><p>Lo buscás por Lavalle 52, listo y recién hecho. No hacemos envíos.</p></div></li>
       </ol>
       <a class="btn btn-azul" data-wa href="#">Empezar mi encargo</a>
     </div>
@@ -785,6 +804,27 @@
   }
   addEventListener('scroll', function(){ if (!pend){ pend = true; requestAnimationFrame(cuadro); } }, {passive:true});
   addEventListener('resize', cuadro); cuadro();
+
+  // pasos: el riel se llena con el scroll y cada paso se "enciende" al llegar
+  var linea = document.querySelector('.pasos .linea'), riel = linea.querySelector('.riel'),
+      nums = [].slice.call(linea.querySelectorAll('.num')), vertical = matchMedia('(max-width:800px)');
+  function pasos(){
+    var o = linea.getBoundingClientRect(), a = nums[0].getBoundingClientRect(), b = nums[nums.length - 1].getBoundingClientRect(), vh = innerHeight, raw;
+    if (vertical.matches){
+      var y0 = a.top + a.height / 2, y1 = b.top + b.height / 2;
+      riel.style.cssText = 'left:' + (a.left - o.left + a.width / 2 - 1.5) + 'px;top:' + (y0 - o.top) + 'px;width:3px;height:' + (y1 - y0) + 'px';
+      raw = (vh * .62 - y0) / (y1 - y0);
+    } else {
+      var x0 = a.left + a.width / 2, x1 = b.left + b.width / 2;
+      riel.style.cssText = 'top:' + (a.top - o.top + a.height / 2 - 1.5) + 'px;left:' + (x0 - o.left) + 'px;height:3px;width:' + (x1 - x0) + 'px';
+      raw = (vh * .78 - a.top) / (vh * .3);
+    }
+    if (quieto) raw = 1;
+    riel.style.setProperty('--p', Math.max(0, Math.min(1, raw)).toFixed(3));
+    nums.forEach(function(n, i){ n.parentNode.classList.toggle('hecho', raw >= i / (nums.length - 1) - .02); });
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(pasos); }, {passive:true});
+  addEventListener('resize', pasos); pasos();
 
   // cintas: andan solas y aceleran cuando la persona baja o sube la página
   var pistas = [].slice.call(document.querySelectorAll('.cinta-pista')), cinta = document.querySelector('.cinta'), cintaVisible = false;
