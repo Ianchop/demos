@@ -59,7 +59,7 @@ Buscá y reemplazá en `index.html` (con Cmd+F en el editor):
 - **Teléfono:** "43-3530" y el `tel:+54…`.
 - **Horario escrito:** "Lun a Sáb / 7 a 14 y 16 a 20:30" (arriba del mapa, tarjeta del local, pilares y pie). Un día cerrado en `HOR` se pone como `[]`.
 - **Opiniones de Google:** la nota y la cantidad ("4,2" y "94 opiniones") están escritas a mano en la sección opiniones (y `--llenas:84%` = nota ÷ 5). El botón usa `var RESENAS` (link de la ficha de Maps).
-- **Facebook o Instagram:** la dirección de `facebook.com/...`.
+- **Facebook o Instagram:** la dirección de `instagram.com/...` (el @ de "Seguinos", el ícono y las fotos de la galería) y la de `facebook.com/...`.
 - **Productos:** los 6 bloques `<div class="slide">`. Cada uno tiene:
   - el nombre grande;
   - la foto;
