@@ -200,9 +200,24 @@
   @media (max-width:700px){.tira{grid-template-columns:1fr 1fr 1fr;height:30vh}}
 
   /* ---------- banda de fotos ---------- */
-  .banda{display:grid;grid-template-columns:repeat(3,1fr);height:min(52vh,480px);overflow:hidden}
-  .banda .foto img{height:calc(100% + 90px);margin-top:-45px;transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
-  @media (max-width:700px){.banda{grid-template-columns:1fr;height:46vh}.banda .foto:not(:nth-child(2)){display:none}}
+  /* franja de fotos: carrusel fijo; la sección de abajo sube por encima como un telón */
+  .telon{position:relative}
+  .banda{position:sticky;top:0;z-index:0;height:min(86vh,760px);overflow:hidden;background:var(--azul);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .banda-fotos{position:absolute;inset:0}
+  .bf{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s var(--ease)}
+  .bf img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.2s var(--ease);pointer-events:none}
+  .bf.activa{opacity:1;z-index:1}
+  .bf.activa img{transform:scale(1);transition:transform 6.5s linear}
+  .bf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,25,12,0) 50%,rgba(0,25,12,.65))}
+  .bf figcaption{position:absolute;z-index:1;left:0;right:0;bottom:92px;text-align:center;padding:0 24px;font-family:var(--titulo);text-transform:uppercase;color:var(--crema);font-size:clamp(1.5rem,4vw,3rem);line-height:1.05;opacity:0;transform:translateY(24px);transition:opacity .7s .35s var(--ease),transform .9s .35s var(--ease)}
+  .bf.activa figcaption{opacity:1;transform:none}
+  .banda-puntos{position:absolute;z-index:2;left:0;right:0;bottom:56px;margin:0;display:flex;justify-content:center;gap:8px}
+  .banda-puntos button{background:rgba(238,235,225,.4)}
+  .banda-puntos button.activa{position:relative;overflow:hidden;width:34px;background:rgba(238,235,225,.4)}
+  .banda-puntos button.activa::after{content:"";position:absolute;inset:0;background:var(--manteca);transform-origin:left}
+  .banda-puntos.auto button.activa::after{animation:llenar 5s linear both}
+  .telon .productos{position:relative;z-index:1;background:var(--blanco);border-radius:28px 28px 0 0;margin-top:-28px;box-shadow:0 -24px 40px -10px rgba(0,25,12,.35)}
+  @media (max-width:700px){.banda{height:78vh}.bf figcaption{bottom:84px}.banda-puntos{bottom:50px}}
 
   /* ---------- productos (carrusel) ---------- */
   .productos{padding:100px 0 70px;text-align:center;overflow:hidden}
@@ -462,6 +477,7 @@
     .pilar svg *{stroke-dashoffset:0;transition:none}
     .pilar svg,.pilar .aguja{animation:none!important}
     .estrellas .llenas{width:92%;transition:none}
+    .bf img,.bf.activa img{transform:none;transition:none}
     .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
@@ -560,11 +576,16 @@
     <div class="puntos-pilares pastillas" id="puntos-pilares"></div>
   </section>
 
-  <div class="banda" data-parallax="45" aria-hidden="true">
-    <div class="foto"><img src="fotos/torta-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="fotos/pandulce-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-    <div class="foto"><img src="fotos/facturas.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-  </div>
+  <div class="telon">
+    <div class="banda" role="region" aria-roledescription="carrusel" aria-label="Fotos de nuestros productos">
+      <div class="banda-fotos">
+        <figure class="bf activa"><img src="fotos/pandulce-chocolate.jpg" alt="Pan dulce de chocolate" onerror="this.remove()"><figcaption>Pan dulce 2026</figcaption></figure>
+        <figure class="bf"><img src="fotos/facturas.jpg" alt="Facturas" loading="lazy" onerror="this.remove()"><figcaption>Facturas del día</figcaption></figure>
+        <figure class="bf"><img src="fotos/torta-chocolate.jpg" alt="Torta de chocolate" loading="lazy" onerror="this.remove()"><figcaption>Tortas por encargo</figcaption></figure>
+        <figure class="bf"><img src="fotos/medialunas.jpg" alt="Medialunas de manteca" loading="lazy" onerror="this.remove()"><figcaption>Medialunas de manteca</figcaption></figure>
+      </div>
+      <div class="banda-puntos pastillas"></div>
+    </div>
 
 
   <section class="productos" id="productos">
@@ -616,6 +637,7 @@
       <a class="btn btn-azul" data-wa href="#">Encargá por WhatsApp</a>
     </div>
   </section>
+  </div>
 
   <section class="tarjetas" id="encargos">
     <div class="ancho">
@@ -894,6 +916,25 @@
   }
   addEventListener('scroll', function(){ if (!pend){ pend = true; requestAnimationFrame(cuadro); } }, {passive:true});
   addEventListener('resize', cuadro); cuadro();
+
+  // franja de fotos: pasan solas cada 5 s, se pueden deslizar o elegir con los puntos
+  var banda = document.querySelector('.banda'), bfs = [].slice.call(banda.querySelectorAll('.bf')), bp = banda.querySelector('.banda-puntos'), bi = 0, bt, bVisible = false;
+  bfs.forEach(function(f, k){ var b = document.createElement('button'); b.setAttribute('aria-label', 'Ver foto ' + (k + 1)); b.onclick = function(){ irFoto(k); }; bp.appendChild(b); });
+  function irFoto(n){
+    bi = (n + bfs.length) % bfs.length;
+    bfs.forEach(function(f, k){ f.classList.toggle('activa', k === bi); });
+    [].slice.call(bp.children).forEach(function(b, k){ b.classList.toggle('activa', k === bi); });
+    clearTimeout(bt);
+    var auto = bVisible && !quieto;
+    bp.classList.remove('auto'); void bp.offsetWidth; bp.classList.toggle('auto', auto);
+    if (auto) bt = setTimeout(function(){ irFoto(bi + 1); }, 5000);
+  }
+  new IntersectionObserver(function(es){ bVisible = es[0].isIntersecting; irFoto(bi); }, {threshold:.3}).observe(banda);
+  var bx = null;
+  banda.addEventListener('pointerdown', function(e){ bx = e.clientX; });
+  banda.addEventListener('pointerup', function(e){ if (bx === null) return; var dx = e.clientX - bx; bx = null; if (Math.abs(dx) > 40) irFoto(bi + (dx < 0 ? 1 : -1)); });
+  banda.addEventListener('pointercancel', function(){ bx = null; });
+  irFoto(0);
 
   // pasos: el riel se llena con el scroll y cada paso se "enciende" al llegar
   var linea = document.querySelector('.pasos .linea'), riel = linea.querySelector('.riel'),
