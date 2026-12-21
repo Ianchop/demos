@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La carta · Montecristo</title>
+<meta name="description" content="La carta de Montecristo, Av. Belgrano 638, Tres Arroyos: parrilla, milanesas, pastas, pescados y mariscos, platos de la casa y postres.">
+<meta name="theme-color" content="#1d1714">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script>
+  // modo noche guardado (en el salón hay poca luz): se aplica antes de pintar
+  try { if (localStorage.getItem('mc-carta-modo') === 'noche') document.documentElement.classList.add('noche'); } catch(e){}
+</script>
+<style>
+  :root{
+    --carbon:#1d1714; --mantel:#f1e3b8; --mostaza:#d9a93a; --baldosa:#b4532a;
+    --bg:#faf6ec; --bg-2:#f2ead8; --ink:#1d1714; --muted:#7b6f63; --line:#e3d9c6;
+    --accent:#1d1714; --accent-ink:#faf6ec;
+    --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --script:"Pinyon Script",cursive;
+    --suave:cubic-bezier(.22,1,.36,1); --pad:clamp(18px,4vw,32px);
+  }
+  html.noche{ --bg:#1d1714; --bg-2:#2a211b; --ink:#f1e3b8; --muted:#b39c7d; --line:rgba(241,227,184,.14); --accent:#f1e3b8; --accent-ink:#1d1714; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+  body{ background:var(--bg); color:var(--ink); font:400 15px/1.5 var(--sans); -webkit-font-smoothing:antialiased; transition:background .4s,color .4s; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  img{ display:block; max-width:100%; }
+  :focus-visible{ outline:2px solid var(--mostaza); outline-offset:3px; }
+  .eyebrow{ font:500 11px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .envase{ max-width:760px; margin:0 auto; padding:0 var(--pad); }
+
+  /* ---------- Cabecera ---------- */
+  .cabeza{ position:relative; color:var(--mantel); background:#120d0a; overflow:hidden; }
+  .cabeza img.fondo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; transform:scale(1.05); }
+  .cabeza::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(29,23,20,.55),rgba(29,23,20,.35) 45%,rgba(29,23,20,.92)); }
+  .cabeza .envase{ position:relative; z-index:1; padding-top:18px; padding-bottom:30px; }
+  .barra-sup{ display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:13px; }
+  .barra-sup a:hover{ opacity:.7; }
+  .modo{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid rgba(241,227,184,.35); border-radius:999px; font-size:12px; }
+  .modo svg{ width:15px; height:15px; }
+  .nombre{ font:400 40px/.9 var(--script); margin-top:clamp(44px,9vw,80px); }
+  .cabeza h1{ font:400 clamp(76px,21vw,168px)/.86 var(--serif); letter-spacing:-.02em; }
+  .cabeza h1 em{ font-style:italic; }
+  .cabeza .bajada{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-top:18px; font-size:13px; color:rgba(241,227,184,.85); }
+  .vivo{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+  .vivo i{ width:7px; height:7px; border-radius:50%; background:#a8a29a; }
+  .vivo.abierto i{ background:#5fcf6a; animation:late 2s infinite; }
+  @keyframes late{ 0%{ box-shadow:0 0 0 0 rgba(95,207,106,.6); } 70%,100%{ box-shadow:0 0 0 7px rgba(95,207,106,0); } }
+
+  /* ---------- Barra fija: buscador y secciones ---------- */
+  .fija{ position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--line); transition:background .4s; }
+  .fija .envase{ display:flex; align-items:center; gap:10px; padding-top:10px; padding-bottom:10px; }
+  .lupa{ flex:none; width:40px; height:40px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; }
+  .lupa svg{ width:17px; height:17px; }
+  .secs{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; scroll-behavior:smooth; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); padding-right:30px; }
+  .secs::-webkit-scrollbar{ display:none; }
+  .sec-chip{ flex:none; padding:10px 14px; border-radius:999px; font:500 13px/1 var(--sans); color:var(--muted); transition:background .3s,color .3s; }
+  .sec-chip.activa{ background:var(--accent); color:var(--accent-ink); }
+  .buscador{ display:none; flex:1; align-items:center; gap:8px; }
+  .buscando .buscador{ display:flex; }
+  .buscando .secs,.buscando .mozo-btn{ display:none; }
+  .buscador input{ flex:1; min-width:0; height:40px; border:0; border-bottom:1px solid var(--ink); background:transparent; color:var(--ink); font:400 22px/1 var(--serif); outline:none; }
+  .buscador input::placeholder{ color:var(--muted); }
+  .buscador button{ font-size:13px; color:var(--muted); padding:8px; }
+
+  /* ---------- Los más pedidos ---------- */
+  .top{ padding:30px 0 8px; }
+  .top h2{ font:400 30px/1 var(--serif); margin:8px 0 16px; }
+  .top h2 em{ font-style:italic; }
+  .carrusel{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--pad) 6px; margin:0 calc(-1 * var(--pad)); }
+  .carrusel::-webkit-scrollbar{ display:none; }
+  .tarj{ flex:none; position:relative; width:min(58vw,220px); aspect-ratio:3/4; border-radius:18px; overflow:hidden; scroll-snap-align:start; text-align:left; color:#fff; background:var(--bg-2); }
+  .tarj img{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--suave); }
+  .tarj:hover img{ transform:scale(1.05); }
+  .tarj::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72)); }
+  .tarj span{ position:absolute; z-index:1; left:14px; right:14px; bottom:12px; font:400 22px/1.05 var(--serif); }
+  .tarj small{ display:block; font:500 10px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; opacity:.8; margin-bottom:6px; }
+
+  /* ---------- Secciones y platos ---------- */
+  .seccion{ padding-top:36px; scroll-margin-top:70px; }
+  .seccion h2{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; font:400 44px/1 var(--serif); letter-spacing:-.01em; padding-bottom:10px; border-bottom:1px solid var(--ink); }
+  .seccion h2 small{ font:500 11px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .seccion[hidden],.plato[hidden]{ display:none; }
+  .plato{ width:100%; display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); text-align:left; transition:background .25s; }
+  .plato:hover{ background:linear-gradient(90deg,transparent,var(--bg-2) 20%,var(--bg-2) 80%,transparent); }
+  .plato .n{ display:block; font:400 23px/1.15 var(--serif); }
+  .plato .d{ display:block; color:var(--muted); font-size:14px; margin-top:3px; }
+  .plato .pr{ display:block; margin-top:6px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .plato .mini{ width:76px; height:76px; border-radius:50%; background:var(--bg-2); position:relative; }
+  .plato .mini img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .plato .cuenta{ position:absolute; top:0; right:0; min-width:24px; height:24px; padding:0 6px; border-radius:999px; background:var(--mostaza); color:#1d1714; font:600 12px/24px var(--sans); text-align:center; }
+  .plato .sin-foto{ width:40px; height:40px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; position:relative; }
+  .plato .sin-foto svg{ width:16px; height:16px; }
+  .plato .sin-foto .cuenta{ top:-8px; right:-8px; }
+  .nada{ padding:40px 0; color:var(--muted); font:italic 400 24px/1.3 var(--serif); }
+  .nada[hidden]{ display:none; }
+
+  /* ---------- Pie ---------- */
+  .pie{ margin-top:56px; padding:44px 0 130px; background:var(--carbon); color:var(--mantel); }
+  html.noche .pie{ border-top:1px solid var(--line); background:#15100d; }
+  .pie .eyebrow{ color:#b39c7d; }
+  .pie-grilla{ display:grid; grid-template-columns:1fr 1fr; gap:28px var(--pad); }
+  .pie p.g{ font:400 22px/1.2 var(--serif); margin-top:8px; }
+  .pie a.flecha::after{ content:" →"; }
+  .pie a{ text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .pie .base{ margin-top:36px; padding-top:16px; border-top:1px solid rgba(241,227,184,.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:#b39c7d; }
+
+  /* ---------- Barra "Mi pedido" ---------- */
+  .mi-pedido{ position:fixed; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%,140%); width:min(calc(100% - 2 * var(--pad)),520px); display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px 14px 20px; border-radius:999px; background:var(--carbon); color:var(--mantel); box-shadow:0 12px 36px rgba(0,0,0,.3); transition:transform .5s var(--suave); }
+  html.noche .mi-pedido{ background:var(--mantel); color:var(--carbon); }
+  .mi-pedido.ve{ transform:translate(-50%,0); }
+  .mi-pedido b{ font:400 22px/1 var(--serif); }
+  .mi-pedido span.ver{ padding:9px 14px; border-radius:999px; background:var(--mostaza); color:#1d1714; font-weight:600; font-size:13px; }
+  .mi-pedido.salto{ animation:salto .45s var(--suave); }
+  @keyframes salto{ 40%{ transform:translate(-50%,-8px) scale(1.03); } }
+
+  /* ---------- Hojas (plato y pedido) ---------- */
+  dialog{ border:0; padding:0; background:var(--bg); color:var(--ink); width:100%; max-width:560px; max-height:92vh; margin:auto auto 0; border-radius:22px 22px 0 0; overflow:auto; }
+  dialog::backdrop{ background:rgba(20,14,10,.55); backdrop-filter:blur(3px); }
+  dialog[open]{ animation:sube .45s var(--suave); }
+  @keyframes sube{ from{ transform:translateY(40%); opacity:0; } }
+  @media (min-width:700px){ dialog{ margin:auto; border-radius:22px; } }
+  .hoja-foto{ aspect-ratio:4/3; background:var(--bg-2); }
+  .hoja-foto img{ width:100%; height:100%; object-fit:cover; }
+  .hoja-foto[hidden]{ display:none; }
+  .hoja-cuerpo{ padding:22px var(--pad) calc(24px + env(safe-area-inset-bottom)); }
+  .cerrar{ position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; border-radius:50%; background:rgba(29,23,20,.65); color:#fff; font-size:22px; line-height:1; }
+  .hoja-cuerpo h3{ font:400 38px/1 var(--serif); margin:8px 0 8px; }
+  .hoja-cuerpo p.d{ color:var(--muted); }
+  .hoja-cuerpo .pr{ margin-top:10px; font-weight:600; }
+  .acciones{ display:flex; align-items:center; gap:14px; margin-top:22px; }
+  .contador{ display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:999px; padding:4px; }
+  .contador button{ width:38px; height:38px; border-radius:50%; font-size:20px; }
+  .contador button:hover{ background:var(--bg-2); }
+  .contador output{ min-width:28px; text-align:center; font:400 24px/1 var(--serif); }
+  .btn{ flex:1; display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:16px 20px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:14px; text-align:center; }
+  .btn svg{ width:18px; height:18px; fill:currentColor; }
+  .btn.borde{ background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  .lista-pedido li{ display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .lista-pedido .n{ font:400 21px/1.15 var(--serif); }
+  .lista-pedido .contador{ padding:2px; }
+  .lista-pedido .contador button{ width:32px; height:32px; font-size:17px; }
+  .nota-mozo{ margin:18px 0 4px; padding:14px 16px; border-radius:14px; background:var(--bg-2); font-size:14px; }
+  .botones{ display:grid; gap:10px; margin-top:16px; }
+  .tipo{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; margin:6px 0 18px; border-radius:999px; background:var(--bg-2); }
+  .tipo button{ padding:11px 10px; border-radius:999px; font-weight:500; font-size:13px; color:var(--muted); transition:background .3s,color .3s; }
+  .tipo button[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); }
+  .campo{ display:grid; gap:6px; margin-top:14px; }
+  .campo span{ font:500 11px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .campo input,.campo textarea{ width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:transparent; color:var(--ink); font:400 16px/1.35 var(--sans); outline:none; resize:vertical; }
+  .campo input:focus,.campo textarea:focus{ border-color:var(--ink); }
+  .campo input.mesa-num{ width:7.5em; font:400 30px/1 var(--serif); padding:8px 14px; }
+  .campo.falta input{ border-color:var(--baldosa); animation:tiembla .35s; }
+  .campo .error{ color:var(--baldosa); font-size:13px; }
+  .campo .error[hidden]{ display:none; }
+  @keyframes tiembla{ 25%{ transform:translateX(-5px); } 75%{ transform:translateX(5px); } }
+  .solo[hidden]{ display:none; }
+  .enviado{ margin-top:16px; padding:14px 16px; border-radius:14px; border:1px dashed var(--ink); font-size:14px; }
+  .enviado[hidden]{ display:none; }
+  .enviado button{ margin-top:8px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  .mesa-pill{ display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; background:var(--mostaza); color:#1d1714; font-weight:600; font-size:12px; white-space:nowrap; }
+  .mesa-pill[hidden]{ display:none; }
+  .mozo-btn{ flex:none; height:40px; display:inline-flex; align-items:center; gap:7px; padding:0 14px 0 12px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:13px; }
+  .mozo-btn svg,.mozo-op svg{ width:17px; height:17px; }
+  .mozo-ops{ display:grid; gap:10px; margin-top:18px; }
+  .mozo-op{ display:flex; align-items:center; gap:14px; width:100%; padding:16px 18px; border:1px solid var(--line); border-radius:16px; text-align:left; transition:border-color .2s,background .2s; }
+  .mozo-op:hover{ border-color:var(--ink); background:var(--bg-2); }
+  .mozo-op b{ display:block; font:400 22px/1.1 var(--serif); }
+  .mozo-op small{ color:var(--muted); font-size:13px; }
+  .vaciar{ margin-top:12px; font-size:13px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+
+  @media (min-width:900px){
+    .tarj{ width:210px; }
+  }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.82.83-3-.2-.31a8.2 8.2 0 1 1 7 3.82Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1.01 2.56 11 11 0 0 0 4.2 3.7c1.56.68 2.18.73 2.96.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="cabeza">
+  <img class="fondo" src="fotos/salon-2.jpg" alt="">
+  <div class="envase">
+    <div class="barra-sup">
+      <a href="index.html">← Montecristo</a>
+      <button class="modo" id="modo" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span>Modo noche</span>
+      </button>
+    </div>
+    <p class="nombre">Montecristo</p>
+    <h1>La <em>carta</em></h1>
+    <div class="bajada"><span>Tocá un plato para verlo y anotalo en tu pedido.</span><span style="display:grid;justify-items:end;gap:8px"><span class="mesa-pill" id="mesa-pill" hidden></span><span class="vivo" id="estado"><i></i><span>Horario</span></span></span></div>
+  </div>
+</header>
+
+<div class="fija" id="fija">
+  <div class="envase">
+    <button class="lupa" id="lupa" aria-label="Buscar un plato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <nav class="secs" id="secs" aria-label="Secciones de la carta"></nav>
+    <button class="mozo-btn" id="mozo-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4"/></svg>Mozo</button>
+    <div class="buscador"><input id="busca" type="search" placeholder="¿Qué tenés ganas de comer?" aria-label="Buscar un plato" autocomplete="off"><button id="no-busca">Cerrar</button></div>
+  </div>
+</div>
+
+<main class="envase">
+  <section class="top" id="top">
+    <p class="eyebrow">Los más pedidos</p>
+    <h2>Para no <em>dudar</em></h2>
+    <div class="carrusel" id="carrusel"></div>
+  </section>
+  <div id="secciones"></div>
+  <p class="nada" id="nada" hidden>No encontramos ese plato. Preguntale al mozo, seguro hay algo parecido.</p>
+</main>
+
+<footer class="pie">
+  <div class="envase">
+    <div class="pie-grilla">
+      <div><p class="eyebrow">Dirección</p><p class="g">Av. Belgrano 638<br>Tres Arroyos</p></div>
+      <div><p class="eyebrow">Horario</p><p class="g" id="horario">Martes a domingo<br>11:30 a 15 y 20 a 00</p></div>
+      <div><p class="eyebrow">Para llevar o delivery</p><p class="g"><a data-wa href="#">2983 55-1513</a></p></div>
+      <div><p class="eyebrow">Seguinos</p><p class="g"><a href="https://www.instagram.com/montecristoresto/" target="_blank" rel="noopener">@montecristoresto</a></p></div>
+    </div>
+    <p style="margin-top:28px"><a class="flecha" href="index.html">Volver a la página de Montecristo</a></p>
+    <div class="base"><span>© 2026 Montecristo · Restaurante familiar</span><span>Página hecha por <a href="https://www.instagram.com/psocikian/" target="_blank" rel="noopener">Ian</a></span></div>
+  </div>
+</footer>
+
+<button class="mi-pedido" id="barra-pedido" aria-haspopup="dialog"><span><span class="eyebrow" style="color:inherit;opacity:.7">Mi pedido</span><br><b id="barra-txt">0 platos</b></span><span class="ver">Ver</span></button>
+
+<dialog id="hoja-plato" aria-labelledby="hp-n">
+  <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+  <div class="hoja-foto" id="hp-foto"><img alt=""></div>
+  <div class="hoja-cuerpo">
+    <p class="eyebrow" id="hp-sec"></p>
+    <h3 id="hp-n"></h3>
+    <p class="d" id="hp-d"></p>
+    <p class="pr" id="hp-pr"></p>
+    <div class="acciones">
+      <div class="contador"><button type="button" id="hp-menos" aria-label="Uno menos">−</button><output id="hp-cant">1</output><button type="button" id="hp-mas" aria-label="Uno más">+</button></div>
+      <button class="btn" id="hp-anotar">Anotar en mi pedido</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="hoja-pedido" aria-labelledby="pd-t">
+  <div class="hoja-cuerpo" style="position:relative">
+    <button class="cerrar" data-cerrar aria-label="Cerrar" style="background:var(--bg-2);color:var(--ink)">×</button>
+    <p class="eyebrow">Montecristo</p>
+    <h3 id="pd-t">Mi pedido</h3>
+    <ul class="lista-pedido" id="pd-lista"></ul>
+    <div class="tipo" role="group" aria-label="Dónde vas a comer" style="margin-top:18px">
+      <button type="button" data-tipo="mesa" aria-pressed="true">Estoy en el salón</button>
+      <button type="button" data-tipo="llevar" aria-pressed="false">Para llevar o delivery</button>
+    </div>
+    <p class="solo nota-mozo" data-solo="mesa"><b>¿Estás en el salón?</b> Mostrale esta lista al mozo cuando venga a la mesa.</p>
+    <div class="solo" data-solo="llevar" hidden>
+      <label class="campo"><span>A nombre de</span><input id="pd-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></label>
+      <label class="campo"><span>Dirección (si es delivery)</span><input id="pd-dir" type="text" autocomplete="street-address" placeholder="Calle y número, o “retiro en el local”"></label>
+    </div>
+    <div class="botones">
+      <a class="btn solo" data-solo="llevar" hidden id="pd-enviar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Pedir por WhatsApp</span></a>
+      <button class="btn borde" data-cerrar>Seguir mirando la carta</button>
+    </div>
+    <div class="enviado" id="pd-enviado" hidden><b>Se abrió WhatsApp con tu pedido.</b> Tocá <b>Enviar</b> y le llega al local. <br><button id="pd-listo">Ya lo mandé: vaciar la lista</button></div>
+    <button class="vaciar" id="pd-vaciar">Borrar la lista</button>
+  </div>
+</dialog>
+
+<dialog id="hoja-mozo" aria-labelledby="mz-t">
+  <div class="hoja-cuerpo" style="position:relative">
+    <button class="cerrar" data-cerrar aria-label="Cerrar" style="background:var(--bg-2);color:var(--ink)">×</button>
+    <p class="eyebrow">Montecristo</p>
+    <h3 id="mz-t">Llamar al mozo</h3>
+    <label class="campo" id="mz-mesa-campo"><span>Número de mesa</span><input class="mesa-num" id="mz-mesa" type="number" inputmode="numeric" min="1" max="99" placeholder="—"><em class="error" hidden>Poné el número de tu mesa (está en el QR o en la mesa).</em></label>
+    <div class="mozo-ops">
+      <button class="mozo-op" data-pide="Que se acerque el mozo a la mesa, por favor."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 9.5V4a1.5 1.5 0 0 1 3 0v6M13 9.5V5a1.5 1.5 0 0 1 3 0v6M16 10a1.5 1.5 0 0 1 3 0v3a8 8 0 0 1-8 8h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg><span><b>Que se acerque</b><small>Para pedir o consultar algo</small></span></button>
+      <button class="mozo-op" data-pide="¿Nos traen la cuenta, por favor?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2ZM9 8h6M9 12h6M9 16h3"/></svg><span><b>La cuenta</b><small>Cuando terminen de comer</small></span></button>
+      <button class="mozo-op" data-pide="¿Nos traen más pan y agua, por favor?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l-1 18H9ZM8.5 9h7"/></svg><span><b>Pan y agua</b><small>Para reponer en la mesa</small></span></button>
+    </div>
+    <div class="enviado" id="mz-enviado" hidden><b>Se abrió WhatsApp.</b> Tocá <b>Enviar</b> y le llega al mozo.</div>
+  </div>
+</dialog>
+
+<script src="carta.js"></script>
+<script>
+(function(){
+  // ===== DATOS DEL NEGOCIO (los mismos que en index.html) =====
+  var NEGOCIO = 'Montecristo', tel = '5492983551513';
+  var telMozo = tel;   // WhatsApp que recibe los pedidos de las mesas y los llamados (puede ser el celu del salón o de la caja)
+  // El QR de cada mesa lleva su número: carta.html?mesa=5
+  var M = function(h){ return Math.round(h * 60); }, T = function(a, b){ return [M(a), M(b)]; };
+  var HOR = [0,1,2,3,4,5,6].map(function(d){ return d === 1 ? [] : [T(11.5,15), T(20,24)]; });  // 0 = domingo; lunes cerrado
+  // ===========================================
+
+  var $ = function(s){ return document.querySelector(s); }, $$ = function(s, c){ return [].slice.call((c || document).querySelectorAll(s)); };
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var plata = function(v){ return v === '' || v == null ? '' : '$ ' + Number(v).toLocaleString('es-AR'); };
+  var sinTilde = function(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  function wa(msg){ return 'https://wa.me/' + tel + '?text=' + encodeURIComponent('¡Hola ' + NEGOCIO + '! ' + msg); }
+  $$('[data-wa]').forEach(function(a){ a.href = wa('Quería hacer un pedido para llevar: '); a.target = '_blank'; a.rel = 'noopener'; });
+
+  // ---------- Armar la carta ----------
+  var secs = $('#secs'), cont = $('#secciones'), car = $('#carrusel');
+  var mas = '<svg aria-hidden="true"><use href="#mas"/></svg>';
+  window.CARTA.forEach(function(p, i){ p.i = i; });
+  window.SECCIONES.forEach(function(s, k){
+    var platos = window.CARTA.filter(function(p){ return p.sec === s; }); if (!platos.length) return;
+    var id = 's-' + k;
+    var chip = document.createElement('a'); chip.className = 'sec-chip'; chip.href = '#' + id; chip.textContent = s; secs.appendChild(chip);
+    var sec = document.createElement('section'); sec.className = 'seccion'; sec.id = id;
+    sec.innerHTML = '<h2><span></span><small></small></h2>';
+    sec.querySelector('h2 span').textContent = s; sec.querySelector('h2 small').textContent = platos.length + (platos.length === 1 ? ' plato' : ' platos');
+    platos.forEach(function(p){
+      var b = document.createElement('button'); b.className = 'plato'; b.type = 'button'; b.dataset.i = p.i;
+      b.dataset.busca = sinTilde(p.n + ' ' + p.d + ' ' + p.sec);
+      b.innerHTML = '<span><span class="n"></span><span class="d"></span>' + (p.precio !== '' ? '<span class="pr"></span>' : '') + '</span>' +
+        (p.foto ? '<span class="mini"><img alt="" loading="lazy"><span class="cuenta" hidden></span></span>' : '<span class="sin-foto">' + mas + '<span class="cuenta" hidden></span></span>');
+      b.querySelector('.n').textContent = p.n; b.querySelector('.d').textContent = p.d;
+      if (p.precio !== '') b.querySelector('.pr').textContent = plata(p.precio);
+      if (p.foto) b.querySelector('img').src = 'fotos/' + p.foto + '.jpg';
+      b.setAttribute('aria-label', p.n + '. ' + p.d + (p.precio !== '' ? '. ' + plata(p.precio) : '') + '. Ver el plato');
+      sec.appendChild(b);
+    });
+    cont.appendChild(sec);
+  });
+  window.CARTA.filter(function(p){ return p.top && p.foto; }).forEach(function(p){
+    var t = document.createElement('button'); t.className = 'tarj'; t.type = 'button'; t.dataset.i = p.i;
+    t.innerHTML = '<img alt="" loading="lazy"><span><small></small></span>';
+    t.querySelector('img').src = 'fotos/' + p.foto + '.jpg'; t.querySelector('small').textContent = p.sec;
+    t.querySelector('span').appendChild(document.createTextNode(p.n));
+    car.appendChild(t);
+  });
+
+  // ---------- Secciones: el chip se marca solo al bajar ----------
+  var chips = $$('.sec-chip');
+  function marcar(id){
+    chips.forEach(function(c){
+      var si = c.getAttribute('href') === '#' + id; c.classList.toggle('activa', si);
+      if (si){ c.setAttribute('aria-current', 'true'); secs.scrollLeft = c.offsetLeft - secs.clientWidth / 2 + c.offsetWidth / 2; } else c.removeAttribute('aria-current');
+    });
+  }
+  var espia = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) marcar(e.target.id); }); }, { rootMargin:'-30% 0px -65% 0px' });
+  $$('.seccion').forEach(function(s){ espia.observe(s); });
+  secs.addEventListener('click', function(e){
+    var c = e.target.closest('.sec-chip'); if (!c) return; e.preventDefault();
+    var s = document.querySelector(c.getAttribute('href'));
+    scrollTo({ top:s.getBoundingClientRect().top + scrollY - $('#fija').offsetHeight + 1, behavior: quieto ? 'auto' : 'smooth' });
+  });
+
+  // ---------- Buscador ----------
+  var fija = $('#fija'), busca = $('#busca');
+  function filtrar(){
+    var q = sinTilde(busca.value.trim()), hay = 0;
+    $$('.seccion').forEach(function(s){
+      var vis = 0;
+      $$('.plato', s).forEach(function(p){ var ve = !q || p.dataset.busca.indexOf(q) > -1; p.hidden = !ve; if (ve) vis++; });
+      s.hidden = !vis; hay += vis;
+    });
+    $('#top').hidden = !!q; $('#nada').hidden = hay > 0;
+  }
+  $('#lupa').addEventListener('click', function(){
+    fija.classList.add('buscando'); busca.focus();
+    var y = fija.getBoundingClientRect().top + scrollY; if (scrollY < y) scrollTo(0, y);
+  });
+  $('#no-busca').addEventListener('click', function(){ busca.value = ''; filtrar(); fija.classList.remove('buscando'); $('#lupa').focus(); });
+  busca.addEventListener('input', filtrar);
+
+  // ---------- Mi pedido (queda guardado en este teléfono mientras dure la visita) ----------
+  var pedido = {};
+  try { pedido = JSON.parse(sessionStorage.getItem('mc-pedido')) || {}; } catch(e){}
+  var barra = $('#barra-pedido');
+  function guardar(){ try { sessionStorage.setItem('mc-pedido', JSON.stringify(pedido)); } catch(e){} }
+  function total(){ return Object.keys(pedido).reduce(function(a, k){ return a + pedido[k]; }, 0); }
+  function pintar(saltar){
+    var n = total();
+    $('#barra-txt').textContent = n + (n === 1 ? ' plato' : ' platos');
+    barra.classList.toggle('ve', n > 0);
+    if (saltar && n && !quieto){ barra.classList.remove('salto'); void barra.offsetWidth; barra.classList.add('salto'); }
+    $$('[data-i]').forEach(function(b){ var c = b.querySelector('.cuenta'); if (!c) return; var q = pedido[b.dataset.i] || 0; c.hidden = !q; c.textContent = q; });
+  }
+  pintar();
+
+  // hoja de un plato
+  var hp = $('#hoja-plato'), actual = null, cant = 1;
+  function abrirPlato(i){
+    var p = window.CARTA[i]; actual = i; cant = pedido[i] || 1;
+    $('#hp-foto').hidden = !p.foto; if (p.foto) $('#hp-foto img').src = 'fotos/' + p.foto + '.jpg';
+    $('#hp-sec').textContent = p.sec; $('#hp-n').textContent = p.n; $('#hp-d').textContent = p.d;
+    $('#hp-pr').textContent = plata(p.precio); $('#hp-pr').hidden = p.precio === '';
+    $('#hp-cant').textContent = cant;
+    $('#hp-anotar').textContent = pedido[i] ? 'Actualizar mi pedido' : 'Anotar en mi pedido';
+    hp.showModal();
+  }
+  document.addEventListener('click', function(e){ var b = e.target.closest('.plato, .tarj'); if (b) abrirPlato(+b.dataset.i); });
+  $('#hp-menos').addEventListener('click', function(){ cant = Math.max(pedido[actual] ? 0 : 1, cant - 1); $('#hp-cant').textContent = cant; $('#hp-anotar').textContent = cant ? (pedido[actual] ? 'Actualizar mi pedido' : 'Anotar en mi pedido') : 'Sacar de mi pedido'; });
+  $('#hp-mas').addEventListener('click', function(){ cant = Math.min(20, cant + 1); $('#hp-cant').textContent = cant; $('#hp-anotar').textContent = pedido[actual] ? 'Actualizar mi pedido' : 'Anotar en mi pedido'; });
+  $('#hp-anotar').addEventListener('click', function(){
+    if (cant) pedido[actual] = cant; else delete pedido[actual];
+    guardar(); hp.close(); pintar(true);
+  });
+
+  // ---------- Número de mesa: viene del QR (?mesa=5) o lo escriben ----------
+  var mesa = '';
+  try { mesa = sessionStorage.getItem('mc-mesa') || ''; } catch(e){}
+  var qm = new URLSearchParams(location.search).get('mesa');
+  if (qm && /^\d{1,2}$/.test(qm)) mesa = qm;
+  function ponerMesa(v){
+    mesa = String(v || '').replace(/\D/g, '').slice(0, 2);
+    try { sessionStorage.setItem('mc-mesa', mesa); } catch(e){}
+    $('#mesa-pill').hidden = !mesa; $('#mesa-pill').textContent = 'Mesa ' + mesa;
+    $('#mz-mesa').value = mesa;
+  }
+  ponerMesa(mesa);
+  ['#mz-mesa'].forEach(function(s){
+    $(s).addEventListener('input', function(){ ponerMesa(this.value); this.closest('.campo').classList.remove('falta'); this.closest('.campo').querySelector('.error').hidden = true; armarEnvio(); });
+  });
+  function pedirMesa(campo){
+    if (mesa) return true;
+    var c = $(campo); c.classList.remove('falta'); void c.offsetWidth; c.classList.add('falta');
+    c.querySelector('.error').hidden = false; c.querySelector('input').focus();
+    return false;
+  }
+
+  // ---------- Hoja del pedido ----------
+  var pd = $('#hoja-pedido'), tipo = 'mesa';
+  function lineas(){ return Object.keys(pedido).map(function(i){ return '• ' + pedido[i] + ' × ' + window.CARTA[i].n; }).join('\n'); }
+  function armarEnvio(){
+    // en el salón, por ahora, la lista se le muestra al mozo (más adelante: que le llegue directo)
+    var msg;
+    {
+      msg = 'Quería hacer este pedido para llevar / delivery:\n' + lineas() +
+        '\n\nA nombre de: ' + ($('#pd-nombre').value.trim() || '___') + '\nDirección: ' + ($('#pd-dir').value.trim() || '___');
+      $('#pd-enviar').href = wa(msg);
+    }
+  }
+  function armarPedido(){
+    var ul = $('#pd-lista'); ul.innerHTML = '';
+    Object.keys(pedido).forEach(function(i){
+      var p = window.CARTA[i], li = document.createElement('li');
+      li.innerHTML = '<span class="n"></span><div class="contador"><button type="button" data-d="-1" aria-label="Uno menos">−</button><output></output><button type="button" data-d="1" aria-label="Uno más">+</button></div>';
+      li.querySelector('.n').textContent = p.n; li.querySelector('output').textContent = pedido[i]; li.dataset.i = i;
+      ul.appendChild(li);
+    });
+    armarEnvio();
+  }
+  $$('.tipo button', pd).forEach(function(b){
+    b.addEventListener('click', function(){
+      tipo = b.dataset.tipo;
+      $$('.tipo button', pd).forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      $$('.solo', pd).forEach(function(x){ x.hidden = x.dataset.solo !== tipo; });
+      $('#pd-enviado').hidden = true; armarEnvio();
+    });
+  });
+  ['#pd-nombre', '#pd-dir'].forEach(function(s){ $(s).addEventListener('input', armarEnvio); });
+  $('#pd-enviar').addEventListener('click', function(e){
+    armarEnvio(); $('#pd-enviado').hidden = false;
+  });
+  $('#pd-listo').addEventListener('click', function(){ pedido = {}; guardar(); pintar(); $('#pd-enviado').hidden = true; pd.close(); });
+  $('#pd-lista').addEventListener('click', function(e){
+    var b = e.target.closest('[data-d]'); if (!b) return; var i = b.closest('li').dataset.i;
+    pedido[i] = (pedido[i] || 0) + +b.dataset.d; if (pedido[i] <= 0) delete pedido[i];
+    guardar(); pintar(); if (!total()) pd.close(); else armarPedido();
+  });
+  barra.addEventListener('click', function(){ $('#pd-enviado').hidden = true; armarPedido(); pd.showModal(); });
+  $('#pd-vaciar').addEventListener('click', function(){ pedido = {}; guardar(); pintar(); pd.close(); });
+
+  // ---------- Llamar al mozo ----------
+  var mz = $('#hoja-mozo');
+  $('#mozo-btn').addEventListener('click', function(){ $('#mz-enviado').hidden = true; mz.showModal(); if (!mesa) $('#mz-mesa').focus(); });
+  $$('.mozo-op').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (!pedirMesa('#mz-mesa-campo')) return;
+      open('https://wa.me/' + telMozo + '?text=' + encodeURIComponent('MESA ' + mesa + ' · ' + b.dataset.pide), '_blank', 'noopener');
+      $('#mz-enviado').hidden = false;
+    });
+  });
+
+  // cerrar hojas: botón, fondo o Escape
+  $$('dialog').forEach(function(d){
+    d.addEventListener('click', function(e){ if (e.target === d || e.target.closest('[data-cerrar]')) d.close(); });
+  });
+
+  // ---------- Modo noche ----------
+  var raiz = document.documentElement, bModo = $('#modo');
+  function modo(){ var n = raiz.classList.contains('noche'); bModo.setAttribute('aria-pressed', n); bModo.querySelector('span').textContent = n ? 'Modo día' : 'Modo noche'; }
+  bModo.addEventListener('click', function(){ raiz.classList.toggle('noche'); modo(); try { localStorage.setItem('mc-carta-modo', raiz.classList.contains('noche') ? 'noche' : 'dia'); } catch(e){} });
+  modo();
+
+  // ---------- Abierto / cerrado ----------
+  var ar = new Intl.DateTimeFormat('en-US', { weekday:'short', hour:'numeric', minute:'numeric', hourCycle:'h23', timeZone:'America/Argentina/Buenos_Aires' }).formatToParts(new Date()),
+      parte = function(t){ return ar.filter(function(x){ return x.type === t; })[0].value; },
+      hoy = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parte('weekday')), ahora = +parte('hour') * 60 + +parte('minute');
+  function hora(m){ if (m >= 1440) return '00'; var h = Math.floor(m / 60), mm = m % 60; return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); }
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var tramo = HOR[hoy].filter(function(x){ return ahora >= x[0] && ahora < x[1]; })[0], txt;
+  if (tramo) txt = 'Abierto hasta las ' + hora(tramo[1]);
+  else {
+    var luego = HOR[hoy].filter(function(x){ return x[0] > ahora; })[0];
+    if (luego) txt = 'Abre hoy a las ' + hora(luego[0]);
+    else for (var k = 1; k <= 7; k++){ var dd = (hoy + k) % 7; if (HOR[dd].length){ txt = 'Abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[dd]) + ' a las ' + hora(HOR[dd][0][0]); break; } }
+  }
+  $('#estado').classList.toggle('abierto', !!tramo); $('#estado span').textContent = txt;
+})();
+</script>
+</body>
+</html>

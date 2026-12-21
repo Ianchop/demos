@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Montecristo · Restaurante familiar en Tres Arroyos</title>
+<meta name="description" content="Montecristo, restaurante familiar en Av. Belgrano 638, Tres Arroyos. Parrilla, milanesas, pastas, pescados y mariscos. Reservas y delivery por WhatsApp.">
+<meta name="theme-color" content="#1d1714">
+<meta property="og:title" content="Montecristo · Restaurante familiar">
+<meta property="og:description" content="Parrilla, milanesas, pastas y pescados en Av. Belgrano 638, Tres Arroyos. Reservá o pedí por WhatsApp.">
+<meta property="og:image" content="fotos/frente-noche.jpg">
+<meta property="og:type" content="restaurant">
+<!--
+  KIT RESTAURANTE (diseño editorial). Todo lo que cambia de un negocio a otro está
+  en el bloque "DATOS DEL NEGOCIO" al principio del <script> del final, y la carta en "LA CARTA".
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="videos/fuego.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Montecristo","telephone":"+5492983551513",
+ "address":{"@type":"PostalAddress","streetAddress":"Av. Belgrano 638","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","postalCode":"B7500","addressCountry":"AR"},
+ "geo":{"@type":"GeoCoordinates","latitude":-38.3719282,"longitude":-60.2698941},
+ "servesCuisine":["Parrilla","Argentina","Pastas","Pescados y mariscos"],"acceptsReservations":true,
+ "openingHours":["Tu-Su 11:30-15:00","Tu-Su 20:00-24:00"],
+ "image":"fotos/frente-noche.jpg","sameAs":["https://www.instagram.com/montecristoresto/"]}
+</script>
+<script>
+  // antes de pintar: activa las animaciones de scroll (y la pantalla de carga una vez por visita)
+  (function(){
+    var h = document.documentElement, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!quieto) h.classList.add('mov');
+    try { if (!quieto && !sessionStorage.getItem('mc-visto')) h.classList.add('cargando'); } catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --carbon:#1d1714; --brasa:#d9632b; --mantel:#f1e3b8; --baldosa:#b4532a; --mostaza:#d9a93a;
+    --bg:#faf6ec; --ink:#1d1714; --muted:#7b6f63; --line:#e3d9c6; --ph:#efe6d3;
+    --accent:var(--ink); --accent-ink:#faf6ec;
+    --gutter:clamp(16px,2.5vw,32px);
+    --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --script:"Pinyon Script",cursive;
+    --suave:cubic-bezier(.22,1,.36,1);
+  }
+  .theme-dark{ --bg:var(--carbon); --ink:var(--mantel); --muted:#b39c7d; --line:rgba(241,227,184,.16); --ph:#2c231d; --accent:var(--mantel); --accent-ink:var(--carbon); }
+  .theme-mantel{ --bg:var(--mantel); --ink:#2a1c14; --muted:#7a5a3e; --line:rgba(42,28,20,.2); --ph:#e6d6a6; --accent:#2a1c14; --accent-ink:var(--mantel); }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ background:var(--carbon); scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ background:var(--bg); color:var(--ink); font:400 14px/1.5 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img,video{ display:block; max-width:100%; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  :focus-visible{ outline:2px solid var(--brasa); outline-offset:3px; }
+  section,.hero,footer{ background:var(--bg); color:var(--ink); }
+  section{ position:relative; padding:clamp(64px,10vw,140px) var(--gutter); }
+
+  .eyebrow{ font:500 11px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .flecha::after{ content:" →"; }
+  .sec-head{ display:grid; grid-template-columns:1fr 3fr; gap:var(--gutter); margin-bottom:clamp(40px,6vw,80px); align-items:baseline; }
+  .sec-head h2,.titulo{ font:400 clamp(44px,6vw,92px)/.95 var(--serif); letter-spacing:-.01em; }
+  .sec-head h2 em,.titulo em{ font-style:italic; }
+  .vivo{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+  .vivo i{ width:7px; height:7px; border-radius:50%; background:#a8a29a; flex:none; }
+  .vivo.abierto i{ background:#5fcf6a; box-shadow:0 0 0 0 rgba(95,207,106,.6); animation:late 2s infinite; }
+  @keyframes late{ 70%{ box-shadow:0 0 0 7px rgba(95,207,106,0); } 100%{ box-shadow:0 0 0 0 rgba(95,207,106,0); } }
+
+  /* ---------- Pantalla de carga ---------- */
+  .carga{ position:fixed; inset:0; z-index:100; display:none; flex-direction:column; align-items:center; justify-content:center; gap:22px; color:var(--mantel); }
+  .cargando .carga{ display:flex; }
+  .cargando body{ overflow:hidden; }
+  .carga-fondo{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+  .carga-fondo path{ fill:var(--carbon); }
+  .carga.lista{ pointer-events:none; }
+  .frente{ width:min(420px,78vw,52vh); height:auto; overflow:visible; }
+  .frente .trazo{ fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; animation:dibujar 1.1s var(--suave) forwards; }
+  .frente .t2{ animation-delay:.25s; } .frente .t3{ animation-delay:.45s; } .frente .t4{ animation-delay:.65s; }
+  .frente .cartel-txt{ font:400 44px/1 var(--script); fill:currentColor; opacity:0; animation:aparecer .7s ease .7s forwards; }
+  .frente .cartel-sub{ font:500 9px/1 var(--sans); letter-spacing:.5em; fill:currentColor; opacity:0; animation:aparecer .7s ease .9s forwards; }
+  .frente .farol{ fill:var(--mostaza); opacity:0; animation:prender .5s ease forwards; }
+  .frente .farol:nth-of-type(2){ animation-delay:1.25s; } .frente .farol:nth-of-type(3){ animation-delay:1.4s; } .frente .farol:nth-of-type(1){ animation-delay:1.1s; }
+  .frente .halo{ fill:var(--mostaza); opacity:0; animation:halo 2.4s ease-in-out 1.3s infinite; }
+  @keyframes dibujar{ to{ stroke-dashoffset:0; } }
+  @keyframes aparecer{ to{ opacity:1; } }
+  @keyframes prender{ 0%{ opacity:0; } 40%{ opacity:1; } 55%{ opacity:.4; } 100%{ opacity:1; } }
+  @keyframes halo{ 0%,100%{ opacity:.12; } 50%{ opacity:.26; } }
+  .carga-nombre{ font:500 11px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; opacity:0; animation:aparecer .8s ease .4s forwards; }
+
+  /* ---------- Portada ---------- */
+  .hero-pin{ position:relative; }
+  .hero{ position:relative; height:100vh; min-height:640px; overflow:hidden; color:var(--mantel); }
+  .mov .hero-pin{ height:calc(max(100vh,640px) + 100vh); }
+  .mov .hero{ position:sticky; top:0; }
+  .hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 55%; transform:scale(1.04); background:#120d0a url(videos/fuego.jpg) center/cover; }
+  .hero-sombra{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(29,23,20,.72) 0%,rgba(29,23,20,.42) 38%,rgba(29,23,20,.5) 62%,rgba(29,23,20,.9) 100%); }
+  .nav{ position:absolute; top:0; left:0; right:0; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; gap:var(--gutter); padding:20px var(--gutter); font-size:13px; line-height:1.35; align-items:start; }
+  .nav .izq{ grid-column:1; display:flex; gap:clamp(24px,4vw,64px); }
+  .nav .nombre{ grid-column:2; text-align:center; font:400 40px/.8 var(--script); letter-spacing:0; padding-top:2px; transition:opacity .3s; }
+  .nav .nombre small{ display:block; font:500 9px/1 var(--sans); letter-spacing:.5em; text-transform:uppercase; margin:10px -.5em 0 0; opacity:.85; }
+  .nav a:hover{ opacity:.6; }
+  .nav .der{ grid-column:3; display:flex; flex-direction:column; align-items:flex-end; text-align:right; gap:2px; }
+  .menu-btn{ display:none; grid-column:3; }
+  .hero-mid{ position:absolute; z-index:3; left:var(--gutter); right:var(--gutter); bottom:calc(12vh + .86 * var(--wm,15vw) + 30px); display:grid; grid-template-columns:2fr 1fr 4fr 1fr; gap:var(--gutter); align-items:start; font-size:13px; }
+  .hero-mid .frase{ grid-column:3; font-size:clamp(18px,1.8vw,24px); line-height:1.28; max-width:31ch; }
+  .hero-mid .der{ text-align:right; }
+  .wordmark{ position:absolute; z-index:3; left:0; right:0; bottom:12vh; font:400 var(--wm,15vw)/.86 var(--serif); letter-spacing:-.02em; text-transform:uppercase; text-align:center; white-space:nowrap; color:var(--mantel); }
+  .wordmark .linea{ display:block; }
+  .wordmark .ch{ display:inline-block; will-change:transform; }
+  .bajar{ position:absolute; z-index:4; left:50%; bottom:18px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; font:500 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; transition:opacity .3s; }
+  .bajar svg{ width:14px; height:18px; animation:empuje 1.6s ease-in-out infinite; }
+  @keyframes empuje{ 50%{ transform:translateY(5px); } }
+
+  /* bordes curvos: la sección sube sobre la anterior con una cúpula que se aplana */
+  .curva{ position:absolute; left:0; bottom:100%; width:100%; height:60px; display:block; pointer-events:none; }
+  .curva path{ fill:var(--bg); }
+  .con-curva{ z-index:6; }
+
+  /* ---------- Títulos que suben palabra por palabra ---------- */
+  .tw .w{ display:inline-block; overflow:hidden; vertical-align:top; padding:0 .03em .14em; margin:0 -.03em -.14em; }
+  .mov .tw .w > span{ display:inline-block; transform:translateY(110%) rotate(5deg); transform-origin:0 100%; filter:blur(6px); opacity:0; transition:transform 1s var(--suave),filter .9s ease,opacity .6s ease; transition-delay:calc(var(--i) * 60ms); }
+  .mov .tw.in .w > span{ transform:none; filter:none; opacity:1; }
+  .mov .ey{ opacity:0; letter-spacing:.32em; transition:opacity .8s ease,letter-spacing 1.2s var(--suave); }
+  .mov .ey.in{ opacity:1; letter-spacing:.08em; }
+
+  /* ---------- La casa ---------- */
+  #casa .sec-head{ display:block; }
+  #casa .sec-head .eyebrow{ margin-bottom:clamp(16px,2vw,28px); }
+  #casa .sec-head h2{ font-size:clamp(48px,12.5vw,220px); line-height:.9; letter-spacing:-.02em; }
+  .pilares{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gutter); }
+  .pilar-img{ position:relative; aspect-ratio:1/1; margin-bottom:20px; overflow:hidden; background:var(--ph); border-radius:0; transition:border-radius .7s var(--suave); -webkit-mask-image:-webkit-radial-gradient(white,black); }
+  .pilar-img img,.pilar-img video{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--suave); }
+  .pilar:hover .pilar-img{ border-radius:50%; }
+  .pilar:hover .pilar-img img,.pilar:hover .pilar-img video{ transform:scale(1.06); }
+  @media (hover:none){ .pilar.en-vista .pilar-img{ border-radius:50%; } .pilar.en-vista .pilar-img img,.pilar.en-vista .pilar-img video{ transform:scale(1.06); } }
+  .pilar h3{ font:400 30px/1.1 var(--serif); margin-bottom:10px; }
+  .pilar p{ color:var(--muted); max-width:48ch; }
+
+  /* ---------- La frase ---------- */
+  .intro{ min-height:100vh; min-height:100svh; display:grid; align-content:center; text-align:center; padding-top:clamp(80px,9vw,130px); padding-bottom:clamp(80px,9vw,130px); }
+  .intro .eyebrow.lugar{ margin-bottom:clamp(28px,3vw,48px); }
+  .intro .lead{ font:400 clamp(38px,6vw,112px)/1.04 var(--serif); letter-spacing:-.015em; text-wrap:balance; max-width:17em; margin:0 auto; }
+  .intro .lead em{ font-style:italic; color:var(--mostaza); }
+  .pildora{ display:inline-block; width:2.1em; height:.82em; vertical-align:-.06em; margin:0 .04em; border-radius:999px; overflow:hidden; background:var(--ph); }
+  .pildora img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .pildora:hover img{ transform:scale(1.12); }
+  .mov .intro .lead .p{ opacity:.14; transition:opacity .25s linear; }
+  .mov .intro .lead .p.tinta{ opacity:1; }
+  .mov .intro .pildora{ clip-path:inset(0 50% 0 50% round 999px); transition:clip-path .9s var(--suave); }
+  .mov .intro .pildora.abre{ clip-path:inset(0 0 0 0 round 999px); }
+  .intro .firma{ margin-top:clamp(24px,2.5vw,40px); }
+  .datos{ margin-top:clamp(48px,6vw,96px); padding-top:24px; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); gap:24px var(--gutter); }
+  .dato{ display:block; }
+  .dato b{ display:block; font:400 clamp(44px,4.6vw,84px)/1 var(--serif); font-variant-numeric:tabular-nums; margin-bottom:12px; }
+  .dato span{ font-size:13px; color:var(--muted); }
+  a.dato:hover span{ color:var(--ink); }
+  .mov .datos > *{ opacity:0; transform:translateY(16px); transition:opacity .7s ease,transform .7s ease; }
+  .mov .datos.in > *{ opacity:1; transform:none; }
+  .datos.in > :nth-child(2){ transition-delay:.1s; } .datos.in > :nth-child(3){ transition-delay:.2s; }
+
+  /* ---------- La carta ---------- */
+  .filtros{ position:relative; display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .filtro{ position:relative; z-index:1; font:500 12px/1 var(--sans); padding:10px 14px; border:1px solid var(--line); border-radius:999px; transition:color .35s ease,border-color .35s ease; }
+  .filtro[aria-pressed="true"]{ color:var(--accent-ink); border-color:transparent; }
+  .filtro-pildora{ position:absolute; left:0; top:0; border-radius:999px; background:var(--accent); pointer-events:none; }
+  .filtro-pildora.mueve{ transition:transform .5s var(--suave),width .5s var(--suave),height .5s var(--suave); }
+  .carta{ position:relative; border-top:1px solid var(--ink); }
+  .plato{ display:grid; grid-template-columns:3fr 3fr 2fr 1fr; gap:var(--gutter); padding:18px 0; border-bottom:1px solid var(--line); align-items:baseline; cursor:default; }
+  .plato .n{ font:400 26px/1.1 var(--serif); }
+  .plato .d,.plato .s{ color:var(--muted); }
+  .plato .s{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+  .plato .pedir{ text-align:right; font-weight:500; white-space:nowrap; }
+  .plato .pedir:hover{ color:var(--brasa); }
+  .carta-cabeza{ color:var(--muted); font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:12px 0; }
+  .carta-cabeza .n{ font:inherit; }
+  .plato[hidden]{ display:none; }
+  .plato.entra{ animation:entra .55s var(--suave) both; animation-delay:calc(var(--k) * 45ms); }
+  @keyframes entra{ from{ opacity:0; transform:translateY(14px); } }
+  .carta-pie{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .carta-pie a{ font-weight:500; }
+  .estela{ position:absolute; inset:0; pointer-events:none; z-index:4; }
+  .estela-foto{ position:absolute; left:0; top:0; width:13rem; height:17rem; overflow:hidden; border-radius:.25rem; opacity:0; will-change:transform,opacity; }
+  .estela-foto img,.salta img{ width:100%; height:100%; object-fit:cover; }
+  .salta{ position:absolute; left:0; top:0; z-index:6; width:13rem; height:17rem; overflow:hidden; border-radius:.25rem; pointer-events:none; }
+  .salta[hidden]{ display:none; }
+
+  /* ---------- De la cocina: fotos apiladas ---------- */
+  .split{ display:grid; grid-template-columns:2fr 3fr; gap:var(--gutter); align-items:start; }
+  .pila{ --frame:min(72vh,720px); --step:70vh; --stick:12vh; position:relative; height:calc(var(--frame) + (var(--n) - 1) * var(--step)); }
+  .pila-marco{ position:sticky; top:var(--stick); height:var(--frame); overflow:hidden; background:var(--ph); border-radius:20px; -webkit-mask-image:-webkit-radial-gradient(white,black); }
+  .pila-foto{ position:absolute; inset:0; margin:0; transform-origin:50% 0; will-change:transform,filter; }
+  .pila-foto img{ width:100%; height:100%; object-fit:cover; }
+  .pila-foto::after{ content:""; position:absolute; inset:45% 0 0; background:linear-gradient(180deg,transparent,rgba(20,14,10,.78)); pointer-events:none; }
+  .pila-foto figcaption{ position:absolute; z-index:1; left:clamp(16px,2vw,24px); right:clamp(16px,2vw,24px); bottom:clamp(16px,2vw,24px); color:#fff; }
+  .pila-foto figcaption small{ display:inline-block; font:500 10px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; padding:6px 9px; border-radius:999px; background:var(--mantel); color:var(--carbon); }
+  .pila-foto figcaption b{ display:block; font:400 clamp(28px,2.6vw,40px)/1.02 var(--serif); margin-top:10px; }
+  .pila-foto figcaption span{ display:block; font-size:13px; opacity:.85; margin-top:4px; }
+  .mov .pila-foto + .pila-foto{ transform:translateY(100%); }
+  html:not(.mov) .pila{ height:auto; display:grid; gap:12px; }
+  html:not(.mov) .pila-marco{ position:static; height:auto; display:grid; gap:12px; background:none; }
+  html:not(.mov) .pila-foto{ position:relative; aspect-ratio:4/5; }
+  .cocina-texto{ position:sticky; top:12vh; display:flex; flex-direction:column; gap:clamp(32px,4vw,56px); padding-top:8px; }
+  .favoritos li{ display:grid; grid-template-columns:1fr auto; gap:4px 16px; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line); transition:padding .4s var(--suave),color .4s; }
+  .favoritos li .n{ font:400 22px/1.2 var(--serif); }
+  .favoritos li .d{ color:var(--muted); font-size:13px; grid-column:1; }
+  .favoritos li .s{ grid-column:2; grid-row:1; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .favoritos li.ahora{ padding-left:14px; border-bottom-color:var(--ink); }
+  .favoritos li.ahora .n{ font-style:italic; }
+  .nota-google{ color:var(--muted); max-width:46ch; }
+  .nota-google b{ color:var(--ink); font-weight:500; }
+  .nota-google a{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- El salón: fotos que flotan sobre el título ---------- */
+  #salon{ padding:0; height:540vh; overflow:clip; }
+  .flota-escena{ position:sticky; top:0; z-index:1; height:100vh; height:100svh; display:grid; place-items:center; text-align:center; padding:0 var(--gutter); }
+  .flota-escena h2{ font:400 clamp(54px,10vw,184px)/1.02 var(--serif); letter-spacing:-.02em; padding-bottom:.12em; }
+  .flota-escena h2 em{ font-style:italic; }
+  .flota-escena .eyebrow{ margin-bottom:18px; }
+  .flota-escena p.cap{ color:var(--muted); max-width:44ch; margin:clamp(24px,3vw,48px) auto 0; }
+  .flota-capa{ position:absolute; inset:0; z-index:2; pointer-events:none; }
+  .flota{ position:absolute; left:calc(var(--x) * 1vw); top:calc(var(--y) * 1vh); width:calc(var(--w) * 1vw); pointer-events:auto; will-change:transform; }
+  .g{ overflow:hidden; background:var(--ph); border-radius:0; transition:border-radius .7s var(--suave); -webkit-mask-image:-webkit-radial-gradient(white,black); }
+  .g img,.g video{ width:100%; height:auto; transition:transform .8s var(--suave); }
+  .g:hover{ border-radius:var(--rx,50%) / var(--ry,40%); }
+  .g:hover img,.g:hover video{ transform:scale(1.06); }
+  @media (hover:none){ .g.en-vista{ border-radius:var(--rx,50%) / var(--ry,40%); } .g.en-vista img,.g.en-vista video{ transform:scale(1.06); } }
+
+  /* ---------- Baldosas ---------- */
+  .baldosas{ height:28px; background:conic-gradient(var(--baldosa) 25%,var(--mostaza) 0 50%,var(--baldosa) 0 75%,var(--mostaza) 0) 0 0/28px 28px; }
+
+  /* ---------- Reservas y delivery ---------- */
+  .fila{ display:grid; grid-template-columns:1fr 3fr 2fr 1fr; gap:var(--gutter); padding:24px 0; border-bottom:1px solid var(--line); align-items:center; transition:padding .3s var(--suave); }
+  .fila:first-child{ border-top:1px solid var(--ink); }
+  .fila:hover{ padding-left:12px; }
+  .fila .cuando{ font:400 34px/1 var(--serif); }
+  .fila .que{ font:400 26px/1.1 var(--serif); }
+  .fila .ir{ text-align:right; font-weight:500; }
+  .armar{ margin-top:clamp(48px,6vw,88px); display:grid; grid-template-columns:1fr 2fr; gap:var(--gutter); align-items:start; }
+  .armar h3{ font:400 clamp(34px,3.6vw,56px)/1 var(--serif); }
+  .armar h3 em{ font-style:italic; }
+  .armar p{ color:var(--muted); margin-top:12px; max-width:34ch; }
+  .tablero{ display:grid; gap:22px; }
+  .opcion{ display:grid; grid-template-columns:9em 1fr; gap:var(--gutter); align-items:center; padding-bottom:22px; border-bottom:1px solid var(--line); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font:500 12px/1 var(--sans); padding:11px 15px; border:1px solid var(--line); border-radius:999px; transition:background .25s,color .25s,border-color .25s; }
+  .chip:hover{ border-color:var(--ink); }
+  .chip[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .contador{ display:inline-flex; align-items:center; gap:18px; }
+  .contador button{ width:40px; height:40px; border:1px solid var(--line); border-radius:50%; font-size:20px; line-height:1; }
+  .contador button:hover{ border-color:var(--ink); }
+  .contador output{ font:400 40px/1 var(--serif); min-width:1.4em; text-align:center; }
+  .btn{ display:inline-flex; align-items:center; gap:10px; padding:17px 24px; background:var(--accent); color:var(--accent-ink); border-radius:999px; font-weight:500; font-size:14px; transition:transform .3s var(--suave); }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn svg{ width:18px; height:18px; fill:currentColor; }
+  .resumen{ font:italic 400 22px/1.3 var(--serif); }
+
+  /* ---------- Pie ---------- */
+  footer{ position:relative; padding:clamp(64px,10vw,140px) var(--gutter) 84px; min-height:100vh; display:flex; flex-direction:column; overflow:clip; }
+  .visita{ display:grid; grid-template-columns:1fr 3fr; gap:var(--gutter); padding-bottom:clamp(48px,7vw,96px); border-bottom:1px solid var(--line); margin-bottom:48px; }
+  .visita h2{ font:400 clamp(44px,6vw,92px)/.95 var(--serif); margin-top:16px; }
+  .visita h2 em{ font-style:italic; }
+  .visita-info{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px var(--gutter); align-content:start; }
+  .visita-info h3{ margin-bottom:12px; }
+  .visita-info .grande{ font:400 26px/1.18 var(--serif); }
+  .visita-info .grande a:hover{ opacity:.7; }
+  .visita-info .mas{ display:inline-block; margin-top:12px; font-weight:500; }
+  .horas li{ display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .horas li span{ white-space:nowrap; }
+  .horas li.hoy{ color:var(--mostaza); }
+  .horas li.hoy span:first-child::after{ content:" · hoy"; }
+  .mapa{ grid-column:1 / -1; height:260px; overflow:hidden; border-radius:4px; background:var(--ph); }
+  .mapa iframe{ width:100%; height:100%; border:0; filter:grayscale(1) invert(.92) sepia(.25) contrast(.9); opacity:0; transition:opacity .6s; }
+  .pie-grilla{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gutter); padding-bottom:80px; margin-bottom:auto; }
+  .pie-grilla h3{ margin-bottom:12px; }
+  .pie-grilla li{ padding:3px 0; }
+  .pie-grilla a:hover{ opacity:.6; }
+  .pie-marca{ font:400 12vw/.9 var(--serif); letter-spacing:-.03em; text-transform:uppercase; white-space:nowrap; text-align:center; }
+  .pie-marca span{ display:inline-block; }
+  .pie-base{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; color:var(--muted); font-size:12px; }
+  .pie-base a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+
+  /* ---------- Flotantes: sonido y WhatsApp ---------- */
+  .sonido,.wa-flota{ position:fixed; bottom:var(--gutter); z-index:50; display:inline-flex; align-items:center; gap:10px; border-radius:999px; font:500 12px/1 var(--sans); letter-spacing:.03em; box-shadow:0 6px 24px rgba(0,0,0,.22); transition:transform .3s ease,opacity .4s ease,border-color .3s; }
+  .sonido{ left:var(--gutter); padding:12px 18px 12px 16px; background:var(--carbon); color:var(--mantel); border:1px solid rgba(241,227,184,.3); }
+  .sonido[hidden]{ display:none; }
+  .sonido:hover{ border-color:var(--mantel); transform:translateY(-1px); }
+  .barras{ display:inline-flex; align-items:flex-end; gap:2px; height:14px; }
+  .barras i{ width:2px; height:30%; background:currentColor; border-radius:1px; transition:height .3s; }
+  .sonido[aria-pressed="true"] .barras i{ animation:eq 1s ease-in-out infinite alternate; }
+  .sonido[aria-pressed="true"] .barras i:nth-child(2){ animation-duration:.7s; animation-delay:-.2s; }
+  .sonido[aria-pressed="true"] .barras i:nth-child(3){ animation-duration:1.2s; animation-delay:-.5s; }
+  .sonido[aria-pressed="true"] .barras i:nth-child(4){ animation-duration:.85s; animation-delay:-.3s; }
+  @keyframes eq{ from{ height:20%; } to{ height:100%; } }
+  .wa-flota{ right:var(--gutter); padding:13px 18px 13px 14px; background:var(--mantel); color:var(--carbon); }
+  .wa-flota svg{ width:18px; height:18px; fill:currentColor; }
+  .wa-flota:hover{ transform:translateY(-2px); }
+  .wa-flota.oculto{ opacity:0; transform:translateY(20px); pointer-events:none; }
+
+  /* ---------- Menú del celular ---------- */
+  .menu-cel{ position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; justify-content:space-between; padding:20px var(--gutter) 32px; background:var(--carbon); color:var(--mantel); font-size:13px; --muted:#b39c7d; animation:cortina .45s var(--suave); }
+  .menu-cel[hidden]{ display:none; }
+  .menu-cel .arriba{ display:flex; justify-content:space-between; align-items:center; }
+  .menu-links{ display:flex; flex-direction:column; gap:4px; }
+  .menu-links a{ font:400 clamp(46px,13vw,66px)/1.05 var(--serif); letter-spacing:-.01em; opacity:0; transform:translateY(18px); animation:link-sube .6s var(--suave) forwards; }
+  .menu-links a:nth-child(2){ animation-delay:.05s; } .menu-links a:nth-child(3){ animation-delay:.1s; } .menu-links a:nth-child(4){ animation-delay:.15s; } .menu-links a:nth-child(5){ animation-delay:.2s; }
+  .menu-cel .abajo{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  @keyframes cortina{ from{ clip-path:inset(0 0 100% 0); } to{ clip-path:inset(0 0 0 0); } }
+  @keyframes link-sube{ to{ opacity:1; transform:none; } }
+  body.menu-abierto{ overflow:hidden; }
+
+  /* ---------- Cursor: un tenedor que sigue al mouse y larga chispas ---------- */
+  .tenedor{ position:fixed; left:0; top:0; z-index:90; width:22px; height:52px; pointer-events:none; color:var(--mantel); opacity:0; transition:opacity .3s,color .25s; will-change:transform; }
+  .tenedor.on{ opacity:1; }
+  .tenedor svg{ width:100%; height:100%; overflow:visible; transition:transform .35s var(--suave); transform-origin:50% 30%; }
+  .tenedor.grande svg{ transform:scale(1.4); }
+  .chispas{ position:fixed; inset:0; z-index:89; pointer-events:none; }
+  .chispa{ position:absolute; left:0; top:0; width:4px; height:4px; border-radius:50%; background:#ffb347; box-shadow:0 0 6px 2px rgba(255,120,40,.7); will-change:transform,opacity; }
+
+  /* ---------- Celular ---------- */
+  @media (max-width:860px){
+        .nav .chico{ display:none; }
+    .menu-btn{ display:block; justify-self:end; font-size:13px; }
+    .nav .nombre{ font-size:34px; }
+    .hero{ height:100svh; min-height:540px; }
+    .mov .hero-pin{ height:calc(max(100svh,540px) + 100svh); }
+    .hero-mid{ grid-template-columns:1fr; bottom:calc(max(12svh,96px) + 1.72 * var(--wm,25vw) + 24px); }
+    .hero-mid .frase{ grid-column:1; }
+    .hero-mid .tag,.hero-mid .der{ display:none; }
+    .wordmark{ bottom:max(12svh,96px); }
+    .bajar{ bottom:42px; }
+    .curva{ height:30px; }
+    .sec-head{ grid-template-columns:1fr; gap:12px; }
+    .pilares{ grid-template-columns:1fr; gap:48px; }
+    .datos{ gap:16px; }
+    .dato span{ font-size:12px; }
+    .plato{ grid-template-columns:1fr auto; gap:4px 16px; }
+    .plato .d{ grid-column:1; grid-row:2; font-size:13px; }
+    .plato .s{ display:none; }
+    .plato .pedir{ grid-column:2; grid-row:1; }
+    .carta-cabeza{ display:none; }
+    .salta{ width:9.5rem; height:12.5rem; }
+    .split{ grid-template-columns:1fr; }
+    .cocina-texto{ position:static; order:-1; margin-bottom:8px; }
+    /* celu: cada plato es una tarjeta que se pega arriba y la siguiente la tapa, como un mazo */
+    .pila{ height:auto !important; }
+    .pila-marco{ position:static; height:auto; overflow:visible; background:none; }
+    .pila-foto{ position:sticky; inset:auto; top:calc(16px + var(--k) * 12px); height:min(72vh,calc((100vw - 2 * var(--gutter)) * 1.3)); margin:0 0 5vh; border-radius:20px; overflow:hidden; transform-origin:50% 0; box-shadow:0 -8px 28px rgba(29,23,20,.14); background:var(--ph); }
+    .pila-foto:last-child{ margin-bottom:0; }
+    .mov .pila-foto + .pila-foto{ transform:none; }
+    .favoritos{ display:none; }
+    .cocina-texto{ gap:20px; margin-bottom:28px; }
+    #salon{ height:735vh; }
+    .flota{ left:calc(var(--mx) * 1vw); top:calc(var(--y) * 1.45vh); width:calc(var(--mw) * 1vw); }
+    .fila{ grid-template-columns:1fr auto; gap:6px 16px; }
+    .fila .cuando{ font-size:28px; grid-column:1; }
+    .fila .que{ grid-column:1; font-size:22px; }
+    .fila .eyebrow{ grid-column:1; }
+    .fila .ir{ grid-column:2; grid-row:1 / span 3; align-self:center; }
+    .armar{ grid-template-columns:1fr; }
+    .opcion{ grid-template-columns:1fr; gap:12px; }
+    .visita{ grid-template-columns:1fr; gap:32px; }
+    .visita-info{ grid-template-columns:1fr; }
+    .pie-grilla{ grid-template-columns:1fr 1fr; row-gap:32px; }
+    footer{ padding-bottom:96px; }
+    .sonido{ padding:10px 14px 10px 12px; font-size:11px; gap:8px; }
+    .sonido .txt-largo{ display:none; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.82.83-3-.2-.31a8.2 8.2 0 1 1 7 3.82Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.8 4.8 0 0 0 1.01 2.56 11 11 0 0 0 4.2 3.7c1.56.68 2.18.73 2.96.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+</svg>
+
+<!-- Pantalla de carga: el frente del local se dibuja solo y se prenden los faroles -->
+<div class="carga" aria-hidden="true">
+  <svg class="carga-fondo" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100V100Q50 100 0 100Z"/></svg>
+  <svg class="frente" viewBox="0 0 400 250">
+    <circle class="halo" cx="104" cy="150" r="30"/><circle class="halo" cx="200" cy="150" r="30"/><circle class="halo" cx="296" cy="150" r="30"/>
+    <path class="trazo" pathLength="1" d="M58 22H342V84H58Z"/>
+    <text class="cartel-txt" x="200" y="58" text-anchor="middle">Montecristo</text>
+    <text class="cartel-sub" x="204" y="76" text-anchor="middle">RESTAURANT</text>
+    <path class="trazo t2" pathLength="1" d="M30 96H370L384 120H16Z"/>
+    <path class="trazo t2" pathLength="1" d="M44 98L34 118M72 98L66 118M100 98L96 118M128 98L126 118M156 98L155 118M184 98L184 118M216 98L216 118M244 98L245 118M272 98L274 118M300 98L304 118M328 98L334 118M356 98L364 118"/>
+    <path class="trazo t3" pathLength="1" d="M40 120V224M152 120V224M248 120V224M360 120V224"/>
+    <path class="trazo t3" pathLength="1" d="M60 136H136V196H60ZM168 136H232V224M168 224V136M264 136H342V196H264Z"/>
+    <path class="trazo t4" pathLength="1" d="M60 198L136 222M136 198L60 222M264 198L342 222M342 198L264 222M60 198H136M264 198H342"/>
+    <path class="trazo t4" pathLength="1" d="M10 226H390M40 240H90M150 240H250M310 240H370"/>
+    <g><path class="farol" d="M98 142h12l-2 16h-8Z"/><path class="farol" d="M194 142h12l-2 16h-8Z"/><path class="farol" d="M290 142h12l-2 16h-8Z"/></g>
+    <path class="trazo t4" pathLength="1" d="M97 142h14M193 142h14M289 142h14M104 136v6M200 136v6M296 136v6"/>
+  </svg>
+  <p class="carga-nombre">Av. Belgrano 638 · Tres Arroyos</p>
+</div>
+
+<div class="hero-pin">
+<header class="hero" id="inicio">
+  <video class="hero-video" src="videos/fuego.mp4" poster="videos/fuego.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-sombra"></div>
+  <nav class="nav" aria-label="Principal">
+    <div class="izq chico">
+      <div><a href="#carta">La carta</a><br><a href="#cocina">De la cocina</a><br><a href="#salon">El salón</a></div>
+      <div><a href="#reservas">Reservas y delivery</a><br><a href="#visita">Cómo llegar</a></div>
+    </div>
+    <a class="nombre" href="#inicio" aria-label="Montecristo, inicio">Montecristo<small>Restaurant</small></a>
+    <div class="der chico"><span class="vivo" data-estado><i></i><span>Horario</span></span><a href="carta.html" class="flecha">Carta para la mesa</a></div>
+    <button class="menu-btn" id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
+  </nav>
+  <div class="hero-mid">
+    <p class="tag">Restaurante familiar<br>en Tres Arroyos</p>
+    <p class="frase">Parrilla, milanesas, pastas, pescados y mariscos. Platos abundantes y mesa larga en Av. Belgrano 638.</p>
+    <p class="der"><a class="flecha" href="#carta">Ver la carta</a></p>
+  </div>
+  <h1 class="wordmark" aria-label="Montecristo">Montecristo</h1>
+  <a class="bajar" href="#casa" aria-label="Bajar">Bajá
+    <svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1v15M1 10l6 6 6-6"/></svg>
+  </a>
+</header>
+</div>
+
+<div class="menu-cel" id="menu" hidden>
+  <div class="arriba"><span class="nombre" style="font:400 30px/.8 var(--script)">Montecristo</span><button id="cerrar">Cerrar</button></div>
+  <nav class="menu-links" aria-label="Menú">
+    <a href="carta.html">La carta</a><a href="#cocina">De la cocina</a><a href="#salon">El salón</a><a href="#reservas">Reservas</a><a href="#visita">Cómo llegar</a>
+  </nav>
+  <div class="abajo"><span class="vivo" data-estado><i></i><span>Horario</span></span><a data-wa href="#" class="flecha">WhatsApp</a></div>
+</div>
+
+<main>
+<!-- La casa -->
+<section id="casa" class="con-curva">
+  <svg class="curva" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100 Z"/></svg>
+  <div class="sec-head">
+    <p class="eyebrow ey">La casa</p>
+    <h2 class="tw">Como en <em>casa</em></h2>
+  </div>
+  <div class="pilares">
+    <article class="pilar">
+      <div class="pilar-img"><img src="fotos/salon-1.jpg" alt="Mesas con mantel, sillas de madera y piso de baldosas en el salón de Montecristo" loading="lazy"></div>
+      <h3>Un restaurante de familia</h3>
+      <p>Mantel, piso de baldosas, botellas a mano y la parrilla prendida. Venís a almorzar o a cenar sin apuro, con chicos, abuelos o con la barra de amigos.</p>
+    </article>
+    <article class="pilar">
+      <div class="pilar-img"><video src="videos/salon.mp4" poster="videos/salon.jpg" muted loop playsinline preload="none" data-auto aria-label="Recorrido por la barra y el salón"></video></div>
+      <h3>Salón, vereda o delivery</h3>
+      <p>Comé en el salón, en las mesas de afuera o pedilo y te lo llevamos. El local es accesible y tomamos reservas por WhatsApp.</p>
+    </article>
+  </div>
+</section>
+
+<!-- La frase de la casa -->
+<section class="intro theme-dark" id="frase">
+  <p class="eyebrow lugar ey">[ Av. Belgrano 638 · Tres Arroyos ]</p>
+  <p class="lead" id="lead">“Acá se viene a comer <span class="pildora"><img src="fotos/parrilla.jpg" alt="Costillar y chorizos en la parrilla"></span> sin apuro: un buen corte de la parrilla, una milanesa <span class="pildora"><img src="fotos/napolitana.jpg" alt="Milanesa napolitana con papas fritas"></span> que no entra en el plato, algo del mar <span class="pildora"><img src="fotos/cazuela.jpg" alt="Cazuela de mariscos"></span> y el postre <span class="pildora"><img src="fotos/cheesecake.jpg" alt="Cheesecake con frutos rojos"></span> para compartir <em>en familia</em>.”</p>
+  <p class="eyebrow firma">Montecristo · cocina de siempre</p>
+  <div class="datos">
+    <a class="dato" data-resenas href="#"><b data-cuenta="4.7" data-dec="1">4,7</b><span>de puntaje en Google</span></a>
+    <a class="dato" data-resenas href="#"><b data-cuenta="383">383</b><span>opiniones de clientes en Google</span></a>
+    <div class="dato"><b data-cuenta="6">6</b><span>días abiertos: los lunes descansamos</span></div>
+  </div>
+</section>
+
+<!-- La carta -->
+<section id="carta">
+  <div class="sec-head">
+    <p class="eyebrow ey">La carta</p>
+    <h2 class="tw">Para elegir <em>sin apuro</em></h2>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar la carta" id="filtros"></div>
+  <div class="carta" id="lista">
+    <div class="plato carta-cabeza" aria-hidden="true"><span class="n">Plato</span><span>Cómo viene</span><span>Sección</span><span class="pedir">Pedido</span></div>
+  </div>
+  <div class="carta-pie">
+    <p class="eyebrow">Precios y menú del día por WhatsApp · La carta completa, en el local</p>
+    <a href="carta.html" class="flecha">Ver la carta completa</a>
+  </div>
+</section>
+
+<!-- De la cocina -->
+<section id="cocina">
+  <div class="split">
+    <div class="pila" id="pila">
+      <div class="pila-marco">
+        <figure class="pila-foto"><img src="fotos/bife-huevo.jpg" alt="Bife de chorizo a caballo con papas fritas" loading="lazy"><figcaption><small>Parrilla</small><b>Bife de chorizo a caballo</b><span>Con huevo frito y papas fritas</span></figcaption></figure>
+        <figure class="pila-foto"><img src="fotos/napolitana.jpg" alt="Milanesa napolitana con papas fritas" loading="lazy"><figcaption><small>Milanesas</small><b>Milanesa napolitana</b><span>De ternera, gratinada, con papas fritas</span></figcaption></figure>
+        <figure class="pila-foto"><img src="fotos/cazuela.jpg" alt="Cazuela de mariscos con langostinos" loading="lazy"><figcaption><small>Del mar</small><b>Cazuela de mariscos</b><span>Langostinos, calamar y fideos</span></figcaption></figure>
+        <figure class="pila-foto"><img src="fotos/rabas.jpg" alt="Rabas recién fritas" loading="lazy"><figcaption><small>Para picar</small><b>Rabas</b><span>Fritas en el momento</span></figcaption></figure>
+        <figure class="pila-foto"><img src="fotos/cheesecake.jpg" alt="Cheesecake con frutos rojos" loading="lazy"><figcaption><small>Postre</small><b>Cheesecake</b><span>Con frutos rojos y crema</span></figcaption></figure>
+      </div>
+    </div>
+    <div class="cocina-texto">
+      <div>
+        <p class="eyebrow ey" style="margin-bottom:16px">De la cocina</p>
+        <h2 class="titulo tw">Los de <em>siempre</em></h2>
+      </div>
+      <ul class="favoritos" id="favoritos">
+        <li><span class="n">Bife de chorizo a caballo</span><span class="s">Parrilla</span><span class="d">Con huevo frito y papas fritas</span></li>
+        <li><span class="n">Milanesa napolitana</span><span class="s">Milanesas</span><span class="d">De ternera, gratinada, con papas fritas</span></li>
+        <li><span class="n">Cazuela de mariscos</span><span class="s">Del mar</span><span class="d">Langostinos, calamar y fideos</span></li>
+        <li><span class="n">Rabas</span><span class="s">Para picar</span><span class="d">Fritas en el momento</span></li>
+        <li><span class="n">Cheesecake</span><span class="s">Postre</span><span class="d">Con frutos rojos y crema</span></li>
+      </ul>
+      <p class="nota-google">En las opiniones de Google lo que más nombran es <b>el asado</b>, <b>el ambiente</b>, <b>el bife de chorizo</b> y <b>las papas fritas</b>. <a data-resenas href="#">Leé las opiniones</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- El salón -->
+<section id="salon" aria-labelledby="salon-t">
+  <div class="flota-escena">
+    <div>
+      <p class="eyebrow ey">El salón</p>
+      <h2 class="tw" id="salon-t">Baldosas, mantel<br>y <em>fuego</em></h2>
+      <p class="cap">Un salón cálido sobre Av. Belgrano, con la barra, las botellas a mano y la parrilla prendida. Al mediodía y a la noche, de martes a domingo.</p>
+    </div>
+  </div>
+  <div class="flota-capa" id="flotan"></div>
+</section>
+
+<div class="baldosas" aria-hidden="true"></div>
+
+<!-- Reservas y delivery -->
+<section id="reservas" class="theme-mantel con-curva">
+  <svg class="curva" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 Q500 -100 1000 100 Z"/></svg>
+  <div class="sec-head">
+    <p class="eyebrow ey">Reservas y delivery</p>
+    <h2 class="tw">Te guardamos <em>la mesa</em></h2>
+  </div>
+  <div class="filas">
+    <a class="fila" data-wa data-msg="Quería reservar una mesa para el mediodía del día ___. Somos ___ personas." href="#"><span class="cuando">Mediodía</span><span class="que">Almuerzo en el salón</span><span class="eyebrow">Martes a domingo · 11:30 a 15</span><span class="ir flecha">Reservar</span></a>
+    <a class="fila" data-wa data-msg="Quería reservar una mesa para la noche del día ___. Somos ___ personas." href="#"><span class="cuando">Noche</span><span class="que">Cena en familia o con amigos</span><span class="eyebrow">Martes a domingo · desde las 20</span><span class="ir flecha">Reservar</span></a>
+    <a class="fila" data-wa data-msg="Quería pedir delivery a la dirección ___: " href="#"><span class="cuando">Delivery</span><span class="que">Te lo llevamos a tu casa</span><span class="eyebrow">Envíos y retiro en el local</span><span class="ir flecha">Pedir</span></a>
+    <a class="fila" data-wa data-msg="¿Cuál es el menú del día de hoy?" href="#"><span class="cuando">Hoy</span><span class="que">Menú del día</span><span class="eyebrow">Preguntá qué hay hoy</span><span class="ir flecha">Consultar</span></a>
+  </div>
+
+  <div class="armar">
+    <div>
+      <h3 class="tw">Armá tu <em>reserva</em></h3>
+      <p>Elegí cuántos son, el día y el turno. Te armamos el mensaje y lo mandás por WhatsApp.</p>
+    </div>
+    <div class="tablero">
+      <div class="opcion"><span class="eyebrow">Personas</span>
+        <div class="contador"><button type="button" data-paso="-1" aria-label="Una persona menos">−</button><output id="personas" aria-live="polite">2</output><button type="button" data-paso="1" aria-label="Una persona más">+</button></div>
+      </div>
+      <div class="opcion"><span class="eyebrow">Día</span><div class="chips" id="dias"></div></div>
+      <div class="opcion"><span class="eyebrow">Turno</span>
+        <div class="chips" id="turnos"><button type="button" class="chip" aria-pressed="false" data-turno="al mediodía">Mediodía</button><button type="button" class="chip" aria-pressed="true" data-turno="a la noche">Noche</button></div>
+      </div>
+      <p class="resumen" id="resumen" aria-live="polite"></p>
+      <div><a class="btn" id="reservar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar la reserva</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Pie -->
+<footer class="theme-dark" id="visita">
+  <div class="visita">
+    <div><p class="eyebrow ey">Vení a</p><h2 class="tw">Monte<em>cristo</em></h2></div>
+    <div class="visita-info">
+      <div>
+        <h3 class="eyebrow">Dirección</h3>
+        <p class="grande"><a data-maps href="#">Av. Belgrano 638<br>Tres Arroyos</a></p>
+        <a class="mas flecha" data-ruta href="#">Cómo llegar</a>
+      </div>
+      <div>
+        <h3 class="eyebrow">Reservas y pedidos</h3>
+        <p class="grande"><a data-wa href="#">2983 55-1513</a><br><a href="https://www.instagram.com/montecristoresto/" target="_blank" rel="noopener">@montecristoresto</a></p>
+        <a class="mas flecha" href="tel:+542983551513">Llamar</a>
+      </div>
+      <div>
+        <h3 class="eyebrow"><span class="vivo" data-estado><i></i><span>Horario</span></span></h3>
+        <ul class="horas" id="horas"></ul>
+      </div>
+      <div class="mapa"><iframe id="mapa" title="Mapa de Montecristo en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </div>
+  <div class="pie-grilla">
+    <div><h3 class="eyebrow">Página</h3><ul><li><a href="carta.html">La carta completa</a></li><li><a href="#cocina">De la cocina</a></li><li><a href="#salon">El salón</a></li><li><a href="#reservas">Reservas</a></li></ul></div>
+    <div><h3 class="eyebrow">Seguinos</h3><ul><li><a href="https://www.instagram.com/montecristoresto/" target="_blank" rel="noopener">Instagram</a></li><li><a data-maps href="#">Google Maps</a></li><li><a data-resenas href="#">Opiniones</a></li></ul></div>
+    <div><h3 class="eyebrow">Pedidos</h3><ul><li><a data-wa href="#">WhatsApp</a></li><li><a data-wa data-msg="Quería pedir delivery a la dirección ___: " href="#">Delivery</a></li><li><a href="tel:+542983551513">Llamar</a></li></ul></div>
+  </div>
+  <div class="pie-marca" id="pie-marca" aria-hidden="true"><span>Montecristo</span></div>
+  <div class="pie-base">
+    <span>© 2026 Montecristo · Restaurante familiar</span>
+    <span>Página hecha por <a href="https://www.instagram.com/psocikian/" target="_blank" rel="noopener">Ian</a> · Tres Arroyos</span>
+    <span>Buen provecho</span>
+  </div>
+</footer>
+
+<button class="sonido" id="sonido" aria-pressed="false" aria-label="Poner música"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Música<span class="txt-largo"> de fondo</span></span></button>
+<audio id="musica" src="audio/bossa-nova.mp3" loop preload="none"></audio>
+<a class="wa-flota oculto" data-wa data-msg="Quería reservar una mesa para el día ___. Somos ___ personas." href="#" aria-label="Reservá por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg>Reservá</a>
+
+<div class="tenedor" aria-hidden="true"><svg viewBox="0 0 22 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v11c0 4 3 6 7 6s7-2 7-6V2M11 2v13M7.5 2v9M14.5 2v9M11 19v30"/></svg></div>
+<div class="chispas" aria-hidden="true"></div>
+
+<script src="carta.js"></script>
+<script>
+(function(){
+  // ===== DATOS DEL NEGOCIO (cambiar acá) =====
+  var LUGAR = 'Montecristo, Av. Belgrano 638, Tres Arroyos';             // lo que se busca en Google Maps
+  var RESENAS = 'https://www.google.com/maps?cid=10242773502536503316';  // ficha del local en Google Maps (opiniones)
+  var NEGOCIO = 'Montecristo';                                            // nombre en los mensajes de WhatsApp
+  var tel = '5492983551513';                                              // WhatsApp: 549 + característica sin 0 + número sin 15
+  var M = function(h){ return Math.round(h * 60); }, T = function(a, b){ return [M(a), M(b)]; };
+  var HOR = [0,1,2,3,4,5,6].map(function(d){ return d === 1 ? [] : [T(11.5,15), T(20,24)]; });  // 0 = domingo; lunes cerrado
+  // ===========================================
+
+  // ===== LA CARTA: está en carta.js (la comparte con carta.html, la carta para la mesa) =====
+  var FUERA = ['Guarniciones','Bebidas'];   // secciones que no se muestran en esta página
+  var SECCIONES = window.SECCIONES.filter(function(x){ return FUERA.indexOf(x) < 0; });
+  var CARTA = window.CARTA.filter(function(p){ return FUERA.indexOf(p.sec) < 0; }).map(function(p){ return [p.sec, p.n, p.d, p.foto || 'parrilla']; });
+
+  var raiz = document.documentElement, quieto = !raiz.classList.contains('mov');
+  var tactil = matchMedia('(hover: none)').matches;
+  var $ = function(s, c){ return (c || document).querySelector(s); }, $$ = function(s, c){ return [].slice.call((c || document).querySelectorAll(s)); };
+  var lim = function(v, a, b){ return Math.max(a, Math.min(b, v)); };
+
+  // ---------- Links: WhatsApp, Maps y opiniones ----------
+  var enMaps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LUGAR),
+      ruta = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(LUGAR);
+  function wa(msg){ return 'https://wa.me/' + tel + '?text=' + encodeURIComponent('¡Hola ' + NEGOCIO + '! ' + msg); }
+  function enlazar(c){
+    $$('[data-maps]', c).forEach(function(a){ a.href = enMaps; a.target = '_blank'; a.rel = 'noopener'; });
+    $$('[data-resenas]', c).forEach(function(a){ a.href = RESENAS; a.target = '_blank'; a.rel = 'noopener'; });
+    $$('[data-ruta]', c).forEach(function(a){ a.href = ruta; a.target = '_blank'; a.rel = 'noopener'; });
+    $$('[data-wa]', c).forEach(function(a){ a.href = wa(a.getAttribute('data-msg') || 'Vi su página y quería hacer una consulta: '); a.target = '_blank'; a.rel = 'noopener'; });
+  }
+
+  // ---------- La carta: filtros y platos ----------
+  var lista = $('#lista'), filtros = $('#filtros');
+  CARTA.forEach(function(p){
+    var f = document.createElement('div');
+    f.className = 'plato'; f.dataset.sec = p[0]; f.dataset.foto = 'fotos/' + p[3] + '.jpg';
+    f.innerHTML = '<span class="n"></span><span class="d"></span><span class="s"></span><a class="pedir flecha" data-wa href="#">Pedir</a>';
+    f.children[0].textContent = p[1]; f.children[1].textContent = p[2]; f.children[2].textContent = p[0];
+    f.querySelector('a').setAttribute('data-msg', 'Quería pedir: ' + p[1] + '. ');
+    f.querySelector('a').setAttribute('aria-label', 'Pedir ' + p[1] + ' por WhatsApp');
+    lista.appendChild(f);
+  });
+  ['Todo'].concat(SECCIONES).forEach(function(s, k){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'filtro'; b.textContent = s; b.dataset.sec = k ? s : '';
+    b.setAttribute('aria-pressed', k ? 'false' : 'true');
+    filtros.appendChild(b);
+  });
+  enlazar(document);
+
+  var pild = document.createElement('span'); pild.className = 'filtro-pildora'; filtros.prepend(pild);
+  function moverPildora(b, animar){
+    pild.classList.toggle('mueve', !!animar);
+    pild.style.width = b.offsetWidth + 'px'; pild.style.height = b.offsetHeight + 'px';
+    pild.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+  }
+  function filtrar(b){
+    $$('.filtro', filtros).forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+    moverPildora(b, true);
+    var sec = b.dataset.sec, k = 0;
+    $$('.plato[data-sec]', lista).forEach(function(f){
+      var ve = !sec || f.dataset.sec === sec;
+      f.hidden = !ve; f.classList.remove('entra');
+      if (ve && !quieto){ void f.offsetWidth; f.style.setProperty('--k', k++); f.classList.add('entra'); }
+    });
+  }
+  filtros.addEventListener('click', function(e){ var b = e.target.closest('.filtro'); if (b) filtrar(b); });
+  addEventListener('load', function(){ moverPildora($('.filtro[aria-pressed="true"]'), false); });
+  addEventListener('resize', function(){ moverPildora($('.filtro[aria-pressed="true"]'), false); });
+  if (document.fonts) document.fonts.ready.then(function(){ moverPildora($('.filtro[aria-pressed="true"]'), false); });
+
+  // estela: al pasar el mouse por la carta, las fotos de los platos siguen al cursor
+  if (!quieto && !tactil){
+    var estela = document.createElement('div'); estela.className = 'estela'; lista.appendChild(estela);
+    var fotosE = [], ie = 0, ult = null;
+    for (var n = 0; n < 7; n++){ var c = document.createElement('div'); c.className = 'estela-foto'; c.innerHTML = '<img alt="">'; estela.appendChild(c); fotosE.push(c); }
+    lista.addEventListener('mousemove', function(e){
+      var f = e.target.closest('.plato[data-foto]'); if (!f) return;
+      var r = lista.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (ult && Math.hypot(x - ult[0], y - ult[1]) < 90) return;
+      var dx = ult ? x - ult[0] : 0, dy = ult ? y - ult[1] : 0; ult = [x, y];
+      var c = fotosE[ie++ % fotosE.length]; c.querySelector('img').src = f.dataset.foto;
+      c.style.zIndex = ie;
+      var w = c.offsetWidth, h = c.offsetHeight, rot = (Math.random() - .5) * 10;
+      c.animate([
+        { opacity:0, transform:'translate(' + (x - w/2) + 'px,' + (y - h/2) + 'px) scale(.6) rotate(' + rot + 'deg)' },
+        { opacity:1, transform:'translate(' + (x - w/2) + 'px,' + (y - h/2) + 'px) scale(1) rotate(' + rot + 'deg)', offset:.25 },
+        { opacity:0, transform:'translate(' + (x - w/2 + dx * .6) + 'px,' + (y - h/2 + dy * .6 + 30) + 'px) scale(.85) rotate(' + rot * 1.5 + 'deg)' }
+      ], { duration:1100, easing:'cubic-bezier(.22,1,.36,1)', fill:'forwards' });
+    });
+    lista.addEventListener('mouseleave', function(){ ult = null; });
+  }
+  // al tocar un plato (en el celu) salta su foto
+  var salta = document.createElement('div'); salta.className = 'salta'; salta.hidden = true; salta.innerHTML = '<img alt="">'; lista.appendChild(salta);
+  var saltaT;
+  lista.addEventListener('click', function(e){
+    if (e.target.closest('a')) return;
+    var f = e.target.closest('.plato[data-foto]'); if (!f) return;
+    salta.querySelector('img').src = f.dataset.foto; salta.hidden = false;
+    var r = lista.getBoundingClientRect(), fr = f.getBoundingClientRect(), w = salta.offsetWidth, h = salta.offsetHeight;
+    var x = tactil ? fr.right - r.left - w - 70 : e.clientX - r.left - w / 2, y = fr.top - r.top - h + 10;
+    salta.style.transform = 'translate(' + Math.max(0, x) + 'px,' + y + 'px)';
+    if (!quieto) salta.animate([{ transform:salta.style.transform + ' scale(.4)', opacity:0 }, { transform:salta.style.transform + ' scale(1.06)', opacity:1, offset:.6 }, { transform:salta.style.transform + ' scale(1)', opacity:1 }], { duration:450, easing:'cubic-bezier(.34,1.56,.64,1)' });
+    clearTimeout(saltaT); saltaT = setTimeout(function(){ salta.hidden = true; }, 2200);
+  });
+
+  // ---------- El salón: fotos que flotan ----------
+  // [foto, arriba vh, izquierda vw, ancho vw, velocidad, izquierda celu, ancho celu]
+  var FLOTAN = [
+    ['salon-1',70,6,24,1,4,56],['napolitana',96,70,15,1.25,54,40],['parrilla',150,38,22,.85,8,62],
+    ['rabas',182,8,13,1.3,60,34],['frente-noche',232,62,26,1,8,72],['v:cazuela',268,24,14,1.2,56,36],
+    ['cheesecake',312,74,18,.9,6,50],['bife-huevo',346,44,14,1.15,52,40],['salon-2',392,6,26,1,8,72],
+    ['gramajo',424,66,14,1.3,58,36],['copa-helada',458,30,13,1.1,10,38],['lomo-salsa',486,74,18,.9,48,48]
+  ];
+  var capa = $('#flotan');
+  FLOTAN.forEach(function(d){
+    var el = document.createElement('div'); el.className = 'flota'; el.dataset.v = d[4];
+    el.style.cssText = '--y:' + d[1] + ';--x:' + d[2] + ';--w:' + d[3] + ';--mx:' + d[5] + ';--mw:' + d[6];
+    var g = document.createElement('div'); g.className = 'g';
+    var m;
+    if (d[0].indexOf('v:') === 0){ m = document.createElement('video'); m.src = 'videos/' + d[0].slice(2) + '.mp4'; m.poster = 'videos/' + d[0].slice(2) + '.jpg'; m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.setAttribute('data-auto', ''); m.setAttribute('aria-label', 'Cazuela de mariscos en la olla'); }
+    else { m = document.createElement('img'); m.src = 'fotos/' + d[0] + '.jpg'; m.loading = 'lazy'; m.alt = ''; }
+    g.appendChild(m); el.appendChild(g); capa.appendChild(el);
+    function forma(w, h){ if (!w || !h) return; if (h >= w){ g.style.setProperty('--rx','50%'); g.style.setProperty('--ry', (w / 2 / h * 100) + '%'); } else { g.style.setProperty('--ry','50%'); g.style.setProperty('--rx', (h / 2 / w * 100) + '%'); } }
+    if (m.tagName === 'IMG') m.addEventListener('load', function(){ forma(m.naturalWidth, m.naturalHeight); }); else forma(9, 16);
+  });
+  if (quieto){ capa.style.position = 'static'; }
+
+  // ---------- Videos: arrancan solos cuando se ven, y se pausan cuando no ----------
+  var vidIO = new IntersectionObserver(function(es){
+    es.forEach(function(e){ var v = e.target; if (e.isIntersecting && !quieto){ v.preload = 'auto'; var p = v.play(); if (p) p.catch(function(){}); } else v.pause(); });
+  }, { rootMargin:'100px' });
+  $$('video[data-auto]').concat([$('.hero-video')]).forEach(function(v){ vidIO.observe(v); });
+  if (quieto){ $('.hero-video').removeAttribute('autoplay'); $('.hero-video').pause(); }
+
+  // ---------- Títulos: palabras que suben ----------
+  $$('.tw').forEach(function(t){
+    var i = 0;
+    (function partir(nodo){
+      [].slice.call(nodo.childNodes).forEach(function(c){
+        if (c.nodeType === 3){
+          var fr = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(p){
+            if (!p) return;
+            if (/^\s+$/.test(p)){ fr.appendChild(document.createTextNode(p)); return; }
+            var w = document.createElement('span'), s = document.createElement('span');
+            w.className = 'w'; s.textContent = p; s.style.setProperty('--i', i++); w.appendChild(s); fr.appendChild(w);
+          });
+          nodo.replaceChild(fr, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') partir(c);
+      });
+    })(t);
+  });
+  var aparece = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); aparece.unobserve(e.target); } }); }, { rootMargin:'0px 0px -12% 0px' });
+  $$('.tw, .ey, .datos').forEach(function(t){ aparece.observe(t); });
+
+  // ---------- En celu: las fotos se redondean al pasar por el medio ----------
+  if (tactil){
+    var medio = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('en-vista', e.isIntersecting); }); }, { rootMargin:'-35% 0px -35% 0px' });
+    $$('.pilar, .g').forEach(function(p){ medio.observe(p); });
+  }
+
+  // ---------- Números que cuentan ----------
+  var cuenta = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return; cuenta.unobserve(e.target);
+      $$('[data-cuenta]', e.target).forEach(function(b){
+        var fin = +b.dataset.cuenta, dec = +(b.dataset.dec || 0), t0 = null;
+        if (quieto) return;
+        (function paso(t){ if (!t0) t0 = t; var k = lim((t - t0) / 1600, 0, 1), v = fin * (1 - Math.pow(1 - k, 3));
+          b.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(paso); })(performance.now());
+      });
+    });
+  }, { threshold:.4 });
+  cuenta.observe($('.datos'));
+
+  // ---------- La frase: las palabras se entintan al bajar ----------
+  var lead = $('#lead'), palabras = [];
+  (function partir(nodo){
+    [].slice.call(nodo.childNodes).forEach(function(c){
+      if (c.nodeType === 3){
+        var fr = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(p){
+          if (!p) return;
+          if (/^\s+$/.test(p)){ fr.appendChild(document.createTextNode(p)); return; }
+          var s = document.createElement('span'); s.className = 'p'; s.textContent = p; fr.appendChild(s); palabras.push(s);
+        });
+        nodo.replaceChild(fr, c);
+      } else if (c.classList && c.classList.contains('pildora')){ palabras.push(c); }
+      else if (c.nodeType === 1) partir(c);
+    });
+  })(lead);
+
+  // ---------- Portada: el nombre gigante, letra por letra ----------
+  var hero = $('.hero'), pin = $('.hero-pin'), wm = $('.wordmark'), mid = $('.hero-mid'), hv = $('.hero-video'), bajar = $('.bajar');
+  var letras = [], celu = null;
+  function armarNombre(){
+    var esCelu = innerWidth <= 860; if (esCelu === celu) return medirNombre(); celu = esCelu;
+    var lineas = esCelu ? ['Monte','cristo'] : ['Montecristo'];
+    wm.innerHTML = ''; letras = [];
+    lineas.forEach(function(l){
+      var ln = document.createElement('span'); ln.className = 'linea'; ln.setAttribute('aria-hidden','true');
+      l.split('').forEach(function(ch){
+        var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch;
+        s._d = Math.random() * .42; s._r = (Math.random() - .5) * 50; s._x = (Math.random() - .5) * 40;
+        ln.appendChild(s); letras.push(s);
+      });
+      wm.appendChild(ln);
+    });
+    medirNombre();
+  }
+  function medirNombre(){
+    wm.style.setProperty('--wm', '100px'); hero.style.setProperty('--wm', '100px');
+    var ancho = Math.max.apply(null, $$('.linea', wm).map(function(l){ var r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width; }));
+    var disp = innerWidth - 2 * parseFloat(getComputedStyle(hero.querySelector('.nav')).paddingLeft);
+    var fs = 100 * disp / ancho;
+    if (!celu) fs = Math.min(fs, innerHeight * .34);
+    hero.style.setProperty('--wm', fs + 'px'); wm.style.setProperty('--wm', fs + 'px');
+  }
+  armarNombre();
+  if (document.fonts) document.fonts.ready.then(medirNombre);
+  addEventListener('resize', armarNombre);
+
+  // ---------- Bordes curvos ----------
+  var curvas = $$('.curva');
+
+  // ---------- De la cocina: fotos que se apilan ----------
+  var pila = $('#pila'), pfotos = $$('.pila-foto', pila), favs = $$('#favoritos li');
+  pila.style.setProperty('--n', pfotos.length);
+  pfotos.forEach(function(f, k){ f.style.setProperty('--k', k); });
+
+  // ---------- Un solo bucle de scroll ----------
+  var pedido = false;
+  function cuadro(){
+    pedido = false;
+    var vh = innerHeight, y = scrollY;
+    // portada
+    if (!quieto){
+      var pr = pin.getBoundingClientRect(), p = lim(-pr.top / Math.max(1, pr.height - vh), 0, 1);
+      var hh = hero.offsetHeight, wr = wm.offsetTop;
+      letras.forEach(function(s){
+        var t = lim((p - s._d) / .5, 0, 1), e = t * t;
+        s.style.transform = t ? 'translate(' + (s._x * t) + 'px,' + (e * (hh - wr + 40)) + 'px) rotate(' + (s._r * e) + 'deg)' : '';
+        s.style.filter = t ? 'blur(' + (t * 7).toFixed(1) + 'px)' : '';
+        s.style.opacity = 1 - t * .35;
+      });
+      mid.style.opacity = 1 - lim(p * 2.4, 0, 1);
+      mid.style.transform = 'translateY(' + (-p * 60) + 'px)';
+      hv.style.transform = 'scale(' + (1.04 + p * .08) + ')';
+      hv.style.filter = p > .01 ? 'blur(' + (p * 6).toFixed(1) + 'px)' : '';
+    }
+    bajar.style.opacity = y > 40 ? 0 : 1;
+    $('.wa-flota').classList.toggle('oculto', y < vh * .8);
+    // curvas
+    curvas.forEach(function(c){
+      var r = c.parentNode.getBoundingClientRect().top / vh, k = lim(r, 0, 1);
+      c.firstElementChild.setAttribute('d', 'M0 100 Q500 ' + (100 - 200 * k).toFixed(1) + ' 1000 100 Z');
+    });
+    // frase
+    if (!quieto){
+      var lr = lead.getBoundingClientRect(), a = vh * .85, b = vh * .45;
+      var q = lim((a - lr.top) / ((a - b) + lr.height), 0, 1), lit = Math.round(q * palabras.length);
+      palabras.forEach(function(w, i){ w.classList.toggle(w.classList.contains('pildora') ? 'abre' : 'tinta', i < lit); });
+    }
+    // pila de fotos
+    if (!quieto && innerWidth > 860){
+      var r = pila.getBoundingClientRect(), stick = vh * .12;
+      var step = (pila.offsetHeight - pila.querySelector('.pila-marco').offsetHeight) / Math.max(1, pfotos.length - 1);
+      var s = stick - r.top, actual = 0, tt = pfotos.map(function(f, k){ return k ? lim((s - (k - 1) * step) / step, 0, 1) : 1; });
+      pfotos.forEach(function(f, k){
+        if (tt[k] > .5) actual = k;
+        var encima = 0; for (var j = k + 1; j < pfotos.length; j++) encima += tt[j];
+        // la que entra sube desde abajo; la de abajo sube un poco más lento y se oscurece (sin achicarse, así no quedan bordes)
+        f.style.transform = tt[k] < 1 ? 'translateY(' + ((1 - tt[k]) * 100).toFixed(2) + '%)' : 'translateY(' + (-Math.min(encima, 1) * 14).toFixed(2) + '%)';
+        f.style.filter = encima ? 'brightness(' + (1 - Math.min(encima, 1) * .45).toFixed(2) + ')' : '';
+      });
+      favs.forEach(function(li, k){ li.classList.toggle('ahora', k === actual && r.top < vh * .6 && r.bottom > vh * .4); });
+    } else if (!quieto){
+      // celu: la tarjeta de abajo se achica y oscurece a medida que la tapa la siguiente
+      pfotos.forEach(function(f, k){
+        var sig = pfotos[k + 1]; if (!sig){ f.style.transform = ''; f.style.filter = ''; return; }
+        var a = f.getBoundingClientRect(), b2 = sig.getBoundingClientRect(), t = lim(1 - (b2.top - a.top) / a.height, 0, 1);
+        f.style.transform = t ? 'scale(' + (1 - t * .07).toFixed(3) + ')' : '';
+        f.style.filter = t ? 'brightness(' + (1 - t * .4).toFixed(2) + ')' : '';
+      });
+    }
+    // salón flotante
+    if (!quieto){
+      var sr = $('#salon').getBoundingClientRect();
+      if (sr.top < vh && sr.bottom > 0){
+        $$('.flota', capa).forEach(function(el){ el.style.transform = 'translate3d(0,' + (sr.top * (+el.dataset.v - 1)).toFixed(1) + 'px,0)'; });
+      }
+    }
+    // marca del pie
+    ajustarPie();
+  }
+  function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(cuadro); } }
+  addEventListener('scroll', pedir, { passive:true });
+  addEventListener('resize', pedir);
+
+  var pm = $('#pie-marca span'), pmAncho = 0;
+  function ajustarPie(){
+    var w = pm.parentNode.clientWidth; if (w === pmAncho) return; pmAncho = w;
+    pm.style.fontSize = '100px'; pm.parentNode.style.fontSize = '100px';
+    var r = document.createRange(); r.selectNodeContents(pm);
+    pm.parentNode.style.fontSize = (100 * w / r.getBoundingClientRect().width) + 'px'; pm.style.fontSize = '';
+  }
+  if (document.fonts) document.fonts.ready.then(function(){ pmAncho = 0; ajustarPie(); medirNombre(); pedir(); });
+  cuadro();
+
+  // ---------- Horario en vivo ----------
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var ar = new Intl.DateTimeFormat('en-US', { weekday:'short', hour:'numeric', minute:'numeric', hourCycle:'h23', timeZone:'America/Argentina/Buenos_Aires' }).formatToParts(new Date()),
+      parte = function(t){ return ar.filter(function(x){ return x.type === t; })[0].value; },
+      hoy = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parte('weekday')), ahora = +parte('hour') * 60 + +parte('minute');
+  function hora(m){ if (m >= 1440) return '00'; var h = Math.floor(m / 60), mm = m % 60; return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); }
+  var abierto = HOR[hoy].some(function(x){ return ahora >= x[0] && ahora < x[1]; }), txt = 'Abierto ahora';
+  if (!abierto){
+    var luego = HOR[hoy].filter(function(x){ return x[0] > ahora; })[0];
+    if (luego) txt = 'Abre hoy a las ' + hora(luego[0]);
+    else for (var k = 1; k <= 7; k++){ var dd = (hoy + k) % 7; if (HOR[dd].length){ txt = 'Abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[dd]) + ' a las ' + hora(HOR[dd][0][0]); break; } }
+  } else {
+    var tramo = HOR[hoy].filter(function(x){ return ahora >= x[0] && ahora < x[1]; })[0];
+    txt = 'Abierto hasta las ' + hora(tramo[1]);
+  }
+  $$('[data-estado]').forEach(function(el){ el.classList.toggle('abierto', abierto); el.querySelector('span').textContent = txt; });
+  var horas = $('#horas');
+  [2,3,4,5,6,0,1].forEach(function(d){
+    var li = document.createElement('li'); if (d === hoy) li.className = 'hoy';
+    li.innerHTML = '<span></span><span></span>';
+    li.children[0].textContent = DIAS[d].charAt(0).toUpperCase() + DIAS[d].slice(1);
+    li.children[1].textContent = HOR[d].length ? HOR[d].map(function(x){ return hora(x[0]) + ' – ' + hora(x[1]); }).join(' · ') : 'Cerrado';
+    horas.appendChild(li);
+  });
+
+  // ---------- Armá tu reserva ----------
+  var personas = 2, diaSel = null, turno = $('#turnos [aria-pressed="true"]').dataset.turno, dias = $('#dias');
+  var opciones = [];
+  for (var j = 0; opciones.length < 6 && j < 10; j++){
+    var d = (hoy + j) % 7; if (!HOR[d].length) continue;
+    opciones.push({ txt: j === 0 ? 'Hoy' : j === 1 ? 'Mañana' : DIAS[d].charAt(0).toUpperCase() + DIAS[d].slice(1), msg: j === 0 ? 'hoy' : j === 1 ? 'mañana' : 'el ' + DIAS[d] });
+  }
+  opciones.forEach(function(o, k){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = o.txt; b.dataset.msg = o.msg;
+    b.setAttribute('aria-pressed', k === 0); dias.appendChild(b);
+  });
+  diaSel = opciones[0] ? opciones[0].msg : 'el día ___';
+  function resumir(){
+    $('#personas').textContent = personas;
+    var frase = 'Mesa para ' + personas + (personas === 1 ? ' persona' : ' personas') + ', ' + diaSel + ' ' + turno + '.';
+    $('#resumen').textContent = frase;
+    $('#reservar').href = wa('Quería reservar una mesa para ' + personas + (personas === 1 ? ' persona' : ' personas') + ' ' + diaSel + ' ' + turno + '. ¿Tienen lugar?');
+  }
+  $$('[data-paso]').forEach(function(b){ b.addEventListener('click', function(){ personas = lim(personas + +b.dataset.paso, 1, 30); resumir(); }); });
+  function elegir(grupo, cb){ grupo.addEventListener('click', function(e){ var b = e.target.closest('.chip'); if (!b) return; $$('.chip', grupo).forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); cb(b); resumir(); }); }
+  elegir(dias, function(b){ diaSel = b.dataset.msg; });
+  elegir($('#turnos'), function(b){ turno = b.dataset.turno; });
+  resumir();
+
+  // ---------- Mapa ----------
+  var mapa = $('#mapa');
+  mapa.onload = function(){ mapa.style.opacity = 1; };
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ mapa.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(LUGAR) + '&z=16&hl=es&output=embed'; o.disconnect(); } }, { rootMargin:'400px' }).observe(mapa);
+
+  // ---------- Menú del celular ----------
+  var menu = $('#menu'), abrir = $('#abrir');
+  function menuAbierto(si){ menu.hidden = !si; abrir.setAttribute('aria-expanded', si); document.body.classList.toggle('menu-abierto', si); if (si) $('#cerrar').focus(); }
+  abrir.addEventListener('click', function(){ menuAbierto(true); });
+  $('#cerrar').addEventListener('click', function(){ menuAbierto(false); abrir.focus(); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) menuAbierto(false); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) menuAbierto(false); });
+
+  // ---------- Pantalla de carga: se levanta con el borde curvo ----------
+  var carga = $('.carga');
+  if (raiz.classList.contains('cargando')){
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    var listo = new Promise(function(r){ if (document.readyState === 'complete') r(); else addEventListener('load', r); });
+    var minimo = new Promise(function(r){ setTimeout(r, 2100); });
+    var tope = new Promise(function(r){ setTimeout(r, 4500); });
+    Promise.race([Promise.all([listo, minimo]), tope]).then(function(){
+      carga.classList.add('lista');
+      var path = $('.carga-fondo path'), t0 = null, dur = 1000;
+      (function paso(t){
+        if (!t0) t0 = t; var k = lim((t - t0) / dur, 0, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        var base = 100 - e * 100, curva = Math.sin(k * Math.PI) * 22;
+        path.setAttribute('d', 'M0 0H100V' + base.toFixed(2) + 'Q50 ' + (base - curva).toFixed(2) + ' 0 ' + base.toFixed(2) + 'Z');
+        $('.frente').style.transform = 'translateY(' + (-e * 40) + 'vh)'; $('.frente').style.opacity = 1 - e * 1.4;
+        $('.carga-nombre').style.opacity = .8 - e * 2;
+        if (k < 1) requestAnimationFrame(paso);
+        else { raiz.classList.remove('cargando'); try{ sessionStorage.setItem('mc-visto', '1'); }catch(err){} }
+      })(performance.now());
+    });
+  }
+
+  // ---------- Cursor: tenedor con chispas (solo compu) ----------
+  if (!quieto && matchMedia('(pointer: fine)').matches){
+    var ten = $('.tenedor'), capaCh = $('.chispas'), mx = -100, my = -100, tx = -100, ty = -100, vx = 0, ang = 0, ultCh = 0;
+    addEventListener('mousemove', function(e){
+      mx = e.clientX; my = e.clientY; ten.classList.add('on');
+      ten.classList.toggle('grande', !!e.target.closest('a, button'));
+      var deb = document.elementFromPoint(mx, my), sec = deb && deb.closest('section, footer, header, .menu-cel');
+      var oscuro = !sec || sec.classList.contains('theme-dark') || sec.classList.contains('hero') || sec.classList.contains('menu-cel') || (deb && /IMG|VIDEO/.test(deb.tagName));
+      ten.style.color = oscuro ? 'var(--mantel)' : 'var(--carbon)';
+    });
+    document.addEventListener('mouseleave', function(){ ten.classList.remove('on'); });
+    (function mover(t){
+      var px = tx; tx += (mx - tx) * .22; ty += (my - ty) * .22; vx = tx - px;
+      ang += (lim(vx * 1.6, -35, 35) - ang) * .15;
+      ten.style.transform = 'translate(' + (tx + 14) + 'px,' + (ty + 6) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
+      var vel = Math.hypot(mx - tx, my - ty);
+      if (vel > 40 && t - ultCh > 28 && ten.classList.contains('on')){
+        ultCh = t;
+        var c = document.createElement('i'); c.className = 'chispa'; capaCh.appendChild(c);
+        var dx = (Math.random() - .5) * 60 - vx * 2, dy = -40 - Math.random() * 70;
+        c.animate([{ transform:'translate(' + (tx + 24) + 'px,' + (ty + 4) + 'px) scale(1)', opacity:1 }, { transform:'translate(' + (tx + 24 + dx) + 'px,' + (ty + 4 + dy) + 'px) scale(.2)', opacity:0 }], { duration:700 + Math.random() * 500, easing:'cubic-bezier(.2,.6,.4,1)' }).onfinish = function(){ c.remove(); };
+      }
+      requestAnimationFrame(mover);
+    })(0);
+  }
+
+  // ---------- Música de fondo: bossa nova, entra y sale suave ----------
+  var bSon = $('#sonido'), musica = $('#musica'), fade = null, VOL = .55;
+  function fundir(hasta, ms, fin){
+    clearInterval(fade); var desde = musica.volume, t0 = Date.now();
+    fade = setInterval(function(){
+      var k = Math.min(1, (Date.now() - t0) / ms); musica.volume = desde + (hasta - desde) * k;
+      if (k === 1){ clearInterval(fade); if (fin) fin(); }
+    }, 40);
+  }
+  function arrancar(){ musica.volume = 0; var p = musica.play(); if (p && p.catch) p.catch(function(){ marcar(false); }); fundir(VOL, 1500); }
+  function parar(){ fundir(0, 600, function(){ musica.pause(); }); }
+  // si el tema no está subido, el botón no se muestra
+  fetch(musica.getAttribute('src'), { method:'HEAD' }).then(function(r){ if (!r.ok) bSon.hidden = true; }).catch(function(){ bSon.hidden = true; });
+  function marcar(on){ bSon.setAttribute('aria-pressed', on); bSon.setAttribute('aria-label', on ? 'Apagar la música' : 'Poner música'); }
+  bSon.addEventListener('click', function(){
+    var on = bSon.getAttribute('aria-pressed') !== 'true';
+    marcar(on); on ? arrancar() : parar();
+  });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && !musica.paused){ parar(); marcar(false); } });
+})();
+</script>
+</body>
+</html>
