@@ -285,7 +285,15 @@
   @media (max-width:800px){.pasos ol{grid-template-columns:1fr}}
 
   /* ---------- cintas en movimiento ---------- */
-  .cinta{background:var(--crema);padding:70px 0 20px;overflow:hidden}
+  .cinta{background:var(--crema);padding:70px 0 20px;overflow:hidden;position:relative}
+  .sello-cinta{position:absolute;right:9%;top:calc(50% + 22px);transform:translateY(-50%);z-index:3;width:128px;height:128px;border-radius:50%;background:var(--azul);color:var(--manteca);display:grid;place-items:center;text-decoration:none;box-shadow:0 14px 30px rgba(0,25,12,.35);transition:transform .35s var(--ease)}
+  .sello-cinta:hover{transform:translateY(-50%) scale(1.07)}
+  .sello-cinta:active{transform:translateY(-50%) scale(.95)}
+  .sello-cinta .aro{position:absolute;inset:0;width:100%;height:100%;animation:gira 16s linear infinite}
+  .sello-cinta .pin{width:38px;height:38px;animation:salta 2.4s var(--ease) infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+  @media (max-width:700px){.sello-cinta{width:96px;height:96px;right:14px;top:calc(50% + 14px)}.sello-cinta .pin{width:30px;height:30px}}
   .cinta-fila{margin-inline:-40px;padding:16px 0;transform:rotate(-2.5deg);box-shadow:0 18px 30px -18px rgba(0,25,12,.35)}
   .cinta-fila.uno{background:var(--azul);color:var(--manteca);position:relative;z-index:2}
   .cinta-fila.dos{background:var(--manteca);color:var(--azul);transform:rotate(1.8deg);margin-top:-6px}
@@ -295,7 +303,7 @@
   .cinta-pista span::after{content:"";width:.55em;height:.55em;margin:0 .9em;background:currentColor;flex:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
   .cinta-fila.dos .cinta-pista span{font-family:var(--serif);text-transform:none;font-size:clamp(1.15rem,2.5vw,1.8rem);letter-spacing:0}
   @keyframes cinta{to{transform:translateX(-50%)}}
-  @media (max-width:700px){.cinta{padding:56px 0 6px}.cinta-fila{padding:12px 0}}
+  @media (max-width:700px){.cinta{padding:56px 0 34px}.cinta-fila{padding:12px 0}}
 
   /* ---------- opiniones ---------- */
   .opiniones{background:var(--crema);padding:90px 0 30px}
@@ -355,8 +363,8 @@
   }
 
   /* botón flotante y aviso */
-  .flotante{position:fixed;right:18px;bottom:18px;z-index:45;background:var(--manteca);color:var(--azul);border-radius:999px;padding:13px 18px;display:flex;align-items:center;gap:9px;font-family:var(--titulo);font-size:11px;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,42,19,.3);transform:translateY(140%);opacity:0;transition:transform .5s var(--ease), opacity .4s}
-  .flotante.ver{transform:none;opacity:1}
+  .flotante{position:fixed;right:18px;bottom:18px;z-index:45;background:var(--manteca);color:var(--azul);border-radius:999px;padding:13px 18px;display:flex;align-items:center;gap:9px;font-family:var(--titulo);font-size:11px;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,42,19,.3);transition:transform .2s var(--ease);animation:asoma .6s .4s var(--ease) both}
+  @keyframes asoma{from{transform:translateY(140%)}to{transform:none}}
   body.sin-scroll .demo{opacity:0;pointer-events:none}
   .flotante svg{width:20px;height:20px}
   .demo{position:fixed;left:18px;bottom:18px;z-index:45;background:var(--azul-osc);color:var(--crema);font-size:.75rem;padding:8px 14px;border-radius:999px;opacity:.95}
@@ -376,7 +384,7 @@
   .revela.visto img,.revela.visto video{transform:none}
   @media (prefers-reduced-motion:reduce){
     .aparece,.revela,.revela img,.revela video{opacity:1;transform:none;clip-path:none;transition:none}
-    .cinta-pista{animation:none}
+    .cinta-pista,.sello-cinta .aro,.sello-cinta .pin{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
 </style>
@@ -526,36 +534,6 @@
     </div>
   </section>
 
-  <section class="sucursales" id="sucursales">
-    <div class="ancho">
-      <div class="suc-cabeza">
-        <h2 class="titulo">En el corazón<br>de Tres Arroyos</h2>
-        <div class="horario"><b>2 locales</b><span>y uno nuevo<br>en camino</span></div>
-      </div>
-      <div class="locales">
-        <div class="local activo" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
-          <div><strong>Lavalle 52</strong><small>Todos los días de 6 a 22 · Encargos al <span style="white-space:nowrap">2983 50-5050</span></small></div>
-          <div class="estado" id="estado"><i></i><span>—</span></div>
-        </div>
-        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="San Lorenzo y Azcuénaga" data-q="-38.3755621,-60.2815188" data-llegar="-38.3755621,-60.2815188">
-          <div><strong>San Lorenzo y Azcuénaga</strong><small>Horario a confirmar · 4,7 ★ en Google</small></div>
-          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ver mapa</span>
-        </div>
-        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="Av. Libertad y Castelli (próximamente)" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
-          <img class="mini" src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><div style="flex:1"><strong>Nuevo local <span class="nuevo ticket">Próximamente</span></strong><small>Av. Libertad y Castelli · Algo se está horneando: muy pronto abrimos nuestra nueva casa.</small></div>
-        </div>
-      </div>
-      <div class="mapa revela">
-        <iframe id="mapa" loading="lazy" title="Mapa de Mio Figlio" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mio%20Figlio%2C%20Lavalle%2052%2C%20Tres%20Arroyos&z=16&output=embed"></iframe>
-        <div class="mapa-ficha"><small>Estás viendo</small><strong id="mapa-nombre">Lavalle 52</strong><a class="btn btn-manteca" id="llegar" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mio+Figlio+Lavalle+52+Tres+Arroyos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
-      </div>
-      <div class="suc-pie">
-        <a class="btn btn-borde" data-wa href="#">Hacer un encargo</a>
-        <p>No hacemos envíos: pasá a retirar tu encargo por el local.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="tarjetas" id="encargos">
     <div class="ancho">
       <h2 class="titulo aparece">Para tu mesa,<br>tus fiestas y tus mates</h2>
@@ -592,9 +570,13 @@
     </div>
   </section>
 
-  <div class="cinta" aria-hidden="true">
-    <div class="cinta-fila uno"><div class="cinta-pista"><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span></div></div>
-    <div class="cinta-fila dos"><div class="cinta-pista"><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span></div></div>
+  <div class="cinta">
+    <div class="cinta-fila uno" aria-hidden="true"><div class="cinta-pista"><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span></div></div>
+    <div class="cinta-fila dos" aria-hidden="true"><div class="cinta-pista"><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span></div></div>
+    <a class="sello-cinta" href="#sucursales" aria-label="Encontranos acá: ver los locales">
+      <svg class="aro" viewBox="0 0 120 120" aria-hidden="true"><path id="aro-c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="10.4" letter-spacing="1.6" fill="currentColor"><textPath href="#aro-c">ENCONTRANOS ACÁ · ENCONTRANOS ACÁ ·</textPath></text></svg>
+      <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    </a>
   </div>
 
   <section class="opiniones" id="opiniones">
@@ -629,6 +611,35 @@
       </div>
     </div>
     <div class="gigante dos" aria-hidden="true">Panadería · Confitería</div>
+  </section>
+  <section class="sucursales" id="sucursales">
+    <div class="ancho">
+      <div class="suc-cabeza">
+        <h2 class="titulo">En el corazón<br>de Tres Arroyos</h2>
+        <div class="horario"><b>2 locales</b><span>y uno nuevo<br>en camino</span></div>
+      </div>
+      <div class="locales">
+        <div class="local activo" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
+          <div><strong>Lavalle 52</strong><small>Todos los días de 6 a 22 · Encargos al <span style="white-space:nowrap">2983 50-5050</span></small></div>
+          <div class="estado" id="estado"><i></i><span>—</span></div>
+        </div>
+        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="San Lorenzo y Azcuénaga" data-q="-38.3755621,-60.2815188" data-llegar="-38.3755621,-60.2815188">
+          <div><strong>San Lorenzo y Azcuénaga</strong><small>Horario a confirmar · 4,7 ★ en Google</small></div>
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ver mapa</span>
+        </div>
+        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="Av. Libertad y Castelli (próximamente)" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
+          <img class="mini" src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><div style="flex:1"><strong>Nuevo local <span class="nuevo ticket">Próximamente</span></strong><small>Av. Libertad y Castelli · Algo se está horneando: muy pronto abrimos nuestra nueva casa.</small></div>
+        </div>
+      </div>
+      <div class="mapa revela">
+        <iframe id="mapa" loading="lazy" title="Mapa de Mio Figlio" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mio%20Figlio%2C%20Lavalle%2052%2C%20Tres%20Arroyos&z=16&output=embed"></iframe>
+        <div class="mapa-ficha"><small>Estás viendo</small><strong id="mapa-nombre">Lavalle 52</strong><a class="btn btn-manteca" id="llegar" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mio+Figlio+Lavalle+52+Tres+Arroyos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
+      </div>
+      <div class="suc-pie">
+        <a class="btn btn-borde" data-wa href="#">Hacer un encargo</a>
+        <p>No hacemos envíos: pasá a retirar tu encargo por el local.</p>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -737,7 +748,7 @@
   pil.addEventListener('scroll', marcarPilar, {passive:true}); marcarPilar();
 
   // todo lo que se mueve con el scroll, en un solo cuadro de animación
-  var flot = document.querySelector('.flotante'), ultimo = 0, acum = 0, pend = false, vel = 0;
+  var ultimo = 0, acum = 0, pend = false, vel = 0;
   var para = [].slice.call(document.querySelectorAll('[data-parallax]')), seg = document.getElementById('seguinos');
   function cuadro(){
     pend = false;
@@ -752,7 +763,6 @@
     }
     ultimo = y;
     vel = Math.max(vel, Math.abs(d));
-    flot.classList.toggle('ver', y > vh * .55 && !menu.classList.contains('abierto'));
     if (quieto) return;
     para.forEach(function(el){
       var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
