@@ -289,6 +289,12 @@
   .local-datos li{display:flex;align-items:flex-start;gap:10px}
   .local-datos svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--manteca)}
   .local-datos b{font-weight:600}
+  .local-datos a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;transition:text-decoration-color .3s}
+  .local-datos a:hover{text-decoration-color:currentColor}
+  .mapa-ficha strong a{color:inherit;text-decoration:none}
+  .mapa-ficha strong a:hover{text-decoration:underline;text-underline-offset:3px}
+  .pie-datos a{color:inherit;text-decoration:none}
+  .pie-datos a:hover b,.pie-datos a:hover span{text-decoration:underline;text-underline-offset:3px}
   .local .ir{margin-top:auto;display:flex;align-items:center;gap:8px;font-family:var(--titulo);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;transition:opacity .3s,color .3s}
   .local .ir svg{width:14px;height:14px;transition:transform .3s var(--ease)}
   @media (hover:hover){.local:hover .ir{opacity:1}.local:hover .ir svg{transform:translateX(4px)}}
@@ -390,6 +396,7 @@
   .cinta-fila.uno{background:var(--azul);color:var(--manteca);position:relative;z-index:2}
   .cinta-fila.dos{background:var(--manteca);color:var(--azul);transform:rotate(1.8deg);margin-top:-6px}
   .cinta-pista{display:flex;width:max-content;animation:cinta 34s linear infinite;will-change:transform}
+  .cinta-fila.pausa .cinta-pista{animation-play-state:paused}
   .cinta-fila.dos .cinta-pista{animation-direction:reverse;animation-duration:40s}
   .cinta-pista span{font-family:var(--titulo);text-transform:uppercase;font-size:clamp(1rem,2.2vw,1.55rem);letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center}
   .cinta-pista span::after{content:"";width:.55em;height:.55em;margin:0 .9em;background:currentColor;flex:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
@@ -541,7 +548,7 @@
       <a href="#historia">Nuestra historia</a>
       <a href="#productos">Productos</a>
     </nav>
-    <a class="logo" href="#" aria-label="El Nuevo Ciervo, inicio"><img src="fotos/logo-oscuro.png" alt="El Nuevo Ciervo" width="480" height="540"></a>
+    <a class="logo" href="#" aria-label="El Nuevo Ciervo, inicio"><img src="fotos/logo-oscuro.png" alt="El Nuevo Ciervo" width="400" height="450"></a>
     <nav class="der">
       <a href="#encargos">Encargos</a>
       <a href="#opiniones">Opiniones</a>
@@ -617,9 +624,9 @@
     <div class="banda" role="region" aria-roledescription="carrusel" aria-label="Fotos de nuestros productos">
       <div class="banda-fotos">
         <figure class="bf activa"><img src="fotos/banda-1.jpg" alt="Pan dulce artesanal" onerror="this.remove()"><figcaption>Pan dulce artesanal</figcaption></figure>
-        <figure class="bf"><img src="fotos/banda-2.jpg" alt="Donas azucaradas" loading="lazy" onerror="this.remove()"><figcaption>Donas del día</figcaption></figure>
-        <figure class="bf"><img src="fotos/banda-3.jpg" alt="Tartas de la casa" loading="lazy" onerror="this.remove()"><figcaption>Tartas de la casa</figcaption></figure>
-        <figure class="bf"><img src="fotos/banda-4.jpg" alt="Medialunas" loading="lazy" onerror="this.remove()"><figcaption>Medialunas recién horneadas</figcaption></figure>
+        <figure class="bf"><img src="fotos/banda-2.jpg" alt="Donas azucaradas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Donas del día</figcaption></figure>
+        <figure class="bf"><img src="fotos/banda-3.jpg" alt="Tartas de la casa" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Tartas de la casa</figcaption></figure>
+        <figure class="bf"><img src="fotos/banda-4.jpg" alt="Medialunas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Medialunas recién horneadas</figcaption></figure>
       </div>
       <div class="banda-puntos pastillas"></div>
     </div>
@@ -634,37 +641,37 @@
 
         <div class="slide activa">
           <div class="palabra">Medialunas</div>
-          <div class="plato"><img src="fotos/producto-1.jpg" alt="Medialunas recién horneadas" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <div class="plato"><img src="fotos/producto-1.jpg" loading="lazy" decoding="async" alt="Medialunas recién horneadas" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
           <p>Doraditas, brillantes y recién salidas del horno. Las de todos los días, para el desayuno o la merienda.</p>
           <ul><li><a class="chip" data-wa data-msg="Quiero encargar 1 docena de medialunas para el día ___: " href="#" aria-label="Encargar 1 docena de medialunas por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>1 docena</a></li><li><a class="chip" data-wa data-msg="Quiero encargar media docena de medialunas para el día ___: " href="#" aria-label="Encargar media docena de medialunas por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Media docena</a></li></ul><p class="toca">Tocá uno y te armamos el pedido por WhatsApp</p>
         </div>
         <div class="slide">
           <div class="palabra">Facturas</div>
-          <div class="plato"><img class="zoom" src="fotos/producto-2.jpg" alt="Bolas de fraile" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <div class="plato"><img class="zoom" src="fotos/producto-2.jpg" loading="lazy" decoding="async" alt="Bolas de fraile" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
           <p>Bolas de fraile con crema y dulce de leche, donas azucaradas y los clásicos para el mate: bizcochitos, chipá y tortas fritas.</p>
           <ul><li><a class="chip" data-wa data-msg="Quiero encargar bolas de fraile para el día ___: " href="#" aria-label="Encargar bolas de fraile por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Bolas de fraile</a></li><li><a class="chip" data-wa data-msg="Quiero encargar donas para el día ___: " href="#" aria-label="Encargar donas por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Donas</a></li><li><a class="chip" data-wa data-msg="Quiero encargar bizcochitos para el día ___: " href="#" aria-label="Encargar bizcochitos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Bizcochitos</a></li><li><a class="chip" data-wa data-msg="Quiero encargar chipá para el día ___: " href="#" aria-label="Encargar chipá por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chipá</a></li><li><a class="chip" data-wa data-msg="Quiero encargar tortas fritas para el día ___: " href="#" aria-label="Encargar tortas fritas por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Tortas fritas</a></li></ul><p class="toca">Tocá uno y te armamos el pedido por WhatsApp</p>
         </div>
         <div class="slide">
           <div class="palabra">Tortas</div>
-          <div class="plato"><img src="fotos/producto-3.jpg" alt="Torta con forma de corazón" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <div class="plato"><img src="fotos/producto-3.jpg" loading="lazy" decoding="async" alt="Torta con forma de corazón" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
           <p>Tortas para cumpleaños y fechas especiales, decoradas a mano. Contanos la ocasión y te la preparamos.</p>
           <ul><li><a class="chip" data-wa data-msg="Quiero encargar una torta de cumpleaños para el día ___: " href="#" aria-label="Encargar una torta de cumpleaños por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cumpleaños</a></li><li><a class="chip" data-wa data-msg="Quiero encargar una torta corazón para el día ___: " href="#" aria-label="Encargar una torta corazón por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Torta corazón</a></li><li><a class="chip" data-wa data-msg="Quiero encargar una torta con dulce de leche para el día ___: " href="#" aria-label="Encargar una torta con dulce de leche por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Con dulce de leche</a></li></ul><p class="toca">Tocá uno y te armamos el pedido por WhatsApp</p>
         </div>
         <div class="slide">
           <div class="palabra">Tartas</div>
-          <div class="plato"><img src="fotos/producto-4.jpg" alt="Tarta de cuatro gustos" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <div class="plato"><img src="fotos/producto-4.jpg" loading="lazy" decoding="async" alt="Tarta de cuatro gustos" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
           <p>Pastafrola, de coco, de chocolate y la mixta de cuatro gustos, para que no tengas que elegir.</p>
           <ul><li><a class="chip" data-wa data-msg="Quiero encargar una pastafrola para el día ___: " href="#" aria-label="Encargar una pastafrola por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Pastafrola</a></li><li><a class="chip" data-wa data-msg="Quiero encargar una tarta de coco para el día ___: " href="#" aria-label="Encargar una tarta de coco por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Coco</a></li><li><a class="chip" data-wa data-msg="Quiero encargar una tarta de chocolate para el día ___: " href="#" aria-label="Encargar una tarta de chocolate por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chocolate</a></li><li><a class="chip" data-wa data-msg="Quiero encargar una tarta mixta de 4 gustos para el día ___: " href="#" aria-label="Encargar una tarta mixta de 4 gustos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Mixta 4 gustos</a></li></ul><p class="toca">Tocá uno y te armamos el pedido por WhatsApp</p>
         </div>
         <div class="slide">
           <div class="palabra">Brownies</div>
-          <div class="plato"><img src="fotos/producto-5.jpg" alt="Brownies con nuez" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <div class="plato"><img src="fotos/producto-5.jpg" loading="lazy" decoding="async" alt="Brownies con nuez" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
           <p>Húmedos, con nueces y un copito de dulce de leche arriba. El antojo de la tarde.</p>
           <ul><li><a class="chip" data-wa data-msg="Quiero encargar brownies para el día ___: " href="#" aria-label="Encargar brownies por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Brownies</a></li><li><a class="chip" data-wa data-msg="Quiero encargar media docena de brownies para el día ___: " href="#" aria-label="Encargar media docena de brownies por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Media docena</a></li></ul><p class="toca">Tocá uno y te armamos el pedido por WhatsApp</p>
         </div>
         <div class="slide">
           <div class="palabra">Pan dulce</div>
-          <div class="plato"><img src="fotos/producto-6.jpg" alt="Pan dulce artesanal" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <div class="plato"><img src="fotos/producto-6.jpg" loading="lazy" decoding="async" alt="Pan dulce artesanal" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
           <p>Pan dulce artesanal para las fiestas: con frutas y frutos secos, o con merengue y chocolate.</p>
           <ul><li><a class="chip" data-wa data-msg="Quiero encargar un pan dulce con frutos secos para el día ___: " href="#" aria-label="Encargar un pan dulce con frutos secos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Frutos secos</a></li><li><a class="chip" data-wa data-msg="Quiero encargar un pan dulce con merengue y chocolate para el día ___: " href="#" aria-label="Encargar un pan dulce con merengue y chocolate por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Merengue y chocolate</a></li></ul><p class="toca">Tocá uno y te armamos el pedido por WhatsApp</p>
         </div>
@@ -681,7 +688,7 @@
       <h2 class="titulo aparece">Para tu mesa,<br>tus fiestas y tus mates</h2>
       <div class="grilla">
         <article class="tarjeta aparece revela">
-          <div class="foto" data-parallax="60"><img src="fotos/tarjeta-1.jpg" alt="" loading="lazy" onerror="this.remove()"></div><i class="brillo" aria-hidden="true"></i>
+          <div class="foto" data-parallax="60"><img src="fotos/tarjeta-1.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><i class="brillo" aria-hidden="true"></i>
           <div class="cuerpo">
             <h3>Encargá con<br>tiempo</h3>
             <p>¿Cumpleaños, reunión o el mate del domingo? Escribinos qué necesitás y para qué día, y te lo dejamos listo para retirar.</p>
@@ -689,7 +696,7 @@
           </div>
         </article>
         <article class="tarjeta der aparece revela">
-          <div class="foto" data-parallax="60"><img src="fotos/tarjeta-2.jpg" alt="" loading="lazy" onerror="this.remove()"></div><i class="brillo" aria-hidden="true"></i>
+          <div class="foto" data-parallax="60"><img src="fotos/tarjeta-2.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><i class="brillo" aria-hidden="true"></i>
           <div class="cuerpo">
             <h3>Pan dulce<br>artesanal</h3>
             <p>Con frutas y frutos secos, o con merengue y chocolate. Listo para regalar o para la mesa de fin de año.</p>
@@ -727,7 +734,7 @@
     <div class="resumen aparece">
       <b class="nota">★</b>
       <div class="resumen-txt"><span>¿Ya nos probaste?<br>Contanos qué te pareció</span></div>
-      <a class="ver-todas" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=El+Nuevo+Ciervo+Av+Moreno+255+Tres+Arroyos">Opiniones en Google <span aria-hidden="true">→</span></a>
+      <a class="ver-todas" data-maps href="#">Opiniones en Google <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -744,12 +751,12 @@
         </div>
       </div>
       <div class="seg-fotos">
-        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-1.jpg" alt="Pastafrola" loading="lazy" onerror="this.remove()"></a>
-        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-2.jpg" alt="Brownies con nuez" loading="lazy" onerror="this.remove()"></a>
-        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-3.jpg" alt="Pan dulce de merengue y chocolate" loading="lazy" onerror="this.remove()"></a>
-        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-4.jpg" alt="Donas azucaradas" loading="lazy" onerror="this.remove()"></a>
-        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-5.jpg" alt="Torta de cuatro gustos" loading="lazy" onerror="this.remove()"></a>
-        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-6.jpg" alt="Medialunas" loading="lazy" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-1.jpg" alt="Pastafrola" loading="lazy" decoding="async" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-2.jpg" alt="Brownies con nuez" loading="lazy" decoding="async" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-3.jpg" alt="Pan dulce de merengue y chocolate" loading="lazy" decoding="async" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-4.jpg" alt="Donas azucaradas" loading="lazy" decoding="async" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-5.jpg" alt="Torta de cuatro gustos" loading="lazy" decoding="async" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/" target="_blank" rel="noopener"><img src="fotos/galeria-6.jpg" alt="Medialunas" loading="lazy" decoding="async" onerror="this.remove()"></a>
       </div>
     </div>
     <div class="gigante dos" aria-hidden="true">Panadería · Confitería</div>
@@ -763,11 +770,11 @@
       <div class="un-local">
         <div class="local activo" data-id="local">
           <div class="local-cabeza"><strong>El Nuevo Ciervo</strong><div class="estado"><i></i><span>—</span></div></div>
-          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Av. Moreno 255, Tres Arroyos</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos los días de 8 a 21</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Pedidos al <a href="tel:+542983433530"><b style="white-space:nowrap">(02983) 43-3530</b></a></span></li></ul>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a data-maps href="#">Av. Moreno 255, Tres Arroyos <span aria-hidden="true">↗</span></a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos los días de 8 a 21</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Pedidos al <a href="tel:+542983433530"><b style="white-space:nowrap">(02983) 43-3530</b></a></span></li></ul>
         </div>
         <div class="mapa revela">
-          <iframe id="mapa" loading="lazy" title="Mapa de El Nuevo Ciervo" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=El%20Nuevo%20Ciervo%2C%20Av.%20Moreno%20255%2C%20Tres%20Arroyos&z=16&output=embed"></iframe>
-          <div class="mapa-ficha"><small>Estás viendo</small><strong id="mapa-nombre">Av. Moreno 255</strong><a class="btn btn-manteca" id="llegar" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=El+Nuevo+Ciervo+Av+Moreno+255+Tres+Arroyos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
+          <iframe id="mapa" loading="lazy" title="Mapa de El Nuevo Ciervo en Google Maps" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="mapa-ficha"><small>Google Maps</small><strong id="mapa-nombre"><a data-maps href="#">Av. Moreno 255</a></strong><a class="btn btn-manteca" id="llegar" data-ruta href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
         </div>
       </div>
       <div class="suc-pie">
@@ -780,15 +787,15 @@
 
 <footer>
   <div class="ancho">
-    <div class="franja"><img src="fotos/logo-oscuro.png" alt="El Nuevo Ciervo" width="480" height="540" loading="lazy"></div>
+    <div class="franja"><img src="fotos/logo-oscuro.png" alt="El Nuevo Ciervo" width="400" height="450" loading="lazy"></div>
     <div class="pie">
       <p class="lema">Algo rico<br>en cada mesa,<br>todos los días.</p>
       <div class="pie-col">
         <h4>Visitanos</h4>
         <ul class="pie-datos">
-          <li><b>Av. Moreno 255</b><span>Tres Arroyos, Buenos Aires</span></li>
+          <li><a data-maps href="#"><b>Av. Moreno 255 ↗</b></a><span>Tres Arroyos, Buenos Aires</span></li>
           <li><b>Todos los días</b><span>De 8 a 21</span></li>
-          <li><b>Teléfono</b><span>(02983) 43-3530</span></li>
+          <li><b>Teléfono</b><a href="tel:+542983433530"><span>(02983) 43-3530</span></a></li>
         </ul>
       </div>
       <div class="pie-col">
@@ -814,6 +821,7 @@
 <script>
 (function(){
   // ===== DATOS DEL NEGOCIO (cambiar acá) =====
+  var LUGAR = 'El Nuevo Ciervo, Av. Moreno 255, Tres Arroyos';  // lo que se busca en Google Maps (mapa, "Cómo llegar" y direcciones)
   var NEGOCIO = 'El Nuevo Ciervo';      // nombre que aparece en los mensajes de WhatsApp
   var tel = '5492983433530';            // WhatsApp: 549 + característica sin 0 + número sin 15
   var M = function(h){ return Math.round(h * 60); }, T = function(a, b){ return [M(a), M(b)]; };
@@ -823,6 +831,14 @@
   // ===========================================
 
   // WhatsApp: todos los botones con data-wa (el mensaje arranca con "¡Hola <NEGOCIO>!")
+  // Google Maps: el mapa, "Cómo llegar" (abre la ruta en la app de Maps) y las direcciones tocables salen de LUGAR
+  var enMaps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LUGAR),
+      ruta = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(LUGAR);
+  document.querySelectorAll('[data-maps]').forEach(function(a){ a.href = enMaps; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-ruta]').forEach(function(a){ a.href = ruta; a.target = '_blank'; a.rel = 'noopener'; });
+  var mapaIfr = document.getElementById('mapa');
+  if (mapaIfr) mapaIfr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(LUGAR) + '&z=16&hl=es&output=embed';
+
   document.querySelectorAll('[data-wa]').forEach(function(a){
     var msg = '¡Hola ' + NEGOCIO + '! ' + (a.getAttribute('data-msg') || 'Vi su página y quería hacer un encargo para el día ___: ');
     a.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(msg);
@@ -1004,17 +1020,54 @@
     riel.style.setProperty('--p', Math.max(0, Math.min(1, raw)).toFixed(3));
     nums.forEach(function(n, i){ n.parentNode.classList.toggle('hecho', raw >= i / (nums.length - 1) - .02); });
   }
-  addEventListener('scroll', function(){ requestAnimationFrame(pasos); }, {passive:true});
+  var pasosVisible = true;
+  new IntersectionObserver(function(es){ pasosVisible = es[0].isIntersecting; if (pasosVisible) pasos(); }, {rootMargin:'120px 0px'}).observe(linea);
+  var pasosPend = false;
+  addEventListener('scroll', function(){ if (pasosVisible && !pasosPend){ pasosPend = true; requestAnimationFrame(function(){ pasosPend = false; pasos(); }); } }, {passive:true});
   addEventListener('resize', pasos); pasos();
+
+  // el video y las cintas solo se mueven cuando están a la vista (menos trabajo = scroll más suave)
+  var vid = document.querySelector('.historia video');
+  if (vid) new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!quieto) vid.play().catch(function(){}); } else vid.pause(); }, {threshold:.1}).observe(vid);
+  document.querySelectorAll('.cinta-fila').forEach(function(f){
+    new IntersectionObserver(function(es){ f.classList.toggle('pausa', !es[0].isIntersecting); }).observe(f);
+  });
 
   // cintas: andan solas y aceleran cuando la persona baja o sube la página
   var pistas = [].slice.call(document.querySelectorAll('.cinta-pista')), cinta = document.querySelector('.cinta'), cintaVisible = false;
-  new IntersectionObserver(function(es){ cintaVisible = es[0].isIntersecting; }).observe(cinta);
-  (function acelerar(){
-    vel *= .9;
-    if (cintaVisible && !quieto){ var r = 1 + Math.min(vel / 10, 6); pistas.forEach(function(p){ p.getAnimations().forEach(function(a){ a.playbackRate = r; }); }); }
-    requestAnimationFrame(acelerar);
-  })();
+  var animCintas = [], rAnt = 1, girando = false;
+  pistas.forEach(function(p){ animCintas = animCintas.concat(p.getAnimations()); });
+  function acelerar(){
+    vel *= .9; if (vel < .05) vel = 0;
+    var r = 1 + Math.min(vel / 10, 6);
+    if (Math.abs(r - rAnt) > .01){ rAnt = r; animCintas.forEach(function(a){ a.playbackRate = r; }); }
+    if (cintaVisible && !quieto && vel > 0) requestAnimationFrame(acelerar); else girando = false;
+  }
+  function arrancar(){ if (!girando && cintaVisible && !quieto){ girando = true; requestAnimationFrame(acelerar); } }
+  new IntersectionObserver(function(es){ cintaVisible = es[0].isIntersecting; arrancar(); }).observe(cinta);
+  addEventListener('scroll', arrancar, {passive:true});
+
+  // en la compu, la rueda del mouse desliza la página suave (en el celular queda el scroll del teléfono)
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !quieto){
+    var meta = scrollY, actual = scrollY, puesto = scrollY, andando = false;
+    var paso = function(){
+      if (Math.abs(scrollY - puesto) > 3){ andando = false; return; }   // otro movió la página (un link, la barra): se suelta
+      actual += (meta - actual) * .11;
+      if (Math.abs(meta - actual) < .6){ actual = meta; andando = false; }
+      scrollTo({top: actual, behavior: 'instant'}); puesto = scrollY;
+      if (andando) requestAnimationFrame(paso);
+    };
+    addEventListener('wheel', function(e){
+      if (e.ctrlKey || document.body.classList.contains('sin-scroll') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      for (var el = e.target; el && el !== document.body; el = el.parentElement){
+        if (/(auto|scroll)/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight + 2) return;
+      }
+      e.preventDefault();
+      if (!andando){ actual = meta = puesto = scrollY; }
+      meta = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, meta + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1)));
+      if (!andando){ andando = true; requestAnimationFrame(paso); }
+    }, {passive: false});
+  }
 
   document.getElementById('anio').textContent = new Date().getFullYear();
 
