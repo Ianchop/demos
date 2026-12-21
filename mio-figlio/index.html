@@ -242,12 +242,15 @@
   @media (max-width:700px){.flecha{display:none}}
 
   /* ---------- sucursales ---------- */
-  .sucursales{background:var(--azul);color:var(--crema);padding:100px 0 90px}
+  .sucursales{background:var(--azul);color:var(--crema);padding:100px 0 90px;position:relative;overflow:hidden}
+  .sucursales::before{content:"";position:absolute;inset:-40%;background:url(fotos/fondo-logos.png) 0 0/340px auto repeat;opacity:.07;transform:rotate(-12deg);pointer-events:none}
+  .sucursales > .ancho{position:relative;z-index:1}
   .suc-cabeza{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 50px;flex-wrap:wrap;margin-bottom:40px}
   .sucursales h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
   .horario{display:flex;align-items:center;gap:22px}
   .locales{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-  .locales .local{margin-bottom:0;align-items:flex-start}
+  .locales .local{margin-bottom:0;align-items:flex-start;position:relative}
+  .locales .local > div > strong{padding-right:4px}
   .horario b{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1;white-space:nowrap}
   @media (max-width:600px){.horario{gap:16px}.horario b{font-size:2.7rem}.horario span{padding-left:16px;font-size:1.15rem}}
   .horario span{border-left:1px solid rgba(238,235,225,.4);padding-left:22px;font-family:var(--serif);font-size:1.3rem;line-height:1.3;white-space:nowrap}
@@ -259,10 +262,13 @@
   .local strong{line-height:1.35}
   @media (max-width:900px){
     .locales .local{position:relative}
-    .locales .local .estado,.locales .local .pin{position:absolute;top:16px;right:18px}
+    .locales .local .estado,.locales .local .pin{position:absolute;top:14px;right:16px}
     .locales .local > div > strong{padding-right:118px}
+    .locales .local > div > .etiqueta + strong{padding-right:0}
   }
-  .local .estado{font-size:.8rem;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .local .estado{font-size:.74rem;display:flex;align-items:center;gap:7px;white-space:nowrap;background:rgba(126,226,161,.12);border:1px solid rgba(126,226,161,.35);border-radius:999px;padding:5px 11px 5px 9px;line-height:1.2}
+  .local .estado:not(.abierto){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+  .local .etiqueta.pronto{font-family:var(--titulo);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--manteca);color:var(--azul);border-radius:999px;padding:6px 11px;line-height:1.2;display:inline-block;margin-bottom:8px}
   .local .estado i{width:8px;height:8px;border-radius:50%;background:#9aa7b6}
   .local .estado.abierto i{background:#7ee2a1;box-shadow:0 0 0 4px rgba(126,226,161,.2)}
   .local .mini{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}
@@ -694,7 +700,7 @@
     <div class="ancho">
       <div class="suc-cabeza">
         <h2 class="titulo">En el corazón<br>de Tres Arroyos</h2>
-        <div class="horario"><b>2 locales</b><span>y uno nuevo<br>en camino</span></div>
+        <div class="horario"><b>2 locales</b></div>
       </div>
       <div class="locales">
         <div class="local activo" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
@@ -706,7 +712,7 @@
           <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ver mapa</span>
         </div>
         <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="Av. Libertad y Castelli (próximamente)" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
-          <img class="mini" src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><div style="flex:1"><strong>Nuevo local <span class="nuevo ticket">Próximamente</span></strong><small><span>Av. Libertad y Castelli</span><span>Algo se está horneando: muy pronto abrimos nuestra nueva casa.</span></small></div>
+          <img class="mini" src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><div style="flex:1"><span class="etiqueta pronto">Próximamente</span><strong>Nuevo local</strong><small><span>Av. Libertad y Castelli</span><span>Algo se está horneando: muy pronto abrimos nuestra nueva casa.</span></small></div>
         </div>
       </div>
       <div class="mapa revela">
