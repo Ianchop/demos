@@ -21,7 +21,7 @@
  "address":{"@type":"PostalAddress","streetAddress":"Lavalle 52","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},
  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"06:00","closes":"22:00"}],
  "sameAs":["https://www.instagram.com/miofigliopanaderia/"],"servesCuisine":"Panadería","foundingDate":"2005",
- "department":[{"@type":"Bakery","name":"Mio Figlio · San Lorenzo y Azcuénaga","address":{"@type":"PostalAddress","streetAddress":"San Lorenzo y Azcuénaga","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.3755621,"longitude":-60.2815188}}]}
+ "department":[{"@type":"Bakery","name":"Mio Figlio · San Lorenzo y Azcuénaga","address":{"@type":"PostalAddress","streetAddress":"San Lorenzo y Azcuénaga","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.3755621,"longitude":-60.2815188},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"21:30"}]},{"@type":"Bakery","name":"Mio Figlio · Almafuerte","address":{"@type":"PostalAddress","streetAddress":"Almafuerte","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"16:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"07:00","closes":"20:30"}]},{"@type":"Bakery","name":"Mio Figlio · Pellegrini","address":{"@type":"PostalAddress","streetAddress":"Pellegrini","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"16:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"09:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"16:00","closes":"20:00"}]}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -267,11 +267,17 @@
   @media (max-width:600px){.horario{gap:16px}.horario b{font-size:2.7rem}.horario span{padding-left:16px;font-size:1.15rem}}
   .horario span{border-left:1px solid rgba(238,235,225,.4);padding-left:22px;font-family:var(--serif);font-size:1.3rem;line-height:1.3;white-space:nowrap}
   @media (max-width:600px){.horario span{padding-left:16px;font-size:1.1rem}}
-  .locales{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;align-items:stretch}
+  .locales{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;align-items:stretch}
+  @media (max-width:1100px){.locales{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.locales{grid-template-columns:1fr}}
+  .local.proximo{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px}
+  .local.proximo .local-foto{margin:-8px 0 -4px -8px;width:260px;height:140px;flex:none}
+  .nuevo-info{flex:1;display:flex;flex-direction:column;gap:14px}
+  @media (max-width:640px){.local.proximo{flex-direction:column;align-items:stretch;gap:14px}.local.proximo .local-foto{width:auto;margin:-8px -8px 0;height:150px}}
   .local{position:relative;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 20px 16px;cursor:pointer;transition:border-color .3s,background-color .3s,transform .4s var(--ease),box-shadow .4s}
   @media (hover:hover){.local:hover{border-color:rgba(255,239,40,.5);transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}}
   .local.activo{border-color:var(--manteca);background:rgba(255,239,40,.07)}
-  .local-cabeza{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+  .local-cabeza{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;min-height:28px}
   .local strong{font-family:var(--titulo);font-weight:400;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.35}
   .local-datos{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:9px;font-size:.9rem;line-height:1.4}
   .local-datos li{display:flex;align-items:flex-start;gap:10px}
@@ -288,7 +294,6 @@
   .local-foto{position:relative;margin:-8px -8px 0;height:112px;border-radius:10px;overflow:hidden;background:#1d3a28}
   .local-foto img{width:100%;height:100%;object-fit:cover}
   .local-foto .etiqueta{position:absolute;left:10px;top:10px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-  @media (max-width:900px){.local-foto{height:150px}}
   .local .estado{font-size:.74rem;display:flex;align-items:center;gap:7px;white-space:nowrap;background:rgba(126,226,161,.12);border:1px solid rgba(126,226,161,.35);border-radius:999px;padding:5px 11px 5px 9px;line-height:1.2}
   .local .estado:not(.abierto){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
   .local .etiqueta.pronto{font-family:var(--titulo);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--manteca);color:var(--azul);border-radius:999px;padding:6px 11px;line-height:1.2}
@@ -305,7 +310,7 @@
   .mapa-ficha .btn svg{width:14px;height:14px}
   .suc-pie{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:26px}
   .suc-pie p{font-size:.85rem;opacity:.8}
-  @media (max-width:900px){.locales{grid-template-columns:1fr}.sucursales .mapa{height:380px}.suc-cabeza{margin-bottom:30px}}
+  @media (max-width:900px){.sucursales .mapa{height:380px}.suc-cabeza{margin-bottom:30px}}
   @media (max-width:700px){.sucursales{padding:70px 0 60px}.sucursales .mapa{height:340px}.mapa-ficha{left:10px;right:10px;top:auto;bottom:34px;min-width:0;max-width:none;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mapa-ficha small{display:none}.mapa-ficha strong{margin-bottom:0;flex:1;min-width:0;font-size:1.05rem}.mapa-ficha .btn{flex:none;padding:10px 12px}.sucursales .mapa iframe{top:-110px;height:calc(100% + 110px)}.mapa-ficha strong{font-size:1.1rem;margin-bottom:10px}}
 
   /* ---------- tarjetas ---------- */
@@ -536,7 +541,7 @@
       <a class="btn btn-borde" href="#sucursales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sucursales</a>
       <a class="btn btn-manteca" data-wa href="#"><svg><use href="#wa"/></svg>Encargá por WhatsApp</a>
     </div>
-    <p class="menu-dato">Lavalle 52 · San Lorenzo y Azcuénaga · Tres Arroyos</p>
+    <p class="menu-dato">4 locales en Tres Arroyos · Encargos al 2983 50-5050</p>
   </div>
 </header>
 
@@ -690,7 +695,7 @@
 
   <div class="cinta">
     <div class="cinta-fila uno" aria-hidden="true"><div class="cinta-pista"><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span></div></div>
-    <div class="cinta-fila dos" aria-hidden="true"><div class="cinta-pista"><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span></div></div>
+    <div class="cinta-fila dos" aria-hidden="true"><div class="cinta-pista"><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle</span><span>Azcuénaga</span><span>Almafuerte</span><span>Pellegrini</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle</span><span>Azcuénaga</span><span>Almafuerte</span><span>Pellegrini</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle</span><span>Azcuénaga</span><span>Almafuerte</span><span>Pellegrini</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle</span><span>Azcuénaga</span><span>Almafuerte</span><span>Pellegrini</span><span>Muy pronto en Libertad y Castelli</span></div></div>
   </div>
 
   <section class="opiniones" id="opiniones">
@@ -734,24 +739,36 @@
     <div class="ancho">
       <div class="suc-cabeza">
         <h2 class="titulo">En el corazón<br>de Tres Arroyos</h2>
-        <div class="horario"><b>2 locales</b></div>
+        <div class="horario"><b>4 locales</b></div>
       </div>
       <div class="locales">
-        <div class="local activo" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
-          <div class="local-cabeza"><strong>Lavalle 52</strong><div class="estado" id="estado"><i></i><span>—</span></div></div>
+        <div class="local activo" data-id="lavalle" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
+          <div class="local-cabeza"><strong>Lavalle 52</strong><div class="estado"><i></i><span>—</span></div></div>
           <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos los días de 6 a 22</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Encargos al <b style="white-space:nowrap">2983 50-5050</b></span></li></ul>
           <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
-        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="San Lorenzo y Azcuénaga" data-q="-38.3755621,-60.2815188" data-llegar="-38.3755621,-60.2815188">
-          <div class="local-cabeza"><strong>San Lorenzo y Azcuénaga</strong></div>
-          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario a confirmar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>4,7 en Google</li></ul>
+        <div class="local" data-id="azcuenaga" data-nombre="San Lorenzo y Azcuénaga" role="button" tabindex="0" aria-pressed="false" data-q="-38.3755621,-60.2815188" data-llegar="-38.3755621,-60.2815188">
+          <div class="local-cabeza"><strong>San Lorenzo y Azcuénaga</strong><div class="estado"><i></i><span>—</span></div></div>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos los días de 7 a 21:30</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>4,7 en Google</li></ul>
           <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
-        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="Av. Libertad y Castelli (próximamente)" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
-          <div class="local-foto"><img src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><span class="etiqueta pronto">Próximamente</span></div>
-          <div class="local-cabeza"><strong>Nuevo local</strong></div>
-          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Av. Libertad y Castelli</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 2.5 4 4 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5.3 1.4 1 2.2 2 2.5-.3-2 .2-4 .5-6z"/><path d="M5 21h14"/></svg>Algo se está horneando: muy pronto abrimos nuestra nueva casa.</li></ul>
+        <div class="local" data-id="almafuerte" data-nombre="Almafuerte" role="button" tabindex="0" aria-pressed="false" data-q="Mio Figlio Almafuerte, Tres Arroyos" data-llegar="Mio+Figlio+Almafuerte+Tres+Arroyos">
+          <div class="local-cabeza"><strong>Almafuerte</strong><div class="estado"><i></i><span>—</span></div></div>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Lun a jue:</b> 7 a 13 y 16 a 20:30</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Vie a dom y feriados:</b> 7 a 20:30</span></li></ul>
           <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="local" data-id="pellegrini" data-nombre="Pellegrini" role="button" tabindex="0" aria-pressed="false" data-q="Mio Figlio Pellegrini, Tres Arroyos" data-llegar="Mio+Figlio+Pellegrini+Tres+Arroyos">
+          <div class="local-cabeza"><strong>Pellegrini</strong><div class="estado"><i></i><span>—</span></div></div>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Lun a sáb:</b> 8 a 12:30 y 16 a 20</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Dom y feriados:</b> 9 a 13 y 16 a 20</span></li></ul>
+          <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="local proximo" data-nombre="Av. Libertad y Castelli (próximamente)" role="button" tabindex="0" aria-pressed="false" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
+          <div class="local-foto"><img src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><span class="etiqueta pronto">Próximamente</span></div>
+          <div class="nuevo-info">
+            <div class="local-cabeza"><strong>Nuevo local</strong></div>
+            <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Av. Libertad y Castelli</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 2.5 4 4 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5.3 1.4 1 2.2 2 2.5-.3-2 .2-4 .5-6z"/><path d="M5 21h14"/></svg>Algo se está horneando: muy pronto abrimos nuestra nueva casa.</li></ul>
+            <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
         </div>
       </div>
       <div class="mapa revela">
@@ -775,7 +792,9 @@
         <h4>Visitanos</h4>
         <ul class="pie-datos">
           <li><b>Lavalle 52</b><span>Todos los días de 6 a 22</span></li>
-          <li><b>San Lorenzo y Azcuénaga</b><span>Horario a confirmar</span></li>
+          <li><b>San Lorenzo y Azcuénaga</b><span>Todos los días de 7 a 21:30</span></li>
+          <li><b>Almafuerte</b><span>Lun a jue 7–13 y 16–20:30 · vie a dom 7–20:30</span></li>
+          <li><b>Pellegrini</b><span>Lun a sáb 8–12:30 y 16–20 · dom 9–13 y 16–20</span></li>
           <li><b>Av. Libertad y Castelli</b><span>Muy pronto</span></li>
         </ul>
       </div>
@@ -864,9 +883,27 @@
   });
 
   // abierto ahora (6 a 22)
-  var h = +new Intl.DateTimeFormat('es-AR', {hour:'numeric', hourCycle:'h23', timeZone:'America/Argentina/Buenos_Aires'}).format(new Date()), abierto = h >= 6 && h < 22, est = document.getElementById('estado');
-  est.classList.toggle('abierto', abierto);
-  est.querySelector('span').textContent = abierto ? 'Abierto ahora' : 'Abre a las 6';
+  // abierto / cerrado según el horario de cada local (domingo = 0)
+  var M = function(h){ return Math.round(h * 60); }, T = function(a, b){ return [M(a), M(b)]; };
+  var HOR = {
+    lavalle:    [0,1,2,3,4,5,6].map(function(){ return [T(6,22)]; }),
+    azcuenaga:  [0,1,2,3,4,5,6].map(function(){ return [T(7,21.5)]; }),
+    almafuerte: [0,1,2,3,4,5,6].map(function(d){ return d >= 1 && d <= 4 ? [T(7,13), T(16,20.5)] : [T(7,20.5)]; }),
+    pellegrini: [0,1,2,3,4,5,6].map(function(d){ return d === 0 ? [T(9,13), T(16,20)] : [T(8,12.5), T(16,20)]; })
+  };
+  var ar = new Intl.DateTimeFormat('en-US', {weekday:'short', hour:'numeric', minute:'numeric', hourCycle:'h23', timeZone:'America/Argentina/Buenos_Aires'}).formatToParts(new Date()),
+      parte = function(t){ return ar.filter(function(x){ return x.type === t; })[0].value; },
+      hoy = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parte('weekday')), ahora = +parte('hour') * 60 + +parte('minute');
+  function hora(m){ var h = Math.floor(m / 60), mm = m % 60; return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); }
+  document.querySelectorAll('.local[data-id]').forEach(function(l){
+    var r = HOR[l.dataset.id], el = l.querySelector('.estado'); if (!r || !el) return;
+    var abierto = r[hoy].some(function(x){ return ahora >= x[0] && ahora < x[1]; }), txt = 'Abierto ahora';
+    if (!abierto){
+      var luego = r[hoy].filter(function(x){ return x[0] > ahora; })[0];
+      txt = luego ? 'Abre a las ' + hora(luego[0]) : 'Abre mañana a las ' + hora(r[(hoy + 1) % 7][0][0]);
+    }
+    el.classList.toggle('abierto', abierto); el.querySelector('span').textContent = txt;
+  });
 
   // pilares deslizables: puntos que siguen al dedo
   var pil = document.querySelector('.pilares .ancho'), pp = document.getElementById('puntos-pilares');
