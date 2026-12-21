@@ -287,18 +287,18 @@
   /* ---------- cintas en movimiento ---------- */
   .cinta{background:var(--crema);padding:70px 0 20px;overflow:hidden;position:relative}
   .triptico{position:relative}
-  .sello-cinta{position:absolute;left:50%;bottom:0;margin:0 0 -66px -66px;z-index:3;width:132px;height:132px;border-radius:50%;background:linear-gradient(var(--azul) 50%, var(--manteca) 50%);display:block;text-decoration:none;box-shadow:0 14px 34px rgba(0,25,12,.4);transition:transform .35s var(--ease);animation:sello-entra .9s .9s var(--ease) backwards}
-  .sello-cinta .mitad{position:absolute;inset:0;display:grid;place-items:center}
-  .sello-cinta .arriba{color:var(--manteca);clip-path:inset(0 0 50% 0)}
-  .sello-cinta .abajo{color:var(--azul);clip-path:inset(50% 0 0 0)}
+  .sello-cinta{position:absolute;left:50%;bottom:0;margin:0 0 -66px -66px;z-index:3;width:132px;height:132px;border-radius:50%;background:var(--azul);color:var(--manteca);display:grid;place-items:center;border:3px solid var(--crema);text-decoration:none;box-shadow:0 14px 34px rgba(0,25,12,.4);transition:transform .35s var(--ease);animation:sello-entra .9s .9s var(--ease) backwards}
+  .sello-cinta .centro{position:relative;display:grid;place-items:center;width:52px;height:52px}
+  .sello-cinta .sombra{position:absolute;bottom:3px;left:50%;width:16px;height:4px;margin-left:-8px;border-radius:50%;background:rgba(0,0,0,.35);animation:sombra 2.4s var(--ease) infinite}
+  @keyframes sombra{0%,60%,100%{transform:none;opacity:1}30%{transform:scaleX(.6);opacity:.5}}
   .sello-cinta:hover{transform:scale(1.07)}
   .sello-cinta:active{transform:scale(.95)}
   @keyframes sello-entra{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:none}}
   .sello-cinta .aro{position:absolute;inset:0;width:100%;height:100%;animation:gira 16s linear infinite}
-  .sello-cinta .pin{width:38px;height:38px;animation:salta 2.4s var(--ease) infinite}
+  .sello-cinta .pin{width:30px;height:38px;position:relative;z-index:1;animation:salta 2.4s var(--ease) infinite}
   @keyframes gira{to{transform:rotate(360deg)}}
   @keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
-  @media (max-width:700px){.sello-cinta{width:104px;height:104px;margin:0 0 -52px -52px}.sello-cinta .pin{width:30px;height:30px}}
+  @media (max-width:700px){.sello-cinta{width:104px;height:104px;margin:0 0 -52px -52px}.sello-cinta .pin{width:24px;height:30px}.sello-cinta .centro{width:40px;height:42px}}
   .cinta-fila{margin-inline:-40px;padding:16px 0;transform:rotate(-2.5deg);box-shadow:0 18px 30px -18px rgba(0,25,12,.35)}
   .cinta-fila.uno{background:var(--azul);color:var(--manteca);position:relative;z-index:2}
   .cinta-fila.dos{background:var(--manteca);color:var(--azul);transform:rotate(1.8deg);margin-top:-6px}
@@ -389,7 +389,7 @@
   .revela.visto img,.revela.visto video{transform:none}
   @media (prefers-reduced-motion:reduce){
     .aparece,.revela,.revela img,.revela video{opacity:1;transform:none;clip-path:none;transition:none}
-    .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin{animation:none}
+    .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin,.sello-cinta .sombra{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
 </style>
@@ -447,8 +447,8 @@
       <div class="foto"><img src="fotos/facturas.jpg" alt="Facturas" onerror="this.remove()"></div>
       <div class="foto"><img src="fotos/eclairs.jpg" alt="Eclairs con crema" onerror="this.remove()"></div>
       <a class="sello-cinta" href="#sucursales" aria-label="Encontranos acá: ver los locales">
-        <span class="mitad arriba" aria-hidden="true"><svg class="aro" viewBox="0 0 120 120"><path id="aro-a" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="9.2" fill="currentColor" textLength="282" lengthAdjust="spacing"><textPath href="#aro-a">ENCONTRANOS ACÁ • ENCONTRANOS ACÁ • </textPath></text></svg><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-        <span class="mitad abajo" aria-hidden="true"><svg class="aro" viewBox="0 0 120 120"><path id="aro-b" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="9.2" fill="currentColor" textLength="282" lengthAdjust="spacing"><textPath href="#aro-b">ENCONTRANOS ACÁ • ENCONTRANOS ACÁ • </textPath></text></svg><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <svg class="aro" viewBox="0 0 120 120" aria-hidden="true"><path id="aro-c" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="9.2" fill="currentColor" textLength="282" lengthAdjust="spacing"><textPath href="#aro-c">ENCONTRANOS ACÁ • ENCONTRANOS ACÁ • </textPath></text></svg>
+        <span class="centro" aria-hidden="true"><svg class="pin" viewBox="0 0 24 30"><path d="M12 1.5C6.2 1.5 1.5 6.1 1.5 11.9c0 7.3 8.6 15.1 9.6 16a1.4 1.4 0 0 0 1.8 0c1-.9 9.6-8.7 9.6-16C22.5 6.1 17.8 1.5 12 1.5z" fill="currentColor"/><circle cx="12" cy="11.6" r="3.9" fill="#003d1c"/></svg><i class="sombra"></i></span>
       </a>
     </div>
   </section>
