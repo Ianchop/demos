@@ -287,7 +287,10 @@
   /* ---------- cintas en movimiento ---------- */
   .cinta{background:var(--crema);padding:70px 0 20px;overflow:hidden;position:relative}
   .triptico{position:relative}
-  .sello-cinta{position:absolute;right:4%;top:24%;z-index:3;width:132px;height:132px;border-radius:50%;background:var(--azul);color:var(--manteca);display:grid;place-items:center;text-decoration:none;box-shadow:0 14px 34px rgba(0,25,12,.45);transition:transform .35s var(--ease);animation:sello-entra .9s .9s var(--ease) backwards}
+  .sello-cinta{position:absolute;left:50%;bottom:0;margin:0 0 -66px -66px;z-index:3;width:132px;height:132px;border-radius:50%;background:linear-gradient(var(--azul) 50%, var(--manteca) 50%);display:block;text-decoration:none;box-shadow:0 14px 34px rgba(0,25,12,.4);transition:transform .35s var(--ease);animation:sello-entra .9s .9s var(--ease) backwards}
+  .sello-cinta .mitad{position:absolute;inset:0;display:grid;place-items:center}
+  .sello-cinta .arriba{color:var(--manteca);clip-path:inset(0 0 50% 0)}
+  .sello-cinta .abajo{color:var(--azul);clip-path:inset(50% 0 0 0)}
   .sello-cinta:hover{transform:scale(1.07)}
   .sello-cinta:active{transform:scale(.95)}
   @keyframes sello-entra{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:none}}
@@ -295,7 +298,7 @@
   .sello-cinta .pin{width:38px;height:38px;animation:salta 2.4s var(--ease) infinite}
   @keyframes gira{to{transform:rotate(360deg)}}
   @keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
-  @media (max-width:700px){.sello-cinta{width:92px;height:92px;right:12px;top:auto;bottom:14px}.sello-cinta .pin{width:28px;height:28px}}
+  @media (max-width:700px){.sello-cinta{width:104px;height:104px;margin:0 0 -52px -52px}.sello-cinta .pin{width:30px;height:30px}}
   .cinta-fila{margin-inline:-40px;padding:16px 0;transform:rotate(-2.5deg);box-shadow:0 18px 30px -18px rgba(0,25,12,.35)}
   .cinta-fila.uno{background:var(--azul);color:var(--manteca);position:relative;z-index:2}
   .cinta-fila.dos{background:var(--manteca);color:var(--azul);transform:rotate(1.8deg);margin-top:-6px}
@@ -444,8 +447,8 @@
       <div class="foto"><img src="fotos/facturas.jpg" alt="Facturas" onerror="this.remove()"></div>
       <div class="foto"><img src="fotos/eclairs.jpg" alt="Eclairs con crema" onerror="this.remove()"></div>
       <a class="sello-cinta" href="#sucursales" aria-label="Encontranos acá: ver los locales">
-        <svg class="aro" viewBox="0 0 120 120" aria-hidden="true"><path id="aro-c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="10.4" letter-spacing="1.6" fill="currentColor"><textPath href="#aro-c">ENCONTRANOS ACÁ · ENCONTRANOS ACÁ ·</textPath></text></svg>
-        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="mitad arriba" aria-hidden="true"><svg class="aro" viewBox="0 0 120 120"><path id="aro-a" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="9.2" fill="currentColor" textLength="282" lengthAdjust="spacing"><textPath href="#aro-a">ENCONTRANOS ACÁ • ENCONTRANOS ACÁ • </textPath></text></svg><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <span class="mitad abajo" aria-hidden="true"><svg class="aro" viewBox="0 0 120 120"><path id="aro-b" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="9.2" fill="currentColor" textLength="282" lengthAdjust="spacing"><textPath href="#aro-b">ENCONTRANOS ACÁ • ENCONTRANOS ACÁ • </textPath></text></svg><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
       </a>
     </div>
   </section>
