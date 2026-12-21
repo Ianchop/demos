@@ -12,14 +12,14 @@
 <!-- vista previa al compartir el link (cambiar la direccion si se publica en otro lado) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="El Nuevo Ciervo · Panadería y confitería en Tres Arroyos">
-<meta property="og:description" content="Medialunas, facturas, tortas, tartas y pan dulce artesanal. Todos los días en Av. Moreno 255. Encargos por WhatsApp.">
+<meta property="og:description" content="Medialunas, facturas, tortas, tartas y pan dulce artesanal. De lunes a sábado en Av. Moreno 255. Encargos por WhatsApp.">
 <meta property="og:image" content="https://ianchop.github.io/demos/el-nuevo-ciervo/fotos/banda-4.jpg">
 <meta property="og:url" content="https://ianchop.github.io/demos/el-nuevo-ciervo/">
 <meta property="og:locale" content="es_AR">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"El Nuevo Ciervo","description":"Panadería y confitería artesanal en Tres Arroyos.","telephone":"+54 2983 43-3530",
  "address":{"@type":"PostalAddress","streetAddress":"Av. Moreno 255","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},
- "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"21:00"}],
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"16:00","closes":"20:30"}],
  "sameAs":["https://www.facebook.com/p/El-Nuevo-Ciervo-100064016131683/"],"servesCuisine":"Panadería"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -392,7 +392,7 @@
   @keyframes gira{to{transform:rotate(360deg)}}
   @keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
   @media (max-width:700px){.sello-cinta{width:104px;height:104px;margin:0 0 -52px -52px}.sello-cinta .pin{width:40px;height:40px;margin-top:-5px}}
-  .cinta-fila{margin-inline:-40px;padding:16px 0;transform:rotate(-2.5deg);box-shadow:0 18px 30px -18px rgba(0,25,12,.35)}
+  .cinta-fila{margin-inline:-40px;padding:16px 0;transform:rotate(-2.5deg)}
   .cinta-fila.uno{background:var(--azul);color:var(--manteca);position:relative;z-index:2}
   .cinta-fila.dos{background:var(--manteca);color:var(--azul);transform:rotate(1.8deg);margin-top:-6px}
   .cinta-pista{display:flex;width:max-content;animation:cinta 34s linear infinite;will-change:transform}
@@ -419,7 +419,7 @@
   .resumen-txt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:.9rem;line-height:1.3;text-align:left}
   .estrellas{position:relative;display:inline-block;font-size:1.05rem;letter-spacing:3px;color:rgba(28,36,18,.18);line-height:1}
   .estrellas .llenas{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#e0a800;width:0;transition:width 1.4s .3s var(--ease)}
-  .resumen.visto .estrellas .llenas{width:92%}
+  .resumen.visto .estrellas .llenas{width:var(--llenas,92%)}
   .ver-todas{display:inline-flex;align-items:center;gap:6px;font-family:var(--titulo);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);text-decoration:none;border:1px solid rgba(28,36,18,.3);border-radius:999px;padding:10px 16px;transition:background-color .3s,color .3s}
   .ver-todas span{transition:transform .3s var(--ease)}
   .ver-todas:hover{background:var(--azul);color:var(--manteca)}
@@ -614,7 +614,7 @@
       </div>
       <div class="pilar aparece">
         <svg viewBox="0 0 80 80" fill="none" stroke="#1c2412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="40" cy="42" r="24"/><path class="aguja" pathLength="1" d="M40 28v14l9 6"/><path pathLength="1" d="M40 8v6M40 70v4M14 42h-4M70 42h-4M22 22l-3-3M58 22l3-3"/></svg>
-        <div><h3>Abierto todos los días</h3><p>De 8 de la mañana a 9 de la noche, los siete días de la semana, en Av. Moreno 255.</p></div>
+        <div><h3>De lunes a sábado</h3><p>De 7 a 14 y de 16 a 20:30, en Av. Moreno 255. Los domingos descansamos.</p></div>
       </div>
     </div>
     <div class="puntos-pilares pastillas" id="puntos-pilares"></div>
@@ -732,9 +732,10 @@
       <figure class="opinion pedido aparece"><small>Para las fiestas</small><strong>Pan dulce artesanal</strong><p>Amasado por nosotros, con frutos secos o con merengue y chocolate. Reservalo con tiempo.</p></figure>
     </div>
     <div class="resumen aparece">
-      <b class="nota">★</b>
-      <div class="resumen-txt"><span>¿Ya nos probaste?<br>Contanos qué te pareció</span></div>
-      <a class="ver-todas" data-maps href="#">Opiniones en Google <span aria-hidden="true">→</span></a>
+      <!-- nota y cantidad de opiniones copiadas de Google Maps (revisado en diciembre de 2026): actualizarlas cada tanto -->
+      <b class="nota">4,2</b>
+      <div class="resumen-txt"><span class="estrellas" style="--llenas:84%" role="img" aria-label="4,2 de 5 estrellas">★★★★★<span class="llenas" aria-hidden="true">★★★★★</span></span><span>94 opiniones en Google</span></div>
+      <a class="ver-todas" data-resenas href="#">Ver opiniones en Google <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -765,12 +766,12 @@
     <div class="ancho">
       <div class="suc-cabeza">
         <h2 class="titulo">Te esperamos<br>en Moreno 255</h2>
-        <div class="horario"><b>8 a 21</b><span>todos<br>los días</span></div>
+        <div class="horario"><b>Lun a Sáb</b><span>7 a 14 y<br>16 a 20:30</span></div>
       </div>
       <div class="un-local">
         <div class="local activo" data-id="local">
           <div class="local-cabeza"><strong>El Nuevo Ciervo</strong><div class="estado"><i></i><span>—</span></div></div>
-          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a data-maps href="#">Av. Moreno 255, Tres Arroyos <span aria-hidden="true">↗</span></a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos los días de 8 a 21</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Pedidos al <a href="tel:+542983433530"><b style="white-space:nowrap">(02983) 43-3530</b></a></span></li></ul>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a data-maps href="#">Av. Moreno 255, Tres Arroyos <span aria-hidden="true">↗</span></a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lunes a sábado de 7 a 14 y de 16 a 20:30</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Pedidos al <a href="tel:+542983433530"><b style="white-space:nowrap">(02983) 43-3530</b></a></span></li></ul>
         </div>
         <div class="mapa revela">
           <iframe id="mapa" loading="lazy" title="Mapa de El Nuevo Ciervo en Google Maps" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -794,7 +795,7 @@
         <h4>Visitanos</h4>
         <ul class="pie-datos">
           <li><a data-maps href="#"><b>Av. Moreno 255 ↗</b></a><span>Tres Arroyos, Buenos Aires</span></li>
-          <li><b>Todos los días</b><span>De 8 a 21</span></li>
+          <li><b>Lunes a sábado</b><span>7 a 14 y 16 a 20:30</span></li>
           <li><b>Teléfono</b><a href="tel:+542983433530"><span>(02983) 43-3530</span></a></li>
         </ul>
       </div>
@@ -821,12 +822,13 @@
 <script>
 (function(){
   // ===== DATOS DEL NEGOCIO (cambiar acá) =====
-  var LUGAR = 'El Nuevo Ciervo, Av. Moreno 255, Tres Arroyos';  // lo que se busca en Google Maps (mapa, "Cómo llegar" y direcciones)
+  var LUGAR = 'El Nuevo Ciervo, Av. Moreno 255, Tres Arroyos';
+  var RESENAS = 'https://www.google.com/maps?cid=14532911801615723019';  // ficha del local en Google Maps (opiniones). Se saca del link "Compartir" de Maps  // lo que se busca en Google Maps (mapa, "Cómo llegar" y direcciones)
   var NEGOCIO = 'El Nuevo Ciervo';      // nombre que aparece en los mensajes de WhatsApp
   var tel = '5492983433530';            // WhatsApp: 549 + característica sin 0 + número sin 15
   var M = function(h){ return Math.round(h * 60); }, T = function(a, b){ return [M(a), M(b)]; };
   var HOR = {                           // horario por día (0 = domingo); T(8,21) = de 8 a 21; T(7,12.5) = de 7 a 12:30
-    local: [0,1,2,3,4,5,6].map(function(){ return [T(8,21)]; })
+    local: [0,1,2,3,4,5,6].map(function(d){ return d === 0 ? [] : [T(7,14), T(16,20.5)]; })   // domingo cerrado
   };
   // ===========================================
 
@@ -835,6 +837,7 @@
   var enMaps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LUGAR),
       ruta = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(LUGAR);
   document.querySelectorAll('[data-maps]').forEach(function(a){ a.href = enMaps; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-resenas]').forEach(function(a){ a.href = RESENAS || enMaps; a.target = '_blank'; a.rel = 'noopener'; });
   document.querySelectorAll('[data-ruta]').forEach(function(a){ a.href = ruta; a.target = '_blank'; a.rel = 'noopener'; });
   var mapaIfr = document.getElementById('mapa');
   if (mapaIfr) mapaIfr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(LUGAR) + '&z=16&hl=es&output=embed';
@@ -908,7 +911,8 @@
     var abierto = r[hoy].some(function(x){ return ahora >= x[0] && ahora < x[1]; }), txt = 'Abierto ahora';
     if (!abierto){
       var luego = r[hoy].filter(function(x){ return x[0] > ahora; })[0];
-      txt = luego ? 'Abre a las ' + hora(luego[0]) : 'Abre mañana a las ' + hora(r[(hoy + 1) % 7][0][0]);
+      if (luego) txt = 'Abre a las ' + hora(luego[0]);
+      else for (var k = 1; k <= 7; k++){ var dd = (hoy + k) % 7; if (r[dd].length){ txt = 'Abre ' + (k === 1 ? 'mañana' : 'el ' + ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][dd]) + ' a las ' + hora(r[dd][0][0]); break; } }
     }
     el.classList.toggle('abierto', abierto); el.querySelector('span').textContent = txt;
   });

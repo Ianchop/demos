@@ -57,7 +57,8 @@ Buscá y reemplazá en `index.html` (con Cmd+F en el editor):
 - **Nombre del negocio:** "El Nuevo Ciervo".
 - **Dirección:** "Moreno 255". El mapa, el botón "Cómo llegar" (abre la ruta en Google Maps) y las direcciones tocables salen solos de `var LUGAR` en el bloque DATOS DEL NEGOCIO: poné ahí "Nombre, Dirección, Ciudad" tal como aparece en Google Maps.
 - **Teléfono:** "43-3530" y el `tel:+54…`.
-- **Horario escrito:** "8 a 21" y "de 8 de la mañana a 9 de la noche".
+- **Horario escrito:** "Lun a Sáb / 7 a 14 y 16 a 20:30" (arriba del mapa, tarjeta del local, pilares y pie). Un día cerrado en `HOR` se pone como `[]`.
+- **Opiniones de Google:** la nota y la cantidad ("4,2" y "94 opiniones") están escritas a mano en la sección opiniones (y `--llenas:84%` = nota ÷ 5). El botón usa `var RESENAS` (link de la ficha de Maps).
 - **Facebook o Instagram:** la dirección de `facebook.com/...`.
 - **Productos:** los 6 bloques `<div class="slide">`. Cada uno tiene:
   - el nombre grande;
