@@ -164,9 +164,10 @@
   .puntos-pilares{display:none}
   @media (max-width:900px){
     .pilares{padding-bottom:70px}
-    .pilares .ancho{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:14px;padding:0 24px;scrollbar-width:none}
+    .pilares .ancho{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:0;padding:0;scrollbar-width:none}
     .pilares .ancho::-webkit-scrollbar{display:none}
-    .pilar{flex:0 0 86%;scroll-snap-align:center}
+    .pilar{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 36px;grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+    .pilar p{max-width:30ch;margin-inline:auto}
     .puntos-pilares{display:flex;justify-content:center;gap:8px;margin-top:26px}
   }
   .pastillas button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(0,61,28,.2);padding:0;cursor:pointer;transition:width .4s var(--ease), background-color .3s}
@@ -709,7 +710,7 @@
   // pilares deslizables: puntos que siguen al dedo
   var pil = document.querySelector('.pilares .ancho'), pp = document.getElementById('puntos-pilares');
   [].slice.call(pil.children).forEach(function(c, k){ var b = document.createElement('button'); b.setAttribute('aria-label', 'Ver ' + (k + 1)); b.onclick = function(){ c.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'}); }; pp.appendChild(b); });
-  function marcarPilar(){ var k = Math.round(pil.scrollLeft / (pil.children[0].offsetWidth + 14)); [].slice.call(pp.children).forEach(function(b, j){ b.classList.toggle('activa', j === k); }); }
+  function marcarPilar(){ var k = Math.round(pil.scrollLeft / pil.clientWidth); [].slice.call(pp.children).forEach(function(b, j){ b.classList.toggle('activa', j === k); }); }
   pil.addEventListener('scroll', marcarPilar, {passive:true}); marcarPilar();
 
   // todo lo que se mueve con el scroll, en un solo cuadro de animación
