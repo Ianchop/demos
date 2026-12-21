@@ -263,36 +263,37 @@
   .suc-cabeza{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 50px;flex-wrap:wrap;margin-bottom:40px}
   .sucursales h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
   .horario{display:flex;align-items:center;gap:22px}
-  .locales{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-  .locales .local{margin-bottom:0;align-items:flex-start;position:relative}
-  .locales .local > div > strong{padding-right:4px}
   .horario b{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1;white-space:nowrap}
   @media (max-width:600px){.horario{gap:16px}.horario b{font-size:2.7rem}.horario span{padding-left:16px;font-size:1.15rem}}
   .horario span{border-left:1px solid rgba(238,235,225,.4);padding-left:22px;font-family:var(--serif);font-size:1.3rem;line-height:1.3;white-space:nowrap}
   @media (max-width:600px){.horario span{padding-left:16px;font-size:1.1rem}}
-  .local{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px;margin-bottom:12px}
-  .local strong{font-family:var(--titulo);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:2px}
-  .local small{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:.88rem;line-height:1.4;opacity:.85}
-  .local small b{font-weight:600}
-  .local strong{line-height:1.35}
-  @media (max-width:900px){
-    .locales .local{position:relative}
-    .locales .local .estado,.locales .local .pin{position:absolute;top:14px;right:16px}
-    .locales .local > div > strong{padding-right:118px}
-    .locales .local > div > .etiqueta + strong{padding-right:0}
-  }
+  .locales{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;align-items:stretch}
+  .local{position:relative;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 20px 16px;cursor:pointer;transition:border-color .3s,background-color .3s,transform .4s var(--ease),box-shadow .4s}
+  @media (hover:hover){.local:hover{border-color:rgba(255,239,40,.5);transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}}
+  .local.activo{border-color:var(--manteca);background:rgba(255,239,40,.07)}
+  .local-cabeza{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+  .local strong{font-family:var(--titulo);font-weight:400;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.35}
+  .local-datos{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:9px;font-size:.9rem;line-height:1.4}
+  .local-datos li{display:flex;align-items:flex-start;gap:10px}
+  .local-datos svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--manteca)}
+  .local-datos b{font-weight:600}
+  .local .ir{margin-top:auto;display:flex;align-items:center;gap:8px;font-family:var(--titulo);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;transition:opacity .3s,color .3s}
+  .local .ir svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+  @media (hover:hover){.local:hover .ir{opacity:1}.local:hover .ir svg{transform:translateX(4px)}}
+  .local .ir-act{display:none;align-items:center;gap:8px}
+  .local .ir-act::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--manteca);box-shadow:0 0 0 4px rgba(255,239,40,.2)}
+  .local.activo .ir{color:var(--manteca);opacity:1}
+  .local.activo .ir-ver,.local.activo .ir svg{display:none}
+  .local.activo .ir-act{display:inline-flex}
+  .local-foto{position:relative;margin:-8px -8px 0;height:112px;border-radius:10px;overflow:hidden;background:#1d3a28}
+  .local-foto img{width:100%;height:100%;object-fit:cover}
+  .local-foto .etiqueta{position:absolute;left:10px;top:10px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  @media (max-width:900px){.local-foto{height:150px}}
   .local .estado{font-size:.74rem;display:flex;align-items:center;gap:7px;white-space:nowrap;background:rgba(126,226,161,.12);border:1px solid rgba(126,226,161,.35);border-radius:999px;padding:5px 11px 5px 9px;line-height:1.2}
   .local .estado:not(.abierto){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
-  .local .etiqueta.pronto{font-family:var(--titulo);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--manteca);color:var(--azul);border-radius:999px;padding:6px 11px;line-height:1.2;display:inline-block;margin-bottom:8px}
+  .local .etiqueta.pronto{font-family:var(--titulo);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--manteca);color:var(--azul);border-radius:999px;padding:6px 11px;line-height:1.2}
   .local .estado i{width:8px;height:8px;border-radius:50%;background:#9aa7b6}
   .local .estado.abierto i{background:#7ee2a1;box-shadow:0 0 0 4px rgba(126,226,161,.2)}
-  .local .mini{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}
-  .local[data-q]{cursor:pointer;transition:border-color .3s, background-color .3s}
-  .local[data-q]:hover{border-color:rgba(255,239,40,.5)}
-  .local.activo{border-color:var(--manteca);background:rgba(255,239,40,.08)}
-  .local .pin{font-size:.75rem;display:flex;align-items:center;gap:6px;white-space:nowrap;opacity:.85}
-  .local .pin svg{width:14px;height:14px}
-  .local.activo .pin{color:var(--manteca);opacity:1}
   .sucursales .mapa iframe{transition:opacity .4s}
   .nuevo{display:inline-block;background:var(--manteca);color:var(--azul);font-family:var(--titulo);font-size:9.5px;padding:5px 10px;text-transform:uppercase;letter-spacing:.04em;--r:5px}
   .ticket{-webkit-mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 98%,#000) calc(-1 * var(--r)) calc(-1 * var(--r));mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 98%,#000) calc(-1 * var(--r)) calc(-1 * var(--r))}
@@ -726,15 +727,20 @@
       </div>
       <div class="locales">
         <div class="local activo" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
-          <div><strong>Lavalle 52</strong><small><span>Todos los días de 6 a 22</span><span>Encargos al <b style="white-space:nowrap">2983 50-5050</b></span></small></div>
-          <div class="estado" id="estado"><i></i><span>—</span></div>
+          <div class="local-cabeza"><strong>Lavalle 52</strong><div class="estado" id="estado"><i></i><span>—</span></div></div>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos los días de 6 a 22</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Encargos al <b style="white-space:nowrap">2983 50-5050</b></span></li></ul>
+          <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
         <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="San Lorenzo y Azcuénaga" data-q="-38.3755621,-60.2815188" data-llegar="-38.3755621,-60.2815188">
-          <div><strong>San Lorenzo y Azcuénaga</strong><small><span>Horario a confirmar</span><span>4,7 ★ en Google</span></small></div>
-          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ver mapa</span>
+          <div class="local-cabeza"><strong>San Lorenzo y Azcuénaga</strong></div>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario a confirmar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>4,7 en Google</li></ul>
+          <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
         <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="Av. Libertad y Castelli (próximamente)" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
-          <img class="mini" src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><div style="flex:1"><span class="etiqueta pronto">Próximamente</span><strong>Nuevo local</strong><small><span>Av. Libertad y Castelli</span><span>Algo se está horneando: muy pronto abrimos nuestra nueva casa.</span></small></div>
+          <div class="local-foto"><img src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><span class="etiqueta pronto">Próximamente</span></div>
+          <div class="local-cabeza"><strong>Nuevo local</strong></div>
+          <ul class="local-datos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Av. Libertad y Castelli</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 2.5 4 4 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.5-3.5.3 1.4 1 2.2 2 2.5-.3-2 .2-4 .5-6z"/><path d="M5 21h14"/></svg>Algo se está horneando: muy pronto abrimos nuestra nueva casa.</li></ul>
+          <span class="ir"><span class="ir-ver">Ver en el mapa</span><span class="ir-act">En el mapa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </div>
       <div class="mapa revela">
