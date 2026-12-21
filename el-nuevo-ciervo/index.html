@@ -208,16 +208,20 @@
   .bf img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.2s var(--ease);pointer-events:none}
   .bf.activa{opacity:1;z-index:1}
   .bf.activa img{transform:scale(1);transition:transform 6.5s linear}
-  .bf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,25,12,0) 50%,rgba(0,25,12,.65))}
-  .bf figcaption{position:absolute;z-index:1;left:0;right:0;bottom:92px;text-align:center;padding:0 24px;font-family:var(--titulo);text-transform:uppercase;color:var(--crema);font-size:clamp(1.5rem,4vw,3rem);line-height:1.05;opacity:0;transform:translateY(24px);transition:opacity .7s .35s var(--ease),transform .9s .35s var(--ease)}
-  .bf.activa figcaption{opacity:1;transform:none}
-  .banda-puntos{position:absolute;z-index:2;left:0;right:0;bottom:56px;margin:0;display:flex;justify-content:center;gap:8px}
+  .bf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,11,0) 42%,rgba(18,24,11,.5) 70%,rgba(18,24,11,.82))}
+  .bf figcaption{position:absolute;z-index:1;left:0;right:0;bottom:96px;max-width:1200px;margin:0 auto;padding:0 clamp(22px,5vw,64px);color:var(--crema);text-align:left}
+  .bf figcaption small{display:inline-flex;align-items:center;gap:8px;font-family:var(--titulo);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);background:var(--manteca);padding:6px 11px 5px;border-radius:99px;opacity:0;transform:translateY(10px);transition:opacity .5s .25s var(--ease),transform .6s .25s var(--ease)}
+  .bf figcaption b{display:block;overflow:hidden;margin-top:12px;padding-bottom:.08em}
+  .bf figcaption b span{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.2vw,4.2rem);line-height:1.02;letter-spacing:-.01em;max-width:14ch;text-shadow:0 2px 24px rgba(0,25,12,.35);transform:translateY(105%);transition:transform 1s .4s var(--ease)}
+  .bf.activa figcaption small{opacity:1;transform:none}
+  .bf.activa figcaption b span{transform:none}
+  .banda-puntos{position:absolute;z-index:2;left:0;right:0;bottom:56px;max-width:1200px;margin:0 auto;padding:0 clamp(22px,5vw,64px);display:flex;justify-content:flex-start;gap:8px}
   .banda-puntos button{background:rgba(238,235,225,.4)}
   .banda-puntos button.activa{position:relative;overflow:hidden;width:34px;background:rgba(238,235,225,.4)}
   .banda-puntos button.activa::after{content:"";position:absolute;inset:0;background:var(--manteca);transform-origin:left}
   .banda-puntos.auto button.activa::after{animation:llenar 5s linear both}
   .telon .productos{position:relative;z-index:1;background:var(--blanco);border-radius:28px 28px 0 0;margin-top:-28px;box-shadow:0 -24px 40px -10px rgba(0,25,12,.35)}
-  @media (max-width:700px){.banda{height:78vh}.bf figcaption{bottom:84px}.banda-puntos{bottom:50px}}
+  @media (max-width:700px){.banda{height:78vh}.bf figcaption{bottom:82px}.banda-puntos{bottom:50px}}
 
   /* ---------- productos (carrusel) ---------- */
   .productos{padding:100px 0 70px;text-align:center;overflow:hidden}
@@ -630,10 +634,10 @@
   <div class="telon">
     <div class="banda" role="region" aria-roledescription="carrusel" aria-label="Fotos de nuestros productos">
       <div class="banda-fotos">
-        <figure class="bf activa"><img src="fotos/banda-1.jpg" alt="Pan dulce artesanal" onerror="this.remove()"><figcaption>Pan dulce artesanal</figcaption></figure>
-        <figure class="bf"><img src="fotos/banda-2.jpg" alt="Donas azucaradas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Donas del día</figcaption></figure>
-        <figure class="bf"><img src="fotos/banda-3.jpg" alt="Tartas de la casa" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Tartas de la casa</figcaption></figure>
-        <figure class="bf"><img src="fotos/banda-4.jpg" alt="Medialunas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Medialunas recién horneadas</figcaption></figure>
+        <figure class="bf activa"><img src="fotos/banda-1.jpg" alt="Pan dulce artesanal" onerror="this.remove()"><figcaption><small>01 · Temporada</small><b><span>Pan dulce artesanal</span></b></figcaption></figure>
+        <figure class="bf"><img src="fotos/banda-2.jpg" alt="Donas azucaradas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption><small>02 · Todos los días</small><b><span>Donas del día</span></b></figcaption></figure>
+        <figure class="bf"><img src="fotos/banda-3.jpg" alt="Tartas de la casa" loading="lazy" decoding="async" onerror="this.remove()"><figcaption><small>03 · Del obrador</small><b><span>Tartas de la casa</span></b></figcaption></figure>
+        <figure class="bf"><img src="fotos/banda-4.jpg" alt="Medialunas" loading="lazy" decoding="async" onerror="this.remove()"><figcaption><small>04 · Recién salidas</small><b><span>Medialunas recién horneadas</span></b></figcaption></figure>
       </div>
       <div class="banda-puntos pastillas"></div>
     </div>
