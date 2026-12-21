@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargando…</title>
+<meta name="description" content="">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fuentes" rel="stylesheet" href="">
+<!--
+  NO HACE FALTA TOCAR ESTE ARCHIVO.
+  Todo lo del negocio (nombre, menú, fotos, colores, WhatsApp) se cambia en datos.js
+-->
+<style>
+  :root{
+    --fondo:#fbf7f1; --texto:#2a211b; --suave:#6f6259; --acento:#b5562b; --acento-2:#2f4a3a;
+    --tarjeta:#ffffff; --borde:rgba(0,0,0,.08);
+    --titulos:'Fraunces', Georgia, serif; --cuerpo:'Inter', system-ui, sans-serif;
+    --radio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--cuerpo);background:var(--fondo);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .ancho{width:min(1100px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--titulos);line-height:1.1;font-weight:700}
+
+  /* barra */
+  header.barra{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
+  .barra .ancho{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titulos);font-weight:700;font-size:1.2rem}
+  .marca img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--borde)}
+  nav.menu{display:flex;gap:22px;font-size:.95rem}
+  nav.menu a{text-decoration:none;color:var(--suave)}
+  nav.menu a:hover{color:var(--texto)}
+  @media (max-width:760px){nav.menu{display:none}}
+
+  /* botones */
+  .boton{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--acento);color:#fff;text-decoration:none;font-weight:600;border:0;transition:transform .15s, filter .15s}
+  .boton:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .boton.claro{background:transparent;color:var(--texto);border:1.5px solid var(--borde)}
+  .boton svg{width:20px;height:20px}
+
+  /* portada */
+  .portada{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden}
+  .portada .imagen{position:absolute;inset:0;background:linear-gradient(135deg,var(--acento),var(--acento-2));}
+  .portada .imagen img{width:100%;height:100%;object-fit:cover}
+  .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))}
+  .portada .contenido{position:relative;z-index:1;padding:60px 0 70px}
+  .etiqueta{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .portada h1{font-size:clamp(2.6rem,7vw,5.2rem);max-width:14ch}
+  .portada p{font-size:clamp(1.05rem,2vw,1.25rem);max-width:46ch;margin:16px 0 28px;opacity:.92}
+  .portada .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .portada .boton.claro{color:#fff;border-color:rgba(255,255,255,.55)}
+  .estado{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:.95rem;opacity:.95}
+  .estado i{width:9px;height:9px;border-radius:50%;background:#9ca3af;display:inline-block}
+  .estado.abierto i{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+
+  /* secciones */
+  section{padding:84px 0}
+  .titulo-seccion{margin-bottom:36px}
+  .titulo-seccion small{display:block;color:var(--acento);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:10px}
+  .titulo-seccion h2{font-size:clamp(2rem,4vw,2.8rem)}
+  .titulo-seccion p{color:var(--suave);max-width:60ch;margin-top:12px}
+
+  .nosotros .ancho{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .nosotros .foto{aspect-ratio:4/5;border-radius:var(--radio);overflow:hidden;background:linear-gradient(135deg,var(--acento-2),var(--acento))}
+  .nosotros .foto img{width:100%;height:100%;object-fit:cover}
+  .nosotros .texto p{color:var(--suave);font-size:1.08rem;margin-top:14px}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .dato{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:16px}
+  .dato b{display:block;font-family:var(--titulos);font-size:1.6rem;color:var(--acento)}
+  .dato span{font-size:.85rem;color:var(--suave)}
+  @media (max-width:820px){.nosotros .ancho{grid-template-columns:1fr;gap:32px}.datos{grid-template-columns:repeat(3,1fr)}}
+
+  /* carta / servicios / productos */
+  .carta{background:var(--tarjeta);border-block:1px solid var(--borde)}
+  .pestanas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .pestanas button{font:inherit;padding:9px 16px;border-radius:999px;border:1px solid var(--borde);background:transparent;cursor:pointer;color:var(--suave)}
+  .pestanas button.activa{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+  .items{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 48px}
+  .item{display:flex;gap:14px;padding:18px 0;border-bottom:1px dashed var(--borde)}
+  .item img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+  .item .linea{display:flex;align-items:baseline;gap:10px;width:100%}
+  .item h3{font-family:var(--cuerpo);font-size:1.05rem;font-weight:600}
+  .item .puntos{flex:1;border-bottom:1px dotted var(--borde);transform:translateY(-4px)}
+  .item .precio{font-weight:700;color:var(--acento);white-space:nowrap}
+  .item p{color:var(--suave);font-size:.93rem;margin-top:2px}
+  .nota{margin-top:22px;color:var(--suave);font-size:.9rem}
+  @media (max-width:760px){.items{grid-template-columns:1fr}}
+
+  /* galería */
+  .galeria .grilla{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+  .galeria figure{border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--acento),var(--acento-2))}
+  .galeria figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .galeria figure:hover img{transform:scale(1.05)}
+  @media (max-width:760px){.galeria .grilla{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}}
+
+  /* opiniones */
+  .opiniones .grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .opinion{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:24px}
+  .opinion .estrellas{color:#f59e0b;letter-spacing:2px}
+  .opinion p{margin:10px 0 14px}
+  .opinion span{color:var(--suave);font-size:.9rem}
+  @media (max-width:820px){.opiniones .grilla{grid-template-columns:1fr}}
+
+  /* visitanos */
+  .visita .ancho{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+  .tabla-horarios{width:100%;border-collapse:collapse;margin-top:8px}
+  .tabla-horarios td{padding:10px 0;border-bottom:1px solid var(--borde)}
+  .tabla-horarios td:last-child{text-align:right;color:var(--suave)}
+  .tabla-horarios tr.hoy td{font-weight:700;color:var(--acento)}
+  .contacto{display:grid;gap:12px;margin-top:26px}
+  .contacto a{display:flex;align-items:center;gap:12px;text-decoration:none;padding:14px 16px;border:1px solid var(--borde);border-radius:14px;background:var(--tarjeta)}
+  .contacto svg{width:22px;height:22px;flex:none;color:var(--acento)}
+  .mapa{border-radius:var(--radio);overflow:hidden;min-height:380px;border:1px solid var(--borde)}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0}
+  @media (max-width:820px){.visita .ancho{grid-template-columns:1fr}}
+
+  footer{padding:36px 0 110px;color:var(--suave);font-size:.88rem;border-top:1px solid var(--borde)}
+  footer .ancho{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* botón flotante */
+  .flotante{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .flotante svg{width:32px;height:32px}
+
+  /* aviso de demo */
+  .demo{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:29;background:#111;color:#fff;font-size:.82rem;padding:9px 16px;border-radius:999px;opacity:.92;max-width:calc(100% - 110px);text-align:center}
+  .oculto{display:none!important}
+
+  .aparece{opacity:0;transform:translateY(18px);transition:opacity .7s, transform .7s}
+  .aparece.visto{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="#inicio"><img id="logo" alt=""><span id="nombre-barra"></span></a>
+    <nav class="menu" id="menu"></nav>
+    <a class="boton" id="wa-barra" target="_blank" rel="noopener" style="padding:10px 18px;font-size:.92rem">Escribinos</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada" style="padding:0">
+    <div class="imagen" id="portada-img"></div>
+    <div class="ancho contenido">
+      <span class="etiqueta" id="rubro"></span>
+      <h1 id="nombre"></h1>
+      <p id="eslogan"></p>
+      <div class="acciones">
+        <a class="boton" id="wa-portada" target="_blank" rel="noopener"></a>
+        <a class="boton claro" href="#carta" id="ver-carta"></a>
+      </div>
+      <div class="estado" id="estado"><i></i><span></span></div>
+    </div>
+  </section>
+
+  <section class="nosotros" id="nosotros">
+    <div class="ancho">
+      <div class="texto aparece">
+        <div class="titulo-seccion" style="margin-bottom:0"><small>Nosotros</small><h2 id="nosotros-titulo"></h2></div>
+        <div id="nosotros-texto"></div>
+        <div class="datos" id="datos"></div>
+      </div>
+      <div class="foto aparece" id="nosotros-foto"></div>
+    </div>
+  </section>
+
+  <section class="carta" id="carta">
+    <div class="ancho">
+      <div class="titulo-seccion aparece"><small id="carta-chico"></small><h2 id="carta-titulo"></h2><p id="carta-bajada"></p></div>
+      <div class="pestanas" id="pestanas"></div>
+      <div class="items" id="items"></div>
+      <p class="nota" id="carta-nota"></p>
+    </div>
+  </section>
+
+  <section class="galeria" id="galeria">
+    <div class="ancho">
+      <div class="titulo-seccion aparece"><small>Galería</small><h2>Así se vive</h2></div>
+      <div class="grilla" id="fotos"></div>
+    </div>
+  </section>
+
+  <section class="opiniones" id="opiniones">
+    <div class="ancho">
+      <div class="titulo-seccion aparece"><small>Opiniones</small><h2>Lo que dicen nuestros clientes</h2></div>
+      <div class="grilla" id="lista-opiniones"></div>
+    </div>
+  </section>
+
+  <section class="visita" id="visita">
+    <div class="ancho">
+      <div class="aparece">
+        <div class="titulo-seccion" style="margin-bottom:10px"><small>Visitanos</small><h2>Horarios y contacto</h2></div>
+        <table class="tabla-horarios" id="horarios"></table>
+        <div class="contacto" id="contacto"></div>
+      </div>
+      <div class="mapa aparece" id="mapa"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <span id="pie-nombre"></span>
+    <span id="pie-credito"></span>
+  </div>
+</footer>
+
+<a class="flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="WhatsApp"></a>
+<div class="demo oculto" id="aviso-demo"></div>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+  const N = window.NEGOCIO || {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- estilos por rubro ---------- */
+  const ESTILOS = {
+    cafe:        {fondo:'#fbf7f1', texto:'#2a211b', suave:'#6f6259', acento:'#b5562b', acento2:'#3c5a46', titulos:'Fraunces',          cuerpo:'Inter'},
+    restaurante: {fondo:'#faf6ef', texto:'#1f1a17', suave:'#6b625a', acento:'#a4161a', acento2:'#2b2d42', titulos:'Playfair Display',  cuerpo:'Inter'},
+    parrilla:    {fondo:'#f6f1ea', texto:'#1b1512', suave:'#6d6158', acento:'#c2410c', acento2:'#1c1917', titulos:'Oswald',            cuerpo:'Inter'},
+    heladeria:   {fondo:'#fff8f6', texto:'#2b1d27', suave:'#7a6670', acento:'#e2557b', acento2:'#5ab3a8', titulos:'Baloo 2',           cuerpo:'Nunito'},
+    panaderia:   {fondo:'#fdf8ee', texto:'#2e2216', suave:'#76644f', acento:'#c47b28', acento2:'#7c4a1f', titulos:'Fraunces',          cuerpo:'Nunito'},
+    belleza:     {fondo:'#fbf6f4', texto:'#2b2326', suave:'#7a6a6f', acento:'#b0707a', acento2:'#3d3438', titulos:'Cormorant Garamond',cuerpo:'Jost'},
+    barberia:    {fondo:'#f3f2ef', texto:'#141414', suave:'#5f5d58', acento:'#b08d57', acento2:'#141414', titulos:'Oswald',            cuerpo:'Inter'},
+    tienda:      {fondo:'#f7f7f5', texto:'#151515', suave:'#666',    acento:'#111111', acento2:'#8a7f72', titulos:'DM Serif Display',  cuerpo:'DM Sans'},
+    servicios:   {fondo:'#f5f8fb', texto:'#0f1f2e', suave:'#5a6b7b', acento:'#1d6fd6', acento2:'#0f2a44', titulos:'Manrope',           cuerpo:'Manrope'},
+    campo:       {fondo:'#f6f5ef', texto:'#1f2617', suave:'#646b58', acento:'#5b7f2a', acento2:'#2f3b1f', titulos:'Fraunces',          cuerpo:'Inter'}
+  };
+  const E = Object.assign({}, ESTILOS[N.estilo] || ESTILOS.cafe, N.colores || {});
+  const r = document.documentElement.style;
+  r.setProperty('--fondo', E.fondo); r.setProperty('--texto', E.texto); r.setProperty('--suave', E.suave);
+  r.setProperty('--acento', E.acento); r.setProperty('--acento-2', E.acento2);
+  r.setProperty('--titulos', `'${E.titulos}', Georgia, serif`); r.setProperty('--cuerpo', `'${E.cuerpo}', system-ui, sans-serif`);
+  const fam = [E.titulos, E.cuerpo].filter((v,i,a)=>a.indexOf(v)===i).map(f => 'family=' + f.replace(/ /g,'+') + ':wght@400;500;600;700').join('&');
+  $('fuentes').href = 'https://fonts.googleapis.com/css2?' + fam + '&display=swap';
+
+  /* ---------- textos según rubro ---------- */
+  const TXT = {
+    cafe:{chico:'Nuestra carta',titulo:'Para acompañar el momento',boton:'Ver la carta'},
+    restaurante:{chico:'Nuestra carta',titulo:'Platos de la casa',boton:'Ver la carta'},
+    parrilla:{chico:'La carta',titulo:'Del fuego a tu mesa',boton:'Ver la carta'},
+    heladeria:{chico:'Sabores',titulo:'Elegí tu favorito',boton:'Ver sabores'},
+    panaderia:{chico:'Productos',titulo:'Recién horneado',boton:'Ver productos'},
+    belleza:{chico:'Servicios',titulo:'Nuestros tratamientos',boton:'Ver servicios'},
+    barberia:{chico:'Servicios',titulo:'Cortes y servicios',boton:'Ver servicios'},
+    tienda:{chico:'Productos',titulo:'Lo que vas a encontrar',boton:'Ver productos'},
+    servicios:{chico:'Servicios',titulo:'Cómo te podemos ayudar',boton:'Ver servicios'},
+    campo:{chico:'Productos',titulo:'Lo que ofrecemos',boton:'Ver productos'}
+  }[N.estilo] || {chico:'Carta',titulo:'Nuestra carta',boton:'Ver la carta'};
+
+  /* ---------- WhatsApp ---------- */
+  const tel = String(N.whatsapp || '').replace(/\D/g,'');
+  const waUrl = msg => tel ? `https://wa.me/${tel}?text=${encodeURIComponent(msg || N.mensajeWhatsapp || ('Hola! Vengo de la página web de ' + (N.nombre||'') + ' y quería consultar…'))}` : '#visita';
+  const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>';
+  const ICON = {
+    ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>',
+    tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    wa: ICON_WA
+  };
+
+  /* ---------- cabecera y portada ---------- */
+  document.title = (N.nombre || 'Mi negocio') + (N.ciudad ? ' · ' + N.ciudad : '');
+  document.querySelector('meta[name=description]').content = N.eslogan || '';
+  $('nombre-barra').textContent = N.nombre || '';
+  $('nombre').textContent = N.nombre || '';
+  $('rubro').textContent = [N.rubro, N.ciudad].filter(Boolean).join(' · ');
+  $('eslogan').textContent = N.eslogan || '';
+  if (N.logo) { $('logo').onerror = function(){ this.remove(); }; $('logo').src = N.logo; } else $('logo').remove();
+  if (N.portada) $('portada-img').innerHTML = `<img src="${esc(N.portada)}" alt="" onerror="this.remove()">`;
+
+  ['wa-barra','wa-portada','wa-flotante'].forEach(id => { $(id).href = waUrl(); });
+  $('wa-portada').innerHTML = ICON_WA + esc(N.botonPrincipal || 'Pedí por WhatsApp');
+  $('wa-flotante').innerHTML = ICON_WA;
+  if (!tel) $('wa-flotante').remove();
+  $('ver-carta').textContent = TXT.boton;
+
+  /* ---------- menú superior ---------- */
+  const secciones = [['nosotros','Nosotros'],['carta',TXT.chico],['galeria','Galería'],['opiniones','Opiniones'],['visita','Visitanos']];
+
+  /* ---------- nosotros ---------- */
+  $('nosotros-titulo').textContent = N.nosotros?.titulo || ('Bienvenidos a ' + (N.nombre||''));
+  $('nosotros-texto').innerHTML = (N.nosotros?.parrafos || []).map(p => `<p>${esc(p)}</p>`).join('');
+  $('datos').innerHTML = (N.nosotros?.datos || []).map(d => `<div class="dato"><b>${esc(d[0])}</b><span>${esc(d[1])}</span></div>`).join('');
+  if (N.nosotros?.foto) $('nosotros-foto').innerHTML = `<img src="${esc(N.nosotros.foto)}" alt="" loading="lazy" onerror="this.remove()">`;
+  if (!N.nosotros) $('nosotros').classList.add('oculto');
+
+  /* ---------- carta ---------- */
+  $('carta-chico').textContent = TXT.chico;
+  $('carta-titulo').textContent = N.carta?.titulo || TXT.titulo;
+  $('carta-bajada').textContent = N.carta?.bajada || '';
+  $('carta-nota').textContent = N.carta?.nota || '';
+  const cats = N.carta?.categorias || [];
+  const pintar = i => {
+    [...$('pestanas').children].forEach((b,j) => b.classList.toggle('activa', i===j));
+    $('items').innerHTML = (cats[i]?.items || []).map(it => `
+      <div class="item">${it.foto ? `<img src="${esc(it.foto)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+        <div style="flex:1"><div class="linea"><h3>${esc(it.nombre)}</h3><span class="puntos"></span>${it.precio ? `<span class="precio">${esc(it.precio)}</span>` : ''}</div>
+        ${it.detalle ? `<p>${esc(it.detalle)}</p>` : ''}</div></div>`).join('');
+  };
+  $('pestanas').innerHTML = cats.map((c,i) => `<button type="button" data-i="${i}">${esc(c.nombre)}</button>`).join('');
+  $('pestanas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pintar(+b.dataset.i); });
+  if (cats.length < 2) $('pestanas').classList.add('oculto');
+  if (cats.length) pintar(0); else $('carta').classList.add('oculto');
+
+  /* ---------- galería ---------- */
+  const fotos = N.galeria || [];
+  $('fotos').innerHTML = fotos.map(f => `<figure><img src="${esc(f)}" alt="" loading="lazy" onerror="this.remove()"></figure>`).join('');
+  if (!fotos.length) $('galeria').classList.add('oculto');
+
+  /* ---------- opiniones ---------- */
+  const ops = N.opiniones || [];
+  $('lista-opiniones').innerHTML = ops.map(o => `<div class="opinion aparece"><div class="estrellas">${'★'.repeat(o.estrellas||5)}</div><p>“${esc(o.texto)}”</p><span>— ${esc(o.autor)}</span></div>`).join('');
+  if (!ops.length) $('opiniones').classList.add('oculto');
+
+  /* ---------- horarios y "abierto ahora" ---------- */
+  const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const H = N.horarios || {};
+  const hoy = new Date();
+  $('horarios').innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d===hoy.getDay()?'hoy':''}"><td>${DIAS[d]}</td><td>${esc(H[DIAS[d]] || 'Cerrado')}</td></tr>`).join('');
+  const abierto = (() => {
+    const t = H[DIAS[hoy.getDay()]]; if (!t) return false;
+    const m = hoy.getHours()*60 + hoy.getMinutes();
+    return t.split(/\s*[y,]\s*/).some(tramo => {
+      const x = tramo.match(/(\d{1,2})(?::(\d{2}))?\s*(?:a|-|–)\s*(\d{1,2})(?::(\d{2}))?/); if (!x) return false;
+      const a = (+x[1])*60 + (+(x[2]||0)); let b = (+x[3])*60 + (+(x[4]||0)); if (b <= a) b += 1440;
+      return (m >= a && m < b) || (m + 1440 >= a && m + 1440 < b);
+    });
+  })();
+  if (N.horarios) {
+    $('estado').classList.toggle('abierto', abierto);
+    $('estado').querySelector('span').textContent = abierto ? 'Abierto ahora' : 'Cerrado ahora';
+  } else $('estado').remove();
+
+  /* ---------- contacto ---------- */
+  const c = [];
+  if (tel) c.push(`<a href="${waUrl()}" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp · ${esc(N.telefonoVisible || '+' + tel)}</span></a>`);
+  if (N.instagram) c.push(`<a href="https://instagram.com/${esc(N.instagram.replace('@',''))}" target="_blank" rel="noopener">${ICON.ig}<span>@${esc(N.instagram.replace('@',''))}</span></a>`);
+  if (N.facebook) c.push(`<a href="${esc(N.facebook)}" target="_blank" rel="noopener">${ICON.fb}<span>Facebook</span></a>`);
+  if (N.direccion) c.push(`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(N.direccion + ', ' + (N.ciudad||''))}" target="_blank" rel="noopener">${ICON.pin}<span>${esc(N.direccion)}${N.ciudad ? ', ' + esc(N.ciudad) : ''}</span></a>`);
+  $('contacto').innerHTML = c.join('');
+  if (N.direccion) $('mapa').innerHTML = `<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(N.direccion + ', ' + (N.ciudad||''))}&z=16&output=embed"></iframe>`;
+  else $('mapa').remove();
+
+  $('menu').innerHTML = secciones.filter(s => !$(s[0]).classList.contains('oculto')).map(s => `<a href="#${s[0]}">${esc(s[1])}</a>`).join('');
+
+  /* ---------- pie y aviso de demo ---------- */
+  $('pie-nombre').textContent = '© ' + hoy.getFullYear() + ' ' + (N.nombre || '');
+  $('pie-credito').innerHTML = N.credito ? esc(N.credito) : '';
+  if (N.esDemo) { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); }
+  if (N.esDemo) { $('aviso-demo').textContent = N.textoDemo || 'Página de muestra · Hecha para ' + (N.nombre||'este negocio'); $('aviso-demo').classList.remove('oculto'); }
+
+  /* ---------- animación al hacer scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mio Figlio · Panadería y confitería en Tres Arroyos</title>
+<meta name="description" content="Panadería y confitería en Tres Arroyos desde 2005. Medialunas de manteca, facturas, sándwiches de miga, tortas y pan dulce. Encargos al 2983 50-5050.">
+<meta name="theme-color" content="#003d1c">
+<link rel="icon" href="fotos/logo-amarillo.jpg">
+<link rel="apple-touch-icon" href="fotos/logo-amarillo.jpg">
+<!-- vista previa al compartir el link (cambiar la direccion si se publica en otro lado) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mio Figlio · Panadería y confitería en Tres Arroyos">
+<meta property="og:description" content="Medialunas de manteca, facturas, miga, tortas y pan dulce. Todos los días de 6 a 22 en Lavalle 52. Encargos por WhatsApp.">
+<meta property="og:image" content="https://ianchop.github.io/demos/mio-figlio/fotos/medialunas.jpg">
+<meta property="og:url" content="https://ianchop.github.io/demos/mio-figlio/">
+<meta property="og:locale" content="es_AR">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Mio Figlio","description":"Panadería y confitería en Tres Arroyos desde 2005.","telephone":"+54 9 2983 50-5050",
+ "address":{"@type":"PostalAddress","streetAddress":"Lavalle 52","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"06:00","closes":"22:00"}],
+ "sameAs":["https://www.instagram.com/miofigliopanaderia/"],"servesCuisine":"Panadería","foundingDate":"2005",
+ "department":[{"@type":"Bakery","name":"Mio Figlio · San Lorenzo y Azcuénaga","address":{"@type":"PostalAddress","streetAddress":"San Lorenzo y Azcuénaga","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.3755621,"longitude":-60.2815188}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Young+Serif&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  DEMO HECHA A MEDIDA PARA MIO FIGLIO (estilo inspirado en boulangerielandemaine.com, con los colores de la marca)
+  Fotos en la carpeta "fotos", sacadas del Instagram @miofigliopanaderia.
+  Videos (obrador.mp4, miga.mp4) y miga.jpg: de los reels de Mio Figlio.
+  panes.jpg: foto gratuita de Maite Paternain en Unsplash (unsplash.com/es/fotos/UVNguozJOPE), reemplazar por una propia cuando haya.
+-->
+<style>
+  :root{
+    --azul:#003d1c; --azul-osc:#002a13; --crema:#eeebe1; --crema-2:#e2dccb; --manteca:#ffef28; --blanco:#fff;
+    --ease:cubic-bezier(.22,.61,.36,1); --titulo:'Krona One', 'Arial Black', sans-serif; --serif:'Young Serif', Georgia, serif; --texto:'Montserrat', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--texto);color:var(--azul);background:var(--blanco);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  body.sin-scroll{overflow:hidden}
+  ::selection{background:var(--manteca);color:var(--azul)}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .ancho{width:min(1240px,100% - 48px);margin-inline:auto}
+  .titulo{font-family:var(--titulo);text-transform:uppercase;line-height:1.08;letter-spacing:.01em;font-weight:400}
+
+  /* botones */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--titulo);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:12px 17px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease), filter .2s, background-color .3s}
+  .btn:active,.flotante:active{transform:scale(.96)}
+  .rodar{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1.3}
+  .rodar>span{display:inline-block;transition:transform .4s var(--ease)}
+  .rodar::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:100%;white-space:nowrap;transition:transform .4s var(--ease)}
+  @media (hover:hover){.btn:hover .rodar>span,.btn:hover .rodar::after,.flotante:hover .rodar>span,.flotante:hover .rodar::after{transform:translateY(-100%)}.btn:hover{filter:brightness(1.05)}}
+  .btn-manteca{background:var(--manteca);color:var(--azul)}
+  .btn-azul{background:var(--azul);color:var(--manteca)}
+  .btn-blanco{background:var(--blanco);color:var(--azul)}
+  .btn-borde{border:1.5px solid var(--manteca);color:var(--manteca);background:transparent}
+  .btn svg{width:15px;height:15px}
+
+  /* foto con respaldo si falta el archivo */
+  .foto{position:relative;background:linear-gradient(135deg,#d8cdb4,#c7b48f);overflow:hidden}
+  .foto img{width:100%;height:100%;object-fit:cover}
+  .foto[data-etiqueta]::before{content:attr(data-etiqueta);position:absolute;inset:auto 12px 12px 12px;font-family:var(--titulo);font-size:10px;text-transform:uppercase;color:rgba(0,61,28,.55);letter-spacing:.06em}
+
+  /* ---------- aviso de temporada ---------- */
+  .aviso{background:var(--manteca);color:var(--azul);font-size:.8rem;text-align:center;padding:9px 44px;position:relative}
+  .aviso a{text-decoration:none}
+  .aviso a:hover{text-decoration:underline}
+  .aviso button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3rem;line-height:1;color:var(--azul);cursor:pointer;padding:4px 8px}
+  @media (max-width:700px){.aviso .largo{display:none}}
+
+  /* ---------- cabecera ---------- */
+  header{position:sticky;top:0;z-index:40;background:var(--azul);color:var(--crema);transition:transform .45s var(--ease), box-shadow .3s}
+  header.compacta{box-shadow:0 6px 24px rgba(0,25,12,.22)}
+  header.oculta{transform:translateY(calc(-100% - 34px))}
+  .barra{transition:height .35s var(--ease)}
+  .logo img{transition:height .35s var(--ease)}
+  header.compacta .barra{height:64px}
+  header.compacta .logo img{height:50px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--manteca);outline-offset:3px}
+  .barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px;gap:20px}
+  .barra nav{display:flex;align-items:center;gap:26px;font-family:var(--titulo);font-size:10.5px;text-transform:uppercase;letter-spacing:.03em}
+  .barra nav a{text-decoration:none;opacity:.92}
+  .barra nav a:hover{opacity:1;color:var(--manteca)}
+  .barra nav.der{justify-content:flex-end}
+  .logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+  .logo img{height:66px;width:auto;max-width:none}
+  @media (max-width:1000px){.logo img{height:52px}}
+  .hamburguesa{display:none;background:none;border:0;color:var(--crema);cursor:pointer;justify-self:end;width:44px;height:44px;position:relative}
+  .hamburguesa span{position:absolute;left:9px;right:9px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .4s var(--ease), opacity .25s}
+  .hamburguesa span:nth-child(1){top:15px}.hamburguesa span:nth-child(2){top:21px}.hamburguesa span:nth-child(3){top:27px}
+  .hamburguesa.x span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .hamburguesa.x span:nth-child(2){opacity:0;transform:scaleX(.3)}
+  .hamburguesa.x span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .menu-movil{display:none}
+  @media (max-width:1000px){
+    .barra{grid-template-columns:1fr auto 1fr;height:72px}
+    .barra nav{display:none}
+    .logo{grid-column:2;grid-row:1}
+    .hamburguesa{display:block;grid-column:3;grid-row:1}
+    header.compacta .barra{height:60px}
+    header.compacta .logo img{height:42px}
+    .menu-movil{display:flex;position:fixed;left:0;right:0;bottom:0;top:72px;background:var(--azul);z-index:39;flex-direction:column;padding:34px 24px 30px;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s}
+    .menu-movil.abierto{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+    .menu-movil nav{display:flex !important;flex-direction:column;align-items:flex-start;gap:24px;font-family:var(--titulo);text-transform:uppercase;font-size:19px}
+    .menu-movil nav a{text-decoration:none;color:var(--crema);opacity:0;transform:translateY(16px);transition:opacity .45s var(--ease), transform .55s var(--ease)}
+    .menu-movil.abierto nav a{opacity:1;transform:none}
+    .menu-movil.abierto nav a:nth-child(2){transition-delay:.05s}.menu-movil.abierto nav a:nth-child(3){transition-delay:.1s}.menu-movil.abierto nav a:nth-child(4){transition-delay:.15s}.menu-movil.abierto nav a:nth-child(5){transition-delay:.2s}.menu-movil.abierto nav a:nth-child(6){transition-delay:.25s}
+    .menu-acciones{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:40px;opacity:0;transition:opacity .5s .3s}
+    .menu-movil.abierto .menu-acciones{opacity:1}
+    .menu-acciones .btn{font-size:12px}
+    .menu-acciones .btn svg{width:16px;height:16px}
+    .menu-dato{margin-top:auto;padding-top:30px;font-size:.82rem;color:rgba(238,235,225,.7)}
+  }
+
+  /* ---------- portada ---------- */
+  .portada{background:var(--azul);padding-top:30px}
+  .portada h1 .linea{display:inline-block;animation:sube 1s var(--ease) both}
+  .portada h1 .linea:nth-of-type(2){animation-delay:.1s}.portada h1 .linea:nth-of-type(3){animation-delay:.2s}
+  @keyframes sube{from{opacity:0;transform:translateY(45%)}to{opacity:1;transform:none}}
+  .triptico .foto{animation:destapa 1.3s var(--ease) both}
+  .triptico .foto:nth-child(2){animation-delay:.12s}.triptico .foto:nth-child(3){animation-delay:.24s}
+  @keyframes destapa{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .triptico .foto img{height:calc(100% + 70px);margin-top:-35px;transform:translateY(calc(var(--py,0) * 1px)) scale(1.02);will-change:transform}
+  .portada h1{color:var(--crema-2);font-size:clamp(2.4rem,7.4vw,6.4rem);text-align:center;position:relative;z-index:2;margin-bottom:-.52em}
+  .triptico{display:grid;grid-template-columns:repeat(3,1fr);height:min(68vh,620px)}
+  .triptico .foto:nth-child(2){background:linear-gradient(135deg,#cbb38a,#b8996a)}
+  .triptico .foto:nth-child(3){background:linear-gradient(135deg,#ddd2bb,#cbbb97)}
+  @media (max-width:700px){
+    .portada{padding-top:56px}
+    .portada h1{font-size:clamp(2.3rem,11vw,3.3rem);line-height:1.05;margin-bottom:-.5em;padding-inline:10px}
+    .portada h1 .linea{display:block}
+    .portada h1 br{display:none}
+    .triptico{grid-template-columns:1fr 1fr;height:auto;aspect-ratio:4/3}
+    .triptico .foto:nth-child(2){display:none}
+  }
+
+  /* ---------- historia ---------- */
+  .historia{background:var(--crema);padding:110px 0 90px}
+  .historia .ancho{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .historia h2{font-size:clamp(1.8rem,3.3vw,2.8rem);margin-bottom:26px}
+  .historia p{margin-bottom:16px;max-width:52ch}
+  .historia .destacado{font-family:var(--serif);font-size:1.22rem;line-height:1.5;margin:24px 0 30px}
+  .historia .marco{position:relative}
+  .historia .marco .foto{border-radius:12px;aspect-ratio:4/3}
+  .historia .marco .foto.video{aspect-ratio:4/5;max-width:470px;margin-left:auto;background:var(--azul)}
+  .foto video{width:100%;height:100%;object-fit:cover;display:block}
+  .rotulo{position:absolute;left:14px;bottom:14px;background:rgba(0,42,19,.8);color:var(--crema);font-size:.75rem;padding:6px 11px;border-radius:999px}
+  @media (max-width:900px){.historia .marco .foto.video{max-width:none;aspect-ratio:4/5}}
+  @media (max-width:700px){.historia{padding:70px 0 60px}}
+  @media (max-width:900px){.historia .ancho{grid-template-columns:1fr}}
+
+  .pilares{background:var(--crema);padding:10px 0 100px}
+  .pilares .ancho{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .pilar{display:grid;grid-template-columns:78px 1fr;gap:20px;align-items:start}
+  .pilar svg{width:78px;height:78px}
+  .pilar h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.2;margin-bottom:8px}
+  .pilar p{font-size:.98rem}
+  .puntos-pilares{display:none}
+  @media (max-width:900px){
+    .pilares{padding-bottom:70px}
+    .pilares .ancho{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 24px;scrollbar-width:none}
+    .pilares .ancho::-webkit-scrollbar{display:none}
+    .pilar{flex:0 0 86%;scroll-snap-align:center}
+    .puntos-pilares{display:flex;justify-content:center;gap:8px;margin-top:26px}
+  }
+  .pastillas button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(0,61,28,.2);padding:0;cursor:pointer;transition:width .4s var(--ease), background-color .3s}
+  .pastillas button.activa{width:26px;background:var(--azul)}
+
+  /* ---------- tira de fotos ---------- */
+  .tira{display:grid;grid-template-columns:repeat(3,1fr);height:min(46vh,460px)}
+  .tira .foto:nth-child(2){background:linear-gradient(135deg,#c09a64,#a47c48)}
+  .tira .foto:nth-child(3){background:linear-gradient(135deg,#e5d9c2,#d2c09c)}
+  @media (max-width:700px){.tira{grid-template-columns:1fr 1fr 1fr;height:30vh}}
+
+  /* ---------- banda de fotos ---------- */
+  .banda{display:grid;grid-template-columns:repeat(3,1fr);height:min(52vh,480px);overflow:hidden}
+  .banda .foto img{height:calc(100% + 90px);margin-top:-45px;transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
+  @media (max-width:700px){.banda{grid-template-columns:1fr;height:46vh}.banda .foto:not(:nth-child(2)){display:none}}
+
+  /* ---------- productos (carrusel) ---------- */
+  .productos{padding:100px 0 110px;text-align:center;overflow:hidden}
+  .productos h2{font-size:clamp(1.7rem,3.4vw,2.8rem);margin-bottom:60px}
+  .carrusel{position:relative;max-width:900px;margin-inline:auto}
+  .slide{display:none}
+  .slide.activa{display:block}
+  .slide.activa .palabra{animation:palabra .8s var(--ease) both}
+  .slide.activa .plato{animation:plato .8s .06s var(--ease) both}
+  .slide.activa p{animation:texto .7s .14s var(--ease) both}
+  .slide.activa ul{animation:texto .7s .2s var(--ease) both}
+  @keyframes palabra{from{opacity:0;transform:translateX(var(--desde,8%))}to{opacity:1;transform:none}}
+  @keyframes plato{from{opacity:0;transform:scale(.88) rotate(-6deg)}to{opacity:1;transform:none}}
+  @keyframes texto{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .slide .palabra{font-family:var(--serif);font-size:clamp(3.6rem,11vw,8.6rem);color:var(--crema-2);line-height:1;white-space:nowrap}
+  .slide .plato{width:min(340px,70vw);aspect-ratio:1;margin:-0.55em auto 0;border-radius:50%;position:relative;z-index:1;box-shadow:0 24px 50px -20px rgba(0,42,19,.45);background:radial-gradient(circle at 40% 35%,#f4ead3,#e0cfa8 70%,#d4bf93)}
+  .slide .plato{overflow:hidden}
+  .slide .plato img,.slide .plato video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .slide .plato img.zoom{transform:scale(2.45)}
+  .slide .plato.sin-foto{background:var(--azul);display:grid;place-items:center}
+  .slide .plato.sin-foto::before{content:"M";font-family:var(--serif);font-style:italic;font-size:clamp(6rem,16vw,9rem);color:var(--manteca);line-height:1}
+  .carrusel{touch-action:pan-y}
+  .slide p{font-family:var(--serif);font-size:1.12rem;max-width:44ch;margin:34px auto 0;line-height:1.5}
+  .slide ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;max-width:620px}
+  .slide li{font-size:.82rem;border:1px solid rgba(0,61,28,.25);border-radius:999px;padding:5px 12px}
+  .flecha{position:absolute;top:56%;width:58px;height:58px;border-radius:50%;border:1px solid rgba(0,61,28,.18);background:var(--blanco);cursor:pointer;color:var(--azul);display:grid;place-items:center;z-index:3}
+  .flecha:hover{border-color:var(--azul)}
+  .flecha.izq{left:0}.flecha.der{right:0}
+  .puntos{display:flex;justify-content:center;gap:8px;margin:30px 0 36px}
+
+  @media (max-width:700px){.flecha{display:none}}
+
+  /* ---------- sucursales ---------- */
+  .sucursales{background:var(--azul);color:var(--crema);padding:100px 0 90px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='30' y='70' font-family='Georgia' font-style='italic' font-size='46' fill='%23ffffff' fill-opacity='0.045' transform='rotate(-20 60 60)'%3EM%3C/text%3E%3C/svg%3E")}
+  .suc-cabeza{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 50px;flex-wrap:wrap;margin-bottom:40px}
+  .sucursales h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
+  .horario{display:flex;align-items:center;gap:22px}
+  .locales{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+  .locales .local{margin-bottom:0;align-items:flex-start}
+  .horario b{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1;white-space:nowrap}
+  @media (max-width:600px){.horario{gap:16px}.horario b{font-size:2.7rem}.horario span{padding-left:16px;font-size:1.15rem}}
+  .horario span{border-left:1px solid rgba(238,235,225,.4);padding-left:22px;font-family:var(--serif);font-size:1.3rem;line-height:1.3}
+  .local{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .local strong{font-family:var(--titulo);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:2px}
+  .local small{opacity:.8}
+  .local .estado{font-size:.8rem;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .local .estado i{width:8px;height:8px;border-radius:50%;background:#9aa7b6}
+  .local .estado.abierto i{background:#7ee2a1;box-shadow:0 0 0 4px rgba(126,226,161,.2)}
+  .local .mini{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}
+  .local[data-q]{cursor:pointer;transition:border-color .3s, background-color .3s}
+  .local[data-q]:hover{border-color:rgba(255,239,40,.5)}
+  .local.activo{border-color:var(--manteca);background:rgba(255,239,40,.08)}
+  .local .pin{font-size:.75rem;display:flex;align-items:center;gap:6px;white-space:nowrap;opacity:.85}
+  .local .pin svg{width:14px;height:14px}
+  .local.activo .pin{color:var(--manteca);opacity:1}
+  .sucursales .mapa iframe{transition:opacity .4s}
+  .nuevo{display:inline-block;background:var(--manteca);color:var(--azul);font-family:var(--titulo);font-size:9.5px;padding:5px 10px;text-transform:uppercase;letter-spacing:.04em;--r:5px}
+  .ticket{-webkit-mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 98%,#000) calc(-1 * var(--r)) calc(-1 * var(--r));mask:radial-gradient(var(--r) at var(--r) var(--r),#0000 98%,#000) calc(-1 * var(--r)) calc(-1 * var(--r))}
+  .sucursales .mapa{position:relative;height:460px;border-radius:14px;overflow:hidden;background:#1d3a28;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14)}
+  .sucursales .mapa iframe{position:absolute;left:0;top:-100px;width:100%;height:calc(100% + 100px);border:0;filter:grayscale(1) sepia(.35) hue-rotate(55deg) saturate(1.5) brightness(1.02) contrast(.92)}
+  .mapa-ficha{position:absolute;left:14px;top:14px;min-width:250px;z-index:2;background:var(--crema);color:var(--azul);border-radius:12px;padding:16px 18px 18px;box-shadow:0 14px 34px rgba(0,25,12,.3);max-width:calc(100% - 36px)}
+  .mapa-ficha small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-bottom:2px}
+  .mapa-ficha strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2;margin-bottom:12px}
+  .mapa-ficha .btn svg{width:14px;height:14px}
+  .suc-pie{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:26px}
+  .suc-pie p{font-size:.85rem;opacity:.8}
+  @media (max-width:900px){.locales{grid-template-columns:1fr}.sucursales .mapa{height:380px}.suc-cabeza{margin-bottom:30px}}
+  @media (max-width:700px){.sucursales{padding:70px 0 60px}.sucursales .mapa{height:340px}.mapa-ficha{left:10px;right:10px;top:auto;bottom:34px;min-width:0;max-width:none;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mapa-ficha small{display:none}.mapa-ficha strong{margin-bottom:0;flex:1;min-width:0;font-size:1.05rem}.mapa-ficha .btn{flex:none;padding:10px 12px}.sucursales .mapa iframe{top:-110px;height:calc(100% + 110px)}.mapa-ficha strong{font-size:1.1rem;margin-bottom:10px}}
+
+  /* ---------- tarjetas ---------- */
+  .tarjetas{padding:110px 0 0;background:linear-gradient(var(--blanco) 70%, var(--crema) 70%)}
+  .tarjetas h2{text-align:center;font-size:clamp(1.7rem,3.3vw,2.7rem);margin-bottom:50px}
+  .tarjetas .grilla{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative}
+  .tarjeta{position:relative;border-radius:12px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;color:var(--blanco)}
+  .tarjeta .foto img{transition:transform 1.4s var(--ease)}
+  @media (hover:hover){.tarjeta:hover .foto img{transform:scale(1.05)}}
+  .tarjeta .foto{position:absolute;inset:0}
+  .tarjeta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,25,12,0) 35%,rgba(0,25,12,.78))}
+  .tarjeta .cuerpo{position:relative;z-index:1;padding:38px}
+  .tarjeta h3{font-family:var(--titulo);font-weight:400;font-size:clamp(1.2rem,2vw,1.6rem);text-transform:uppercase;line-height:1.15;margin-bottom:14px}
+  .tarjeta p{max-width:42ch;font-size:.96rem;margin-bottom:22px}
+  .tarjeta.der{text-align:right;justify-content:flex-end}
+  .tarjeta.der .cuerpo{display:flex;flex-direction:column;align-items:flex-end}
+  .tarjeta.der p{margin-left:auto}
+  @media (max-width:900px){.tarjetas .grilla{grid-template-columns:1fr}.tarjeta{min-height:440px}}
+
+  /* ---------- pasos ---------- */
+  .pasos{background:var(--crema);padding:110px 0 20px;text-align:center}
+  .pasos h2{font-size:clamp(1.7rem,3.3vw,2.7rem);margin-bottom:50px}
+  .pasos ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:40px;counter-reset:x}
+  .pasos li{background:var(--blanco);border-radius:14px;padding:34px 26px 30px}
+  .pasos li span{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--azul);color:var(--manteca);font-family:var(--serif);font-size:1.3rem;margin-bottom:14px}
+  .pasos li h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin-bottom:6px}
+  .pasos li p{font-size:.95rem;max-width:30ch;margin-inline:auto}
+  .viajeros{margin:70px auto 0;max-width:900px;background:var(--azul);color:var(--crema);border-radius:14px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left}
+  .viajeros b{color:var(--manteca);font-weight:600}
+  @media (max-width:800px){.pasos ol{grid-template-columns:1fr}.viajeros{flex-direction:column;align-items:flex-start}}
+
+  /* ---------- opiniones ---------- */
+  .opiniones{background:var(--crema);padding:90px 0 30px}
+  .resumen a{font-weight:600}
+  .opiniones .ancho{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .opinion blockquote{font-family:var(--serif);font-size:1.2rem;line-height:1.45}
+  .opinion blockquote::before{content:"“";display:block;font-size:3.4rem;line-height:.6;margin-bottom:10px;color:#c7b48f}
+  .opinion cite{display:block;margin-top:14px;font-style:normal;font-size:.85rem;opacity:.75}
+  .resumen{text-align:center;margin-top:46px;font-size:.92rem}
+  .resumen b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+  @media (max-width:900px){
+    .opiniones .ancho{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 24px 6px;scrollbar-width:none}
+    .opiniones .ancho::-webkit-scrollbar{display:none}
+    .opinion{flex:0 0 84%;scroll-snap-align:center;background:var(--blanco);border-radius:10px;padding:26px 22px}
+  }
+
+  /* ---------- seguinos ---------- */
+  .seguinos{background:var(--blanco);padding:70px 0 40px;overflow:hidden}
+  .gigante{font-family:var(--serif);font-size:clamp(4.6rem,17vw,13rem);line-height:.9;color:var(--crema-2);white-space:nowrap;will-change:transform;user-select:none}
+  .gigante.uno{transform:translateX(calc(var(--mx,0) * -1%))}
+  .gigante.dos{text-align:right;transform:translateX(calc(var(--mx,0) * 1% - 12%))}
+  .seg{display:grid;grid-template-columns:1fr 1.6fr;gap:50px;align-items:start;margin:-.25em auto 10px;position:relative}
+  .seg h2{font-size:clamp(1.8rem,3.3vw,2.7rem);margin-bottom:16px}
+  .seg p{max-width:38ch}
+  .arroba{display:inline-block;font-weight:600;margin-top:10px;text-decoration:none;border-bottom:1.5px solid var(--manteca)}
+  .redes-borde{display:flex;gap:10px;margin-top:22px}
+  .redes-borde a{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--azul);display:grid;place-items:center;color:var(--azul);transition:background-color .3s, color .3s}
+  .redes-borde a:hover{background:var(--azul);color:var(--manteca)}
+  .redes-borde svg{width:18px;height:18px}
+  .seg-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .seg-fotos a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--crema-2)}
+  .seg-fotos img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:900px){.seg{grid-template-columns:1fr;gap:28px}.seg-fotos{grid-template-columns:1fr 1fr}}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--crema);padding:70px 0 34px}
+  .franja{display:flex;align-items:center;gap:22px;margin-bottom:70px}
+  .franja::before,.franja::after{content:"";flex:1;height:1px;background:rgba(0,61,28,.45)}
+  .franja img{width:210px;height:auto}
+  .pie{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:50px;align-items:center}
+  .pie .lema{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.08}
+  .pie ul{list-style:none;display:grid;gap:9px;font-size:.88rem}
+  .pie ul a{text-decoration:none}
+  .pie ul a:hover{text-decoration:underline}
+  .redes{display:flex;gap:10px;margin-top:20px}
+  .redes a{width:38px;height:38px;border-radius:50%;background:var(--manteca);display:grid;place-items:center}
+  .redes svg{width:17px;height:17px}
+  .legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:60px;padding-top:20px;border-top:1px solid rgba(0,61,28,.35);font-size:.78rem}
+  @media (max-width:900px){.pie{grid-template-columns:1fr 1fr}.pie .lema{grid-column:1/-1}}
+  @media (max-width:700px){
+    .franja{margin-bottom:44px}
+    .pie{gap:34px 20px}
+    .pie .lema{text-align:center;font-size:2.3rem}
+    .legal{flex-direction:column;align-items:center;text-align:center;margin-top:44px}
+    footer{padding-bottom:96px}
+  }
+
+  /* botón flotante y aviso */
+  .flotante{position:fixed;right:18px;bottom:18px;z-index:45;background:var(--manteca);color:var(--azul);border-radius:999px;padding:13px 18px;display:flex;align-items:center;gap:9px;font-family:var(--titulo);font-size:11px;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,42,19,.3);transform:translateY(140%);opacity:0;transition:transform .5s var(--ease), opacity .4s}
+  .flotante.ver{transform:none;opacity:1}
+  body.sin-scroll .demo{opacity:0;pointer-events:none}
+  .flotante svg{width:20px;height:20px}
+  .demo{position:fixed;left:18px;bottom:18px;z-index:45;background:var(--azul-osc);color:var(--crema);font-size:.75rem;padding:8px 14px;border-radius:999px;opacity:.95}
+  @media (max-width:600px){.demo{left:12px;bottom:24px;font-size:.7rem;padding:7px 11px}.demo .largo{display:none}}
+
+  .aparece{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+  .aparece.visto{opacity:1;transform:none}
+  .revela{clip-path:inset(10% 0 0 0 round 12px);transition:clip-path 1.2s var(--ease)}
+  .revela img,.revela video{transform:scale(1.14);transition:transform 1.6s var(--ease)}
+  .revela.visto{clip-path:inset(0 0 0 0 round 12px)}
+  .aparece.revela{transition:opacity .9s var(--ease), transform .9s var(--ease), clip-path 1.2s var(--ease)}
+  .revela.visto img,.revela.visto video{transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .aparece,.revela,.revela img,.revela video{opacity:1;transform:none;clip-path:none;transition:none}
+    .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- íconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol>
+  </defs>
+</svg>
+
+<div class="aviso" id="aviso">
+  <a data-wa data-msg="¡Hola Mio Figlio! Quiero reservar pan dulce para las fiestas: " href="#"><b>Pan dulce 2026</b><span class="largo"> · chocolate y nuez, frutas abrillantadas o frutos secos</span> · Reservá el tuyo por WhatsApp →</a>
+  <button aria-label="Cerrar aviso" onclick="this.parentNode.remove()">×</button>
+</div>
+<header>
+  <div class="ancho barra">
+    <nav>
+      <a class="btn btn-borde" href="#sucursales">Sucursales</a>
+      <a href="#historia">Nuestra historia</a>
+      <a href="#productos">Productos</a>
+    </nav>
+    <a class="logo" href="#" aria-label="Mio Figlio, inicio"><img src="fotos/logo-mio-figlio-amarillo.png" alt="Mio Figlio" width="810" height="350"></a>
+    <nav class="der">
+      <a href="#encargos">Encargos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a class="btn btn-manteca" data-wa href="#">¿Se te antojó algo?</a>
+    </nav>
+    <button class="hamburguesa" aria-label="Abrir menú" aria-expanded="false" id="abrir"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu-movil" id="menu">
+    <nav>
+      <a href="#historia">Nuestra historia</a>
+      <a href="#productos">Productos</a>
+      <a href="#encargos">Encargos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#seguinos">Instagram</a>
+    </nav>
+    <div class="menu-acciones">
+      <a class="btn btn-borde" href="#sucursales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Sucursales</a>
+      <a class="btn btn-manteca" data-wa href="#"><svg><use href="#wa"/></svg>Encargá por WhatsApp</a>
+    </div>
+    <p class="menu-dato">Lavalle 52 · San Lorenzo y Azcuénaga · Tres Arroyos</p>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <h1 class="titulo"><span class="linea">Tu panadería</span><br> <span class="linea">de todos</span> <span class="linea">los días</span></h1>
+    <div class="triptico" data-parallax="35">
+      <div class="foto"><img src="fotos/medialunas.jpg" alt="Medialunas de manteca" fetchpriority="high" onerror="this.remove()"></div>
+      <div class="foto"><img src="fotos/facturas.jpg" alt="Facturas" onerror="this.remove()"></div>
+      <div class="foto"><img src="fotos/eclairs.jpg" alt="Eclairs con crema" onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <section class="historia" id="historia">
+    <div class="ancho">
+      <div class="escalon">
+        <h2 class="titulo">Hecho acá,<br>desde 2005</h2>
+        <p>Desde 2005, Mio Figlio es la panadería y confitería de muchas familias de Tres Arroyos. Nuestra vitrina tiene de todo: medialunas de manteca, facturas, sándwiches de miga, masas finas y tortas.</p>
+        <p>Todo sale de nuestro obrador, hecho a mano y horneado cada día. Sin apuro y con las recetas de siempre.</p>
+        <p class="destacado">Nuestro deseo: que cada mañana en Tres Arroyos arranque con algo rico de Mio Figlio sobre la mesa.</p>
+        <a class="btn btn-azul" href="#productos">Ver productos</a>
+      </div>
+      <div class="marco aparece">
+        <div class="foto video revela"><video src="fotos/obrador.mp4" poster="fotos/obrador-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Así hacemos el pan dulce en nuestro obrador"></video><span class="rotulo">En nuestro obrador · pan dulce 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pilares">
+    <div class="ancho">
+      <div class="pilar aparece">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 52c6-20 22-30 30-30s24 10 30 30c-6 4-14 2-18-4-3 6-9 8-12 8s-9-2-12-8c-4 6-12 8-18 4z"/><path d="M28 30c2 8 2 16 0 24M40 24v30M52 30c-2 8-2 16 0 24"/></svg>
+        <div><h3>100% artesanal</h3><p>Amasamos, damos forma y horneamos en nuestro propio obrador, todos los días.</p></div>
+      </div>
+      <div class="pilar aparece">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 70V20"/><path d="M40 28c-6-2-10-8-10-14 6 1 10 6 10 14zM40 28c6-2 10-8 10-14-6 1-10 6-10 14zM40 42c-7-2-12-9-12-16 7 1 12 8 12 16zM40 42c7-2 12-9 12-16-7 1-12 8-12 16zM40 56c-8-2-14-10-14-18 8 1 14 9 14 18zM40 56c8-2 14-10 14-18-8 1-14 9 14 18z"/></svg>
+        <div><h3>Manteca de verdad</h3><p>Nuestras medialunas son de manteca, como tienen que ser. Por eso vuelven todos.</p></div>
+      </div>
+      <div class="pilar aparece">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="42" r="24"/><path d="M40 28v14l9 6"/><path d="M40 8v6M40 70v4M14 42h-4M70 42h-4M22 22l-3-3M58 22l3-3"/></svg>
+        <div><h3>Abierto todos los días</h3><p>De 6 de la mañana a 10 de la noche, los siete días de la semana, en Lavalle 52.</p></div>
+      </div>
+    </div>
+    <div class="puntos-pilares pastillas" id="puntos-pilares"></div>
+  </section>
+
+  <div class="banda" data-parallax="45" aria-hidden="true">
+    <div class="foto"><img src="fotos/torta-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    <div class="foto"><img src="fotos/pandulce-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+    <div class="foto"><img src="fotos/facturas.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+  </div>
+
+
+  <section class="productos" id="productos">
+    <div class="ancho">
+      <h2 class="titulo aparece">Recetas de siempre<br>&amp; cosas ricas</h2>
+      <div class="carrusel" id="carrusel">
+        <button class="flecha izq" aria-label="Anterior" data-dir="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="flecha der" aria-label="Siguiente" data-dir="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+
+        <div class="slide activa">
+          <div class="palabra">Medialunas</div>
+          <div class="plato"><img src="fotos/medialunas.jpg" alt="Medialunas de manteca" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <p>Las de manteca, doraditas y recién horneadas. Las que nuestros clientes llaman "las mejores".</p>
+          <ul><li>De manteca</li><li>Por docena o media docena</li></ul>
+        </div>
+        <div class="slide">
+          <div class="palabra">Facturas</div>
+          <div class="plato"><img class="zoom" src="fotos/facturas.jpg" alt="Facturas" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <p>Con crema pastelera, con dulce de leche y los clásicos de la casa, como los Palos de Job.</p>
+          <ul><li>Crema pastelera</li><li>Dulce de leche</li><li>Palos de Job</li><li>Palmeritas</li><li>Chipá</li></ul>
+        </div>
+        <div class="slide">
+          <div class="palabra">Postres</div>
+          <div class="plato"><img src="fotos/torta-chocolate.jpg" alt="Tortas y postres" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <p>Tortas, masas finas y los postres nuevos de la casa: Bariloche, intenso y de chocolate, y Red Velvet, suave y fresco.</p>
+          <ul><li>Bariloche</li><li>Red Velvet</li><li>Masas finas</li><li>Alfajores</li></ul>
+        </div>
+        <div class="slide">
+          <div class="palabra">Pan dulce</div>
+          <div class="plato"><img src="fotos/pandulce-chocolate.jpg" alt="Pan dulce 2026" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <p>Pan dulce 2026, amasado por nosotros para tu mesa de fin de año. Disponible en nuestras sucursales.</p>
+          <ul><li>Chocolate y nuez</li><li>Frutas abrillantadas</li><li>Frutos secos</li></ul>
+        </div>
+        <div class="slide">
+          <div class="palabra">Miga</div>
+          <div class="plato"><video src="fotos/miga.mp4" poster="fotos/miga.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sándwiches triples de Mio Figlio"></video></div>
+          <p>Sándwiches de miga y triples, con versiones gourmet como el de roquefort con nuez, y opciones vegetarianas.</p>
+          <ul><li>Clásicos</li><li>Triples</li><li>Roquefort y nuez</li><li>Vegetarianos</li></ul>
+        </div>
+        <div class="slide">
+          <div class="palabra">Panes</div>
+          <div class="plato"><img src="fotos/panes.jpg" alt="Panes" onerror="this.parentNode.classList.add('sin-foto');this.remove()"></div>
+          <p>El pan de cada día, recién salido del horno. Y para los que se cuidan, nuestro pan de salvado.</p>
+          <ul><li>Pan del día</li><li>Pan de salvado</li></ul>
+        </div>
+
+        <div class="puntos pastillas" id="puntos"></div>
+      </div>
+      <a class="btn btn-azul" data-wa href="#">Encargá por WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="sucursales" id="sucursales">
+    <div class="ancho">
+      <div class="suc-cabeza">
+        <h2 class="titulo">En el corazón<br>de Tres Arroyos</h2>
+        <div class="horario"><b>2 locales</b><span>y uno nuevo<br>en camino</span></div>
+      </div>
+      <div class="locales">
+        <div class="local activo" data-nombre="Lavalle 52" role="button" tabindex="0" aria-pressed="true" data-q="Mio Figlio, Lavalle 52, Tres Arroyos" data-llegar="Mio+Figlio+Lavalle+52+Tres+Arroyos">
+          <div><strong>Lavalle 52</strong><small>Todos los días de 6 a 22 · Encargos al <span style="white-space:nowrap">2983 50-5050</span></small></div>
+          <div class="estado" id="estado"><i></i><span>—</span></div>
+        </div>
+        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="San Lorenzo y Azcuénaga" data-q="-38.3755621,-60.2815188" data-llegar="-38.3755621,-60.2815188">
+          <div><strong>San Lorenzo y Azcuénaga</strong><small>En la esquina · 4,7 ★ en Google</small></div>
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ver mapa</span>
+        </div>
+        <div class="local" role="button" tabindex="0" aria-pressed="false" data-nombre="Av. Libertad y Castelli (próximamente)" data-q="Avenida Libertad y Castelli, Tres Arroyos" data-llegar="Avenida+Libertad+y+Castelli+Tres+Arroyos">
+          <img class="mini" src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"><div style="flex:1"><strong>Nuevo local <span class="nuevo ticket">Próximamente</span></strong><small>Av. Libertad y Castelli · Algo se está horneando: muy pronto abrimos nuestra nueva casa.</small></div>
+        </div>
+      </div>
+      <div class="mapa revela">
+        <iframe id="mapa" loading="lazy" title="Mapa de Mio Figlio" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mio%20Figlio%2C%20Lavalle%2052%2C%20Tres%20Arroyos&z=16&output=embed"></iframe>
+        <div class="mapa-ficha"><small>Estás viendo</small><strong id="mapa-nombre">Lavalle 52</strong><a class="btn btn-manteca" id="llegar" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mio+Figlio+Lavalle+52+Tres+Arroyos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
+      </div>
+      <div class="suc-pie">
+        <a class="btn btn-borde" data-wa href="#">Hacer un encargo</a>
+        <p>No hacemos envíos: pasá a retirar tu encargo por el local.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarjetas" id="encargos">
+    <div class="ancho">
+      <h2 class="titulo aparece">Para tu mesa,<br>tus fiestas y tus mates</h2>
+      <div class="grilla">
+        <article class="tarjeta aparece revela">
+          <div class="foto"><img src="fotos/torta-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="cuerpo">
+            <h3>Encargá con<br>tiempo</h3>
+            <p>¿Cumpleaños, reunión o el mate del domingo? Escribinos qué necesitás y para qué día, y te lo dejamos listo para retirar.</p>
+            <a class="btn btn-blanco" data-wa href="#">Hacer un encargo</a>
+          </div>
+        </article>
+        <article class="tarjeta der aparece revela">
+          <div class="foto"><img src="fotos/pandulce-frutos-secos.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="cuerpo">
+            <h3>Pan dulce<br>2026</h3>
+            <p>Chocolate y nuez, frutas abrillantadas o frutos secos. El que se lleva todas las miradas en la mesa de fin de año.</p>
+            <a class="btn btn-manteca" data-wa href="#" data-msg="¡Hola Mio Figlio! Quiero encargar pan dulce: ">Reservá el tuyo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos">
+    <div class="ancho">
+      <h2 class="titulo aparece">Encargar es fácil</h2>
+      <ol>
+        <li class="aparece"><span>1</span><h3>Escribinos</h3><p>Mandanos un WhatsApp al <b>2983 50-5050</b> con lo que necesitás.</p></li>
+        <li class="aparece"><span>2</span><h3>Elegí el día</h3><p>Contanos para cuándo y para cuántos, así lo preparamos a tiempo.</p></li>
+        <li class="aparece"><span>3</span><h3>Pasá a retirarlo</h3><p>Lo buscás por Lavalle 52, listo y recién hecho. No hacemos envíos.</p></li>
+      </ol>
+      <a class="btn btn-azul" data-wa href="#">Empezar mi encargo</a>
+      <div class="viajeros aparece">
+        <p><b>¿Vas a Claromecó o a la costa?</b> Frená en Lavalle 52 y llevate medialunas para el mate de la ruta. Abrimos todos los días desde las 6.</p>
+        <a class="btn btn-manteca" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mio+Figlio+Lavalle+52+Tres+Arroyos">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="opiniones" id="opiniones">
+    <div class="ancho">
+      <figure class="opinion aparece"><blockquote>Volviendo del sur a Bs As pasamos por Tres Arroyos sólo a comprar cosas ricas en Mío Figlio.</blockquote><cite>Reseña en Google</cite></figure>
+      <figure class="opinion aparece"><blockquote>La mejor panadería de la zona… Todo fresco, se hornea día a día. Todo artesanal.</blockquote><cite>Andrea P. · Google</cite></figure>
+      <figure class="opinion aparece"><blockquote>La mejor panadería de Tres Arroyos.</blockquote><cite>Cachi · Google</cite></figure>
+    </div>
+    <p class="resumen"><b>4,6 y 4,7 ★</b> &nbsp;con más de 1.300 opiniones en Google entre los dos locales · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mio+Figlio+Tres+Arroyos">Ver todas</a></p>
+  </section>
+
+  <section class="seguinos" id="seguinos">
+    <div class="gigante uno" aria-hidden="true">Mio Figlio · Mio Figlio</div>
+    <div class="ancho seg">
+      <div class="escalon">
+        <h2 class="titulo">Seguinos</h2>
+        <p>Lo que sale del horno cada día, las novedades de temporada y el nuevo local: todo eso lo vas a ver en nuestras redes.</p>
+        <a class="arroba" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener">@miofigliopanaderia</a>
+        <div class="redes-borde">
+          <a href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/search/top?q=Mio%20Figlio%20Tres%20Arroyos" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
+          <a data-wa href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+        </div>
+      </div>
+      <div class="seg-fotos">
+        <a class="revela" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener"><img src="fotos/medialunas.jpg" alt="Medialunas de manteca" loading="lazy" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener"><img src="fotos/pandulce-frutos-secos.jpg" alt="Pan dulce de frutos secos" loading="lazy" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener"><img src="fotos/eclairs.jpg" alt="Eclairs" loading="lazy" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener"><img src="fotos/nuevo-local.jpg" alt="La esquina del nuevo local" loading="lazy" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener"><img src="fotos/torta-chocolate.jpg" alt="Torta de chocolate" loading="lazy" onerror="this.remove()"></a>
+        <a class="revela" href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener"><img src="fotos/facturas.jpg" alt="Facturas" loading="lazy" onerror="this.remove()"></a>
+      </div>
+    </div>
+    <div class="gigante dos" aria-hidden="true">Panadería · Confitería</div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <div class="franja"><img src="fotos/logo-mio-figlio-verde.png" alt="Mio Figlio" width="810" height="350" loading="lazy"></div>
+    <div class="pie">
+      <p class="lema">Algo rico<br>en cada mesa,<br>todos los días.</p>
+      <ul>
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+        <li><a href="#encargos">Encargos</a></li>
+      </ul>
+      <div>
+        <ul>
+          <li>Lavalle 52 · todos los días de 6 a 22</li>
+          <li>San Lorenzo y Azcuénaga</li>
+          <li><a data-wa href="#">2983 50-5050</a></li>
+        </ul>
+        <div class="redes">
+          <a href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#003d1c" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#003d1c"/></svg></a>
+          <a href="https://www.facebook.com/search/top?q=Mio%20Figlio%20Tres%20Arroyos" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#003d1c"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
+          <a data-wa href="#" aria-label="WhatsApp" style="color:#003d1c"><svg><use href="#wa"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="legal"><span>© <span id="anio"></span> Mio Figlio · Panadería y confitería en Tres Arroyos</span><span>Página hecha por Ian · Tres Arroyos</span></div>
+  </div>
+</footer>
+
+<a class="flotante" data-wa href="#"><svg><use href="#wa"/></svg>Encargá</a>
+<div class="demo">Página de muestra<span class="largo"> para Mio Figlio</span></div>
+
+<script>
+(function(){
+  // WhatsApp: todos los botones con data-wa
+  var tel = '5492983505050';
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    var msg = a.getAttribute('data-msg') || '¡Hola Mio Figlio! Vi su página y quería hacer un encargo para el día ___: ';
+    a.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(msg);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // botones: el texto "rueda" al pasar el mouse
+  document.querySelectorAll('.btn, .flotante').forEach(function(b){
+    [].slice.call(b.childNodes).forEach(function(n){
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      var t = n.textContent.trim(), w = document.createElement('span'), s = document.createElement('span');
+      w.className = 'rodar'; w.setAttribute('data-t', t); s.textContent = t; w.appendChild(s); b.replaceChild(w, n);
+    });
+  });
+
+  // menú del celular
+  var menu = document.getElementById('menu'), abrir = document.getElementById('abrir'), cab = document.querySelector('header');
+  function menuAbierto(si){
+    menu.style.top = cab.getBoundingClientRect().bottom + 'px';
+    menu.classList.toggle('abierto', si); abrir.classList.toggle('x', si);
+    abrir.setAttribute('aria-expanded', si); abrir.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+    document.body.classList.toggle('sin-scroll', si);
+  }
+  abrir.addEventListener('click', function(){ menuAbierto(!menu.classList.contains('abierto')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) menuAbierto(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') menuAbierto(false); });
+
+  // carrusel de productos
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var puntos = document.getElementById('puntos'); var i = 0;
+  slides.forEach(function(_, n){ var b = document.createElement('button'); b.setAttribute('aria-label','Producto ' + (n+1)); b.onclick = function(){ ir(n); }; puntos.appendChild(b); });
+  function ir(n){ var antes = i; i = (n + slides.length) % slides.length; car.style.setProperty('--desde', (n < antes ? '-8%' : '8%')); slides.forEach(function(s, k){ s.classList.toggle('activa', k === i); puntos.children[k].classList.toggle('activa', k === i); }); }
+  var car = document.getElementById('carrusel'), x0 = null;
+  document.querySelectorAll('.flecha').forEach(function(b){ b.onclick = function(){ ir(i + (+b.dataset.dir)); }; });
+  ir(0);
+  var auto = setInterval(function(){ ir(i + 1); }, 5000);
+  car.addEventListener('pointerdown', function(e){ clearInterval(auto); x0 = e.clientX; });
+  car.addEventListener('pointerup', function(e){ if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) ir(i + (dx < 0 ? 1 : -1)); });
+  car.addEventListener('mouseenter', function(){ clearInterval(auto); });
+  document.addEventListener('keydown', function(e){ var r = car.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; if (e.key === 'ArrowRight') ir(i + 1); if (e.key === 'ArrowLeft') ir(i - 1); });
+
+  // sucursales: tocar un local cambia el mapa y el botón "Cómo llegar"
+  var mapa = document.getElementById('mapa'), llegar = document.getElementById('llegar'), locales = [].slice.call(document.querySelectorAll('.local[data-q]'));
+  function elegir(l){
+    if (l.classList.contains('activo')) return;
+    locales.forEach(function(o){ o.classList.toggle('activo', o === l); o.setAttribute('aria-pressed', o === l); });
+    mapa.style.opacity = .3;
+    mapa.onload = function(){ mapa.style.opacity = 1; };
+    mapa.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(l.dataset.q) + '&z=17&output=embed';
+    llegar.href = 'https://www.google.com/maps/search/?api=1&query=' + l.dataset.llegar;
+    document.getElementById('mapa-nombre').textContent = l.dataset.nombre;
+  }
+  locales.forEach(function(l){
+    l.addEventListener('click', function(){ elegir(l); });
+    l.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); elegir(l); } });
+  });
+
+  // abierto ahora (6 a 22)
+  var h = +new Intl.DateTimeFormat('es-AR', {hour:'numeric', hourCycle:'h23', timeZone:'America/Argentina/Buenos_Aires'}).format(new Date()), abierto = h >= 6 && h < 22, est = document.getElementById('estado');
+  est.classList.toggle('abierto', abierto);
+  est.querySelector('span').textContent = abierto ? 'Abierto ahora' : 'Abre a las 6';
+
+  // pilares deslizables: puntos que siguen al dedo
+  var pil = document.querySelector('.pilares .ancho'), pp = document.getElementById('puntos-pilares');
+  [].slice.call(pil.children).forEach(function(c, k){ var b = document.createElement('button'); b.setAttribute('aria-label', 'Ver ' + (k + 1)); b.onclick = function(){ c.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'}); }; pp.appendChild(b); });
+  function marcarPilar(){ var k = Math.round(pil.scrollLeft / (pil.children[0].offsetWidth + 14)); [].slice.call(pp.children).forEach(function(b, j){ b.classList.toggle('activa', j === k); }); }
+  pil.addEventListener('scroll', marcarPilar, {passive:true}); marcarPilar();
+
+  // todo lo que se mueve con el scroll, en un solo cuadro de animación
+  var flot = document.querySelector('.flotante'), ultimo = 0, acum = 0, pend = false;
+  var para = [].slice.call(document.querySelectorAll('[data-parallax]')), seg = document.getElementById('seguinos');
+  function cuadro(){
+    pend = false;
+    var y = scrollY, vh = innerHeight, d = y - ultimo;
+    if (!menu.classList.contains('abierto')){
+      cab.classList.toggle('compacta', y > 90);
+      if ((d > 0 && acum < 0) || (d < 0 && acum > 0)) acum = 0;
+      acum += d;
+      if (y < 160) cab.classList.remove('oculta');
+      else if (acum > 70) cab.classList.add('oculta');
+      else if (acum < -50) cab.classList.remove('oculta');
+    }
+    ultimo = y;
+    flot.classList.toggle('ver', y > vh * .55 && !menu.classList.contains('abierto'));
+    if (quieto) return;
+    para.forEach(function(el){
+      var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var t = (r.top + r.height / 2 - vh / 2) / vh;
+      el.style.setProperty('--py', (t * -(+el.dataset.parallax)).toFixed(1));
+    });
+    var rs = seg.getBoundingClientRect();
+    if (rs.bottom > 0 && rs.top < vh){ seg.style.setProperty('--mx', (((vh - rs.top) / (vh + rs.height)) * 12).toFixed(2)); }
+  }
+  addEventListener('scroll', function(){ if (!pend){ pend = true; requestAnimationFrame(cuadro); } }, {passive:true});
+  addEventListener('resize', cuadro); cuadro();
+
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // animación al bajar: los hijos de .escalon aparecen uno detrás de otro
+  document.querySelectorAll('.escalon').forEach(function(c){ [].slice.call(c.children).forEach(function(h){ h.classList.add('aparece'); }); });
+  var grupos = new Map();
+  document.querySelectorAll('.aparece, .revela').forEach(function(el){
+    var p = el.parentNode, k = grupos.get(p) || 0; grupos.set(p, k + 1);
+    if (k) el.style.transitionDelay = Math.min(k * .09, .45) + 's';
+  });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var el = e.target; el.classList.add('visto'); io.unobserve(el); setTimeout(function(){ el.style.transitionDelay = ''; }, 1700); } }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.aparece, .revela').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
