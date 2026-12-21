@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>El Nuevo Ciervo · Panadería y confitería en Tres Arroyos</title>
 <meta name="description" content="Panadería y confitería artesanal en Av. Moreno 255, Tres Arroyos. Medialunas, facturas, tortas, tartas, sándwiches de miga y pan dulce. Encargos al (02983) 43-3530.">
-<meta name="theme-color" content="#1c2412">
+<meta name="theme-color" content="#f1e76c">
 <link rel="icon" href="fotos/logo-original.jpg">
 <link rel="apple-touch-icon" href="fotos/logo-original.jpg">
 <!-- vista previa al compartir el link (cambiar la direccion si se publica en otro lado) -->
@@ -509,6 +509,31 @@
     .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
+
+  /* ---------- tema amarillo: el color principal es el amarillo del logo (--manteca) ---------- */
+  header{background:var(--manteca);color:var(--azul)}
+  .barra nav a:hover{color:var(--verde)}
+  .hamburguesa{color:var(--azul)}
+  header .btn-borde,.menu-movil .btn-borde,.sucursales .btn-borde{border-color:var(--azul);color:var(--azul)}
+  header .btn-manteca,.menu-movil .btn-manteca{background:var(--azul);color:var(--manteca)}
+  .aviso{background:var(--azul);color:var(--manteca)}
+  .aviso button{color:var(--manteca)}
+  @media (max-width:1000px){.menu-movil{background:var(--manteca)}.menu-movil nav a{color:var(--azul)}.menu-dato{color:rgba(28,36,18,.7)}}
+  .portada{background:var(--manteca)}
+  .portada h1{color:var(--azul)}
+  .sucursales{background:var(--manteca);color:var(--azul)}
+  .sucursales::before{opacity:.07}
+  .horario span{border-left-color:rgba(28,36,18,.35)}
+  .local{background:rgba(255,255,255,.45);border-color:rgba(28,36,18,.16)}
+  .local.activo{border-color:var(--azul);background:rgba(255,255,255,.55)}
+  .local-datos{border-top-color:rgba(28,36,18,.14)}
+  .local-datos svg{color:var(--verde)}
+  .local .estado{background:rgba(90,160,26,.14);border-color:rgba(90,160,26,.45)}
+  .local .estado.abierto i{background:var(--verde);box-shadow:0 0 0 4px rgba(90,160,26,.22)}
+  .local .estado:not(.abierto){background:rgba(28,36,18,.06);border-color:rgba(28,36,18,.2)}
+  .sucursales .mapa{border-color:rgba(28,36,18,.16);box-shadow:0 30px 60px -34px rgba(28,36,18,.45)}
+  .mapa-ficha{background:var(--blanco)}
+  .flotante{background:var(--azul);color:var(--manteca)}
 </style>
 </head>
 <body>
@@ -532,7 +557,7 @@
       <a href="#historia">Nuestra historia</a>
       <a href="#productos">Productos</a>
     </nav>
-    <a class="logo" href="#" aria-label="El Nuevo Ciervo, inicio"><img src="fotos/logo-claro.png" alt="El Nuevo Ciervo" width="276" height="320"></a>
+    <a class="logo" href="#" aria-label="El Nuevo Ciervo, inicio"><img src="fotos/logo-oscuro.png" alt="El Nuevo Ciervo" width="480" height="540"></a>
     <nav class="der">
       <a href="#encargos">Encargos</a>
       <a href="#opiniones">Opiniones</a>
