@@ -162,7 +162,23 @@
   .pilares{background:var(--crema);padding:10px 0 100px}
   .pilares .ancho{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
   .pilar{display:grid;grid-template-columns:78px 1fr;gap:20px;align-items:start}
-  .pilar svg{width:78px;height:78px}
+  .pilar svg{width:78px;height:78px;overflow:visible}
+  .pilar svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s var(--ease)}
+  .pilar svg *:nth-child(2){transition-delay:.25s}
+  .pilar svg *:nth-child(3){transition-delay:.45s}
+  .pilar svg *:nth-child(n+4){transition-delay:.6s}
+  .pilar.dibujar svg *{stroke-dashoffset:0}
+  .pilar:nth-child(1).dibujar svg{animation:mece 3.4s 1.6s ease-in-out infinite}
+  .pilar:nth-child(2) svg{transform-origin:50% 88%}
+  .pilar:nth-child(2).dibujar svg{animation:espiga 3.8s 1.6s ease-in-out infinite}
+  .pilar .aguja{transform-box:view-box;transform-origin:40px 42px}
+  .pilar.dibujar .aguja{animation:reloj 8s 1.6s linear infinite}
+  @keyframes mece{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-4deg)}}
+  @keyframes espiga{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  @keyframes reloj{to{transform:rotate(360deg)}}
+  .puntos-pilares.auto button.activa{position:relative;overflow:hidden;background:rgba(0,61,28,.2)}
+  .puntos-pilares.auto button.activa::after{content:"";position:absolute;inset:0;background:var(--azul);transform-origin:left;animation:llenar 4.2s linear both}
+  @keyframes llenar{from{transform:scaleX(0)}}
   .pilar h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.2;margin-bottom:8px}
   .pilar p{font-size:.98rem}
   .puntos-pilares{display:none}
@@ -269,7 +285,14 @@
   .tarjeta{position:relative;border-radius:12px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;color:var(--blanco)}
   .tarjeta .foto img{transition:transform 1.4s var(--ease)}
   @media (hover:hover){.tarjeta:hover .foto img{transform:scale(1.05)}}
-  .tarjeta .foto{position:absolute;inset:0}
+  .tarjeta .foto{position:absolute;inset:-50px 0;transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
+  .tarjeta .cuerpo > *{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .tarjeta.visto .cuerpo > *{opacity:1;transform:none}
+  .tarjeta.visto .cuerpo > :nth-child(1){transition-delay:.35s}
+  .tarjeta.visto .cuerpo > :nth-child(2){transition-delay:.5s}
+  .tarjeta.visto .cuerpo > :nth-child(3){transition-delay:.65s}
+  .tarjeta .brillo{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--bx,50%) var(--by,50%),rgba(255,239,40,.18),transparent 60%)}
+  @media (hover:hover){.tarjeta:hover .brillo{opacity:1}}
   .tarjeta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,25,12,0) 35%,rgba(0,25,12,.78))}
   .tarjeta .cuerpo{position:relative;z-index:1;padding:38px}
   .tarjeta h3{font-family:var(--titulo);font-weight:400;font-size:clamp(1.2rem,2vw,1.6rem);text-transform:uppercase;line-height:1.15;margin-bottom:14px}
@@ -413,6 +436,9 @@
   @media (prefers-reduced-motion:reduce){
     .aparece,.revela,.revela img,.revela video{opacity:1;transform:none;clip-path:none;transition:none}
     .pasos .caja,.pasos .ico *{transition:none}
+    .tarjeta .cuerpo > *{opacity:1;transform:none;transition:none}
+    .pilar svg *{stroke-dashoffset:0;transition:none}
+    .pilar svg,.pilar .aguja{animation:none!important}
     .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
@@ -495,15 +521,15 @@
   <section class="pilares">
     <div class="ancho">
       <div class="pilar aparece">
-        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 52c6-20 22-30 30-30s24 10 30 30c-6 4-14 2-18-4-3 6-9 8-12 8s-9-2-12-8c-4 6-12 8-18 4z"/><path d="M28 30c2 8 2 16 0 24M40 24v30M52 30c-2 8-2 16 0 24"/></svg>
+        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M10 52c6-20 22-30 30-30s24 10 30 30c-6 4-14 2-18-4-3 6-9 8-12 8s-9-2-12-8c-4 6-12 8-18 4z"/><path pathLength="1" d="M28 30c2 8 2 16 0 24M40 24v30M52 30c-2 8-2 16 0 24"/></svg>
         <div><h3>100% artesanal</h3><p>Amasamos, damos forma y horneamos en nuestro propio obrador, todos los días.</p></div>
       </div>
       <div class="pilar aparece">
-        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 70V20"/><path d="M40 28c-6-2-10-8-10-14 6 1 10 6 10 14zM40 28c6-2 10-8 10-14-6 1-10 6-10 14zM40 42c-7-2-12-9-12-16 7 1 12 8 12 16zM40 42c7-2 12-9 12-16-7 1-12 8-12 16zM40 56c-8-2-14-10-14-18 8 1 14 9 14 18zM40 56c8-2 14-10 14-18-8 1-14 9 14 18z"/></svg>
+        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M40 70V20"/><path pathLength="1" d="M40 28c-6-2-10-8-10-14 6 1 10 6 10 14zM40 28c6-2 10-8 10-14-6 1-10 6-10 14zM40 42c-7-2-12-9-12-16 7 1 12 8 12 16zM40 42c7-2 12-9 12-16-7 1-12 8-12 16zM40 56c-8-2-14-10-14-18 8 1 14 9 14 18zM40 56c8-2 14-10 14-18-8 1-14 9 14 18z"/></svg>
         <div><h3>Manteca de verdad</h3><p>Nuestras medialunas son de manteca, como tienen que ser. Por eso vuelven todos.</p></div>
       </div>
       <div class="pilar aparece">
-        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="42" r="24"/><path d="M40 28v14l9 6"/><path d="M40 8v6M40 70v4M14 42h-4M70 42h-4M22 22l-3-3M58 22l3-3"/></svg>
+        <svg viewBox="0 0 80 80" fill="none" stroke="#003d1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="40" cy="42" r="24"/><path class="aguja" pathLength="1" d="M40 28v14l9 6"/><path pathLength="1" d="M40 8v6M40 70v4M14 42h-4M70 42h-4M22 22l-3-3M58 22l3-3"/></svg>
         <div><h3>Abierto todos los días</h3><p>De 6 de la mañana a 10 de la noche, los siete días de la semana, en Lavalle 52.</p></div>
       </div>
     </div>
@@ -572,7 +598,7 @@
       <h2 class="titulo aparece">Para tu mesa,<br>tus fiestas y tus mates</h2>
       <div class="grilla">
         <article class="tarjeta aparece revela">
-          <div class="foto"><img src="fotos/torta-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="foto" data-parallax="60"><img src="fotos/torta-chocolate.jpg" alt="" loading="lazy" onerror="this.remove()"></div><i class="brillo" aria-hidden="true"></i>
           <div class="cuerpo">
             <h3>Encargá con<br>tiempo</h3>
             <p>¿Cumpleaños, reunión o el mate del domingo? Escribinos qué necesitás y para qué día, y te lo dejamos listo para retirar.</p>
@@ -580,7 +606,7 @@
           </div>
         </article>
         <article class="tarjeta der aparece revela">
-          <div class="foto"><img src="fotos/pandulce-frutos-secos.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="foto" data-parallax="60"><img src="fotos/pandulce-frutos-secos.jpg" alt="" loading="lazy" onerror="this.remove()"></div><i class="brillo" aria-hidden="true"></i>
           <div class="cuerpo">
             <h3>Pan dulce<br>2026</h3>
             <p>Chocolate y nuez, frutas abrillantadas o frutos secos. El que se lleva todas las miradas en la mesa de fin de año.</p>
@@ -776,6 +802,42 @@
   [].slice.call(pil.children).forEach(function(c, k){ var b = document.createElement('button'); b.setAttribute('aria-label', 'Ver ' + (k + 1)); b.onclick = function(){ c.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'}); }; pp.appendChild(b); });
   function marcarPilar(){ var k = Math.round(pil.scrollLeft / pil.clientWidth); [].slice.call(pp.children).forEach(function(b, j){ b.classList.toggle('activa', j === k); }); }
   pil.addEventListener('scroll', marcarPilar, {passive:true}); marcarPilar();
+
+  // pilares: los íconos se dibujan al verlos; en celular el carrusel pasa solo hasta que lo tocás
+  var pilares = [].slice.call(pil.children), pilVisible = false, tocado = false, pilT, pilK = -1;
+  function esSlider(){ return pil.scrollWidth > pil.clientWidth + 5; }
+  function pilActual(){ return Math.round(pil.scrollLeft / pil.clientWidth); }
+  function dibujarPil(){
+    var k = pilActual();
+    pilares.forEach(function(c, j){
+      if (!esSlider()){ if (pilVisible) c.classList.add('dibujar'); }
+      else c.classList.toggle('dibujar', pilVisible && j === k);
+    });
+    if (k !== pilK){ pilK = k; programarPil(); }
+  }
+  function programarPil(){
+    clearTimeout(pilT);
+    var auto = !tocado && pilVisible && esSlider() && !quieto;
+    pp.classList.remove('auto'); void pp.offsetWidth; pp.classList.toggle('auto', auto);
+    if (auto) pilT = setTimeout(function(){ pil.scrollTo({left: ((pilActual() + 1) % pilares.length) * pil.clientWidth, behavior:'smooth'}); }, 4200);
+  }
+  function soltar(){ tocado = true; clearTimeout(pilT); pp.classList.remove('auto'); }
+  ['touchstart','pointerdown','wheel'].forEach(function(e){ pil.addEventListener(e, soltar, {passive:true}); pp.addEventListener(e, soltar, {passive:true}); });
+  new IntersectionObserver(function(es){ pilVisible = es[0].isIntersecting; dibujarPil(); programarPil(); }, {threshold:.45}).observe(pil);
+  pil.addEventListener('scroll', function(){ requestAnimationFrame(dibujarPil); }, {passive:true});
+  addEventListener('resize', dibujarPil);
+
+  // tarjetas: brillo e inclinación que siguen al mouse
+  if (matchMedia('(hover:hover)').matches && !quieto) document.querySelectorAll('.tarjeta').forEach(function(t){
+    t.addEventListener('mousemove', function(e){
+      if (!t.classList.contains('visto')) return;
+      var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.setProperty('--bx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--by', (y * 100).toFixed(1) + '%');
+      t.style.transition = 'transform .25s ease-out';
+      t.style.transform = 'perspective(1000px) rotateX(' + ((.5 - y) * 5).toFixed(2) + 'deg) rotateY(' + ((x - .5) * 6).toFixed(2) + 'deg)';
+    });
+    t.addEventListener('mouseleave', function(){ t.style.transition = 'transform .6s var(--ease)'; t.style.transform = ''; });
+  });
 
   // todo lo que se mueve con el scroll, en un solo cuadro de animación
   var ultimo = 0, acum = 0, pend = false, vel = 0;
