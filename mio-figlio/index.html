@@ -433,16 +433,27 @@
   .franja{display:flex;align-items:center;gap:22px;margin-bottom:70px}
   .franja::before,.franja::after{content:"";flex:1;height:1px;background:rgba(0,61,28,.45)}
   .franja img{width:210px;height:auto}
-  .pie{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:50px;align-items:center}
-  .pie .lema{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.08}
-  .pie ul{list-style:none;display:grid;gap:9px;font-size:.88rem}
-  .pie ul a{text-decoration:none}
-  .pie ul a:hover{text-decoration:underline}
-  .redes{display:flex;gap:10px;margin-top:20px}
+  .pie{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;align-items:start}
+  .pie .lema{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.08;align-self:center}
+  .pie h4{font-family:var(--titulo);font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-bottom:16px}
+  .pie-datos{list-style:none;display:grid;gap:14px}
+  .pie-datos li{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+  .pie-datos b{font-weight:600;font-size:.95rem}
+  .pie-datos span{font-size:.85rem;opacity:.72}
+  .pie-wa{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--manteca);text-decoration:none;font-family:var(--titulo);font-size:12px;letter-spacing:.04em;padding:12px 18px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s}
+  .pie-wa svg{width:18px;height:18px}
+  .pie-wa:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(0,42,19,.6)}
+  .pie-nota{font-size:.8rem;opacity:.7;margin-top:10px}
+  .pie-seg{margin-top:30px}
+  .pie-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:54px}
+  .pie-nav a{font-size:.82rem;text-decoration:none;border:1px solid rgba(0,61,28,.28);border-radius:999px;padding:8px 15px;transition:background-color .3s,color .3s}
+  .pie-nav a:hover{background:var(--azul);color:var(--manteca)}
+  .redes{display:flex;gap:10px}
   .redes a{width:38px;height:38px;border-radius:50%;background:var(--manteca);display:grid;place-items:center}
   .redes svg{width:17px;height:17px}
-  .legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:60px;padding-top:20px;border-top:1px solid rgba(0,61,28,.35);font-size:.78rem}
+  .legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid rgba(0,61,28,.35);font-size:.78rem}
   @media (max-width:900px){.pie{grid-template-columns:1fr 1fr}.pie .lema{grid-column:1/-1}}
+  @media (max-width:600px){.pie{grid-template-columns:1fr;text-align:center;gap:40px}.pie-datos li{align-items:center}.redes{justify-content:center}.pie-nav{justify-content:center;margin-top:44px}.pie-col{padding-top:30px;border-top:1px solid rgba(0,61,28,.18)}}
   @media (max-width:700px){
     .franja{margin-bottom:44px}
     .pie{gap:34px 20px}
@@ -760,18 +771,19 @@
     <div class="franja"><img src="fotos/logo-mio-figlio-verde.png" alt="Mio Figlio" width="810" height="350" loading="lazy"></div>
     <div class="pie">
       <p class="lema">Algo rico<br>en cada mesa,<br>todos los días.</p>
-      <ul>
-        <li><a href="#historia">Nuestra historia</a></li>
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#sucursales">Sucursales</a></li>
-        <li><a href="#encargos">Encargos</a></li>
-      </ul>
-      <div>
-        <ul>
-          <li>Lavalle 52 · todos los días de 6 a 22</li>
-          <li>San Lorenzo y Azcuénaga</li>
-          <li><a data-wa href="#">2983 50-5050</a></li>
+      <div class="pie-col">
+        <h4>Visitanos</h4>
+        <ul class="pie-datos">
+          <li><b>Lavalle 52</b><span>Todos los días de 6 a 22</span></li>
+          <li><b>San Lorenzo y Azcuénaga</b><span>Horario a confirmar</span></li>
+          <li><b>Av. Libertad y Castelli</b><span>Muy pronto</span></li>
         </ul>
+      </div>
+      <div class="pie-col">
+        <h4>Encargos</h4>
+        <a class="pie-wa" data-wa href="#"><svg aria-hidden="true"><use href="#wa"/></svg>2983 50-5050</a>
+        <p class="pie-nota">Retirás en el local · No hacemos envíos</p>
+        <h4 class="pie-seg">Seguinos</h4>
         <div class="redes">
           <a href="https://www.instagram.com/miofigliopanaderia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#003d1c" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#003d1c"/></svg></a>
           <a href="https://www.facebook.com/miofigliosrl/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#003d1c"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
@@ -779,6 +791,9 @@
         </div>
       </div>
     </div>
+    <nav class="pie-nav" aria-label="Secciones">
+      <a href="#historia">Nuestra historia</a><a href="#productos">Productos</a><a href="#encargos">Encargos</a><a href="#sucursales">Sucursales</a>
+    </nav>
     <div class="legal"><span>© <span id="anio"></span> Mio Figlio · Panadería y confitería en Tres Arroyos</span><span>Página hecha por Ian · Tres Arroyos</span></div>
   </div>
 </footer>
