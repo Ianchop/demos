@@ -209,13 +209,13 @@
   .bf.activa{opacity:1;z-index:1}
   .bf.activa img{transform:scale(1);transition:transform 6.5s linear}
   .bf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,11,0) 42%,rgba(18,24,11,.5) 70%,rgba(18,24,11,.82))}
-  .bf figcaption{position:absolute;z-index:1;left:0;right:0;bottom:96px;max-width:1200px;margin:0 auto;padding:0 clamp(22px,5vw,64px);color:var(--crema);text-align:left}
+  .bf figcaption{position:absolute;z-index:1;left:0;right:0;bottom:96px;transform:translateY(var(--sube,0));opacity:var(--sube-op,1);will-change:transform;max-width:1200px;margin:0 auto;padding:0 clamp(22px,5vw,64px);color:var(--crema);text-align:left}
   .bf figcaption small{display:inline-flex;align-items:center;gap:8px;font-family:var(--titulo);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);background:var(--manteca);padding:6px 11px 5px;border-radius:99px;opacity:0;transform:translateY(10px);transition:opacity .5s .25s var(--ease),transform .6s .25s var(--ease)}
   .bf figcaption b{display:block;overflow:hidden;margin-top:12px;padding-bottom:.08em}
   .bf figcaption b span{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.2vw,4.2rem);line-height:1.02;letter-spacing:-.01em;max-width:14ch;text-shadow:0 2px 24px rgba(0,25,12,.35);transform:translateY(105%);transition:transform 1s .4s var(--ease)}
   .bf.activa figcaption small{opacity:1;transform:none}
   .bf.activa figcaption b span{transform:none}
-  .banda-puntos{position:absolute;z-index:2;left:0;right:0;bottom:56px;max-width:1200px;margin:0 auto;padding:0 clamp(22px,5vw,64px);display:flex;justify-content:flex-start;gap:8px}
+  .banda-puntos{position:absolute;z-index:2;left:0;right:0;bottom:56px;transform:translateY(var(--sube,0));opacity:var(--sube-op,1);will-change:transform;max-width:1200px;margin:0 auto;padding:0 clamp(22px,5vw,64px);display:flex;justify-content:flex-start;gap:8px}
   .banda-puntos button{background:rgba(238,235,225,.4)}
   .banda-puntos button.activa{position:relative;overflow:hidden;width:34px;background:rgba(238,235,225,.4)}
   .banda-puntos button.activa::after{content:"";position:absolute;inset:0;background:var(--manteca);transform-origin:left}
@@ -973,6 +973,7 @@
   // todo lo que se mueve con el scroll, en un solo cuadro de animación
   var ultimo = 0, acum = 0, pend = false, vel = 0;
   var para = [].slice.call(document.querySelectorAll('[data-parallax]')), seg = document.getElementById('seguinos');
+  var bandaEl = document.querySelector('.banda'), telonEl = document.querySelector('.telon .productos'), bandaSube = -1;
   function cuadro(){
     pend = false;
     var y = scrollY, vh = innerHeight, d = y - ultimo;
@@ -992,6 +993,17 @@
       var t = (r.top + r.height / 2 - vh / 2) / vh;
       el.style.setProperty('--py', (t * -(+el.dataset.parallax)).toFixed(1));
     });
+    // franja de fotos: cuando la parte blanca sube por encima, los títulos y los puntitos suben con ella
+    if (bandaEl && telonEl){
+      var bb = bandaEl.getBoundingClientRect(), tt = telonEl.getBoundingClientRect().top;
+      var sube = Math.max(0, Math.min(bb.height, bb.bottom - tt + 28));
+      if (sube !== bandaSube){
+        bandaSube = sube;
+        var fade = Math.max(0, Math.min(1, 1 - (sube - bb.height * .3) / (bb.height * .35)));
+        bandaEl.style.setProperty('--sube', (-sube * 1.08).toFixed(1) + 'px');
+        bandaEl.style.setProperty('--sube-op', fade.toFixed(3));
+      }
+    }
   }
   addEventListener('scroll', function(){ if (!pend){ pend = true; requestAnimationFrame(cuadro); } }, {passive:true});
   addEventListener('resize', cuadro); cuadro();
