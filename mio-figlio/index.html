@@ -286,14 +286,16 @@
 
   /* ---------- cintas en movimiento ---------- */
   .cinta{background:var(--crema);padding:70px 0 20px;overflow:hidden;position:relative}
-  .sello-cinta{position:absolute;right:9%;top:calc(50% + 22px);transform:translateY(-50%);z-index:3;width:128px;height:128px;border-radius:50%;background:var(--azul);color:var(--manteca);display:grid;place-items:center;text-decoration:none;box-shadow:0 14px 30px rgba(0,25,12,.35);transition:transform .35s var(--ease)}
-  .sello-cinta:hover{transform:translateY(-50%) scale(1.07)}
-  .sello-cinta:active{transform:translateY(-50%) scale(.95)}
+  .triptico{position:relative}
+  .sello-cinta{position:absolute;right:4%;top:24%;z-index:3;width:132px;height:132px;border-radius:50%;background:var(--azul);color:var(--manteca);display:grid;place-items:center;text-decoration:none;box-shadow:0 14px 34px rgba(0,25,12,.45);transition:transform .35s var(--ease);animation:sello-entra .9s .9s var(--ease) backwards}
+  .sello-cinta:hover{transform:scale(1.07)}
+  .sello-cinta:active{transform:scale(.95)}
+  @keyframes sello-entra{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:none}}
   .sello-cinta .aro{position:absolute;inset:0;width:100%;height:100%;animation:gira 16s linear infinite}
   .sello-cinta .pin{width:38px;height:38px;animation:salta 2.4s var(--ease) infinite}
   @keyframes gira{to{transform:rotate(360deg)}}
   @keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
-  @media (max-width:700px){.sello-cinta{width:96px;height:96px;right:14px;top:calc(50% + 14px)}.sello-cinta .pin{width:30px;height:30px}}
+  @media (max-width:700px){.sello-cinta{width:92px;height:92px;right:12px;top:auto;bottom:14px}.sello-cinta .pin{width:28px;height:28px}}
   .cinta-fila{margin-inline:-40px;padding:16px 0;transform:rotate(-2.5deg);box-shadow:0 18px 30px -18px rgba(0,25,12,.35)}
   .cinta-fila.uno{background:var(--azul);color:var(--manteca);position:relative;z-index:2}
   .cinta-fila.dos{background:var(--manteca);color:var(--azul);transform:rotate(1.8deg);margin-top:-6px}
@@ -303,7 +305,7 @@
   .cinta-pista span::after{content:"";width:.55em;height:.55em;margin:0 .9em;background:currentColor;flex:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
   .cinta-fila.dos .cinta-pista span{font-family:var(--serif);text-transform:none;font-size:clamp(1.15rem,2.5vw,1.8rem);letter-spacing:0}
   @keyframes cinta{to{transform:translateX(-50%)}}
-  @media (max-width:700px){.cinta{padding:56px 0 34px}.cinta-fila{padding:12px 0}}
+  @media (max-width:700px){.cinta{padding:56px 0 6px}.cinta-fila{padding:12px 0}}
 
   /* ---------- opiniones ---------- */
   .opiniones{background:var(--crema);padding:90px 0 30px}
@@ -384,7 +386,7 @@
   .revela.visto img,.revela.visto video{transform:none}
   @media (prefers-reduced-motion:reduce){
     .aparece,.revela,.revela img,.revela video{opacity:1;transform:none;clip-path:none;transition:none}
-    .cinta-pista,.sello-cinta .aro,.sello-cinta .pin{animation:none}
+    .cinta-pista,.sello-cinta,.sello-cinta .aro,.sello-cinta .pin{animation:none}
     .slide.activa *,.portada h1 .linea,.triptico .foto{animation:none !important}
   }
 </style>
@@ -441,6 +443,10 @@
       <div class="foto"><img src="fotos/medialunas.jpg" alt="Medialunas de manteca" fetchpriority="high" onerror="this.remove()"></div>
       <div class="foto"><img src="fotos/facturas.jpg" alt="Facturas" onerror="this.remove()"></div>
       <div class="foto"><img src="fotos/eclairs.jpg" alt="Eclairs con crema" onerror="this.remove()"></div>
+      <a class="sello-cinta" href="#sucursales" aria-label="Encontranos acá: ver los locales">
+        <svg class="aro" viewBox="0 0 120 120" aria-hidden="true"><path id="aro-c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="10.4" letter-spacing="1.6" fill="currentColor"><textPath href="#aro-c">ENCONTRANOS ACÁ · ENCONTRANOS ACÁ ·</textPath></text></svg>
+        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </a>
     </div>
   </section>
 
@@ -573,10 +579,6 @@
   <div class="cinta">
     <div class="cinta-fila uno" aria-hidden="true"><div class="cinta-pista"><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span><span>Medialunas de manteca</span><span>Facturas</span><span>Pan dulce 2026</span><span>Sándwiches de miga</span><span>Tortas y postres</span><span>Pan del día</span></div></div>
     <div class="cinta-fila dos" aria-hidden="true"><div class="cinta-pista"><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span><span>Hecho acá desde 2005</span><span>Recién horneado</span><span>Encargos por WhatsApp</span><span>Lavalle 52</span><span>San Lorenzo y Azcuénaga</span><span>Muy pronto en Libertad y Castelli</span></div></div>
-    <a class="sello-cinta" href="#sucursales" aria-label="Encontranos acá: ver los locales">
-      <svg class="aro" viewBox="0 0 120 120" aria-hidden="true"><path id="aro-c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/><text font-family="Krona One, sans-serif" font-size="10.4" letter-spacing="1.6" fill="currentColor"><textPath href="#aro-c">ENCONTRANOS ACÁ · ENCONTRANOS ACÁ ·</textPath></text></svg>
-      <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-    </a>
   </div>
 
   <section class="opiniones" id="opiniones">
