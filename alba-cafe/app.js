@@ -90,7 +90,7 @@
   function acomodar() {
     if (!mov) return;
     const caja = $('.lemas'), W = caja.clientWidth, H = caja.clientHeight, m = parseFloat(getComputedStyle($('.barra')).paddingLeft), ancho = acostada(W, H), bajo = ancho && H < 560, arriba = $('.barra').offsetHeight;
-    const dat = (t) => { const x = med(t); return { w: x.width / 200 - JUNTA * (t.length - 1), a: x.actualBoundingBoxAscent / 200, l: (1 + (x.fontBoundingBoxAscent - x.fontBoundingBoxDescent) / 200) / 2 }; };
+    const dat = (t) => { const x = med(t); return { w: x.width / 200 * 1.007 - JUNTA * (t.length - 1), /* 1.007: con el trazo fino más grueso (--trazo) la letra es apenas más ancha */ a: x.actualBoundingBoxAscent / 200, l: (1 + (x.fontBoundingBoxAscent - x.fontBoundingBoxDescent) / 200) / 2 }; };
     const poner = (p, fs, x, base, d) => { p.style.fontSize = fs + 'px'; p.style.left = x + 'px'; p.style.top = base - d.l * fs + 'px'; };
     $$('.lema').forEach((L, i) => {
       const [p, q] = $$('.p', L), a = dat(p.dataset.t), b = dat(q.dataset.t);
@@ -103,7 +103,7 @@
     });
     const p = $('.momento .p'), d = dat(p.dataset.t || 'Alba'); if (bajo) { const f = Math.min((W * 0.52) / d.w, (H * 0.27) / d.a); poner(p, f, W - m - d.w * f, arriba + d.a * f, d); return; }
     const talle = (x) => (ancho ? Math.min((W * 0.90) / x.w, H * 0.56) : Math.min((W - m * 2) / x.w, (H * 0.2) / x.a)), base = (x) => (ancho ? H * 0.40 + talle(x) * 0.27 : arriba + H * 0.02 + x.a * talle(x)); poner(p, talle(d), (W - d.w * talle(d)) / 2, base(d), d);
-    if (!ancho && D) { const de = Math.max(...window.MOMENTOS.map((M) => base(dat(M.palabra)))), a = $('.dia-panel').offsetTop; if (a > de) D.oy = (0.5 - (de + a) / 2 / H) * (H / escenario.clientHeight); } // en celular, la taza del día va en el medio entre la palabra y el reloj
+    if (!ancho && D) { const de = Math.max(...window.MOMENTOS.map((M) => base(dat(M.palabra)))), a = $('.dia-panel').offsetTop; if (a > de) { D.oy = (0.5 - (de + a) / 2 / H) * (H / escenario.clientHeight); D.vapAlto = lim(((a - de) / 2 / (W / Math.max(D.ancho, D.alto * W / escenario.clientHeight)) - 0.34) / 2.86, 0.2, 1); } } // en celular, la taza del día va en el medio entre la palabra y el reloj, y el vapor se termina antes de la palabra
   }
 
   /* ================= ir a una parte ================= */
@@ -143,7 +143,7 @@
   function medir() {
     const w = escenario.clientWidth, h = escenario.clientHeight; altoL = $('.lemas').clientHeight; altoE = h; if (!esc || !w) return; esc.medir(w, h, dpr); esc.puntero.alza = (1 - altoL / h) / 2;
     const p = $('.dia-panel'), libre = p.offsetLeft + p.offsetWidth + 14, u = Math.min(h / 4.6, (w - libre - 12) / 3.5);   // acostada: la taza (3,5 de ancho) entra entera a la derecha de los precios
-    Object.assign(D, acostada(w, h) ? { ancho: 4.4, alto: h / u, ox: Math.max(0.13, (libre + 1.75 * u) / w - 0.5), oy: -0.05 } : { ancho: 4.15, alto: 5.0, ox: 0, oy: 0.04 });
+    Object.assign(D, acostada(w, h) ? { ancho: 4.4, alto: h / u, ox: Math.max(0.13, (libre + 1.75 * u) / w - 0.5), oy: -0.05, vapAlto: 1 } : { ancho: 4.15, alto: 5.0, ox: 0, oy: 0.04 });
   }
 
   /* ---- la película: cada línea dice qué cambia, desde cuándo y cuánto dura (1 = tres cuartos de pantalla de scroll) ---- */
@@ -154,7 +154,9 @@
     const entre = (i, alto, llena) => { if (an) return {}; const [p, q] = hueco[i]; return { alto: alto / ((q - p) * visto * llena), oy: (0.5 - (p + q) / 2) * visto }; };
     const h1 = entre(0, 2.5, 1.46), h4 = entre(2, 3.1, 1), h6 = entre(4, 3.47, 1.08), h7 = entre(5, 3.28, 1), sube = an ? 0 : Math.max(0, 0.5 + 1.49 / Math.max(4.35 / asp, 5.2) / visto - hueco[3][1] - 0.03) * visto;
     const cuarto = $$('.p', $$('.lema')[5])[1].getBoundingClientRect().left, tope = Math.min($('.elegir').offsetLeft - 14, cuarto - 26), u7 = Math.min(altoC / 5, tope / 5.4), ox7 = Math.min(-0.05, (tope - 1.78 * u7) / W - 0.5);   // compu: taza y paquete entran a la izquierda de «un cuarto» y de su ficha
-    Object.assign(E, esc.estadoBase(), { ancho: v(2.2, 3.4), alto: v(h1.alto, 4.5), inc: 3, bokeh: 1, oy: v(h1.oy, 0), grz: v(-36, -32) }); const PO = esc.PORTA, ME = esc.MESA;
+    // en celular, nada ensucia las letras: los granitos sueltos flotan solo entre las dos palabras y el vapor termina antes de «Llevate»
+    const entrePalabras = (i) => (an ? {} : { gr0: hueco[i][0] * visto, gr1: hueco[i][1] * visto }), vap7 = an ? 1 : lim(((hueco[5][1] - hueco[5][0]) * visto * altoC / 2 / (W / Math.max(4.85, h7.alto * asp)) - 0.04) / 2.87, 0.2, 1);
+    Object.assign(E, esc.estadoBase(), entrePalabras(0), { vapAlto: vap7, ancho: v(2.2, 3.4), alto: v(h1.alto, 4.5), inc: 3, bokeh: 1, oy: v(h1.oy, 0), grz: v(-36, -32) }); const PO = esc.PORTA, ME = esc.MESA;
     tl = gsap.timeline({ defaults: { ease: 'sine.inOut' } }); const a = (t, d, p, ease) => tl.to(E, Object.assign({ duration: d, ease: ease || 'sine.inOut' }, p), t);
     const L = $$('.lema'), N = $$('.nota');
     const entra = (i, t) => { tl.set(L[i], { autoAlpha: 1 }, t); tl.fromTo($$('.l', L[i]), { yPercent: 132 }, { yPercent: 0, duration: 0.42, stagger: 0.022, ease: 'power3.out', immediateRender: false }, t); tl.fromTo(N[i], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', immediateRender: false }, t + 0.24); };
@@ -165,7 +167,7 @@
     // 1. el grano
     a(0, 0.95, { gry: 38, grz: v(-14, -12), grx: 14 }, 'none'); sale(0, 0.34);
     // 2. se deshace
-    cielo('c1', 0.7, 0.5); entra(1, 0.78); a(0.7, 0.9, { ancho: v(4.5, 4), alto: v(5.4, 5.3), y: 0.32, oy: 0 }); a(0.95, 1.15, { dis: 1 }, 'none'); a(0.95, 1.2, { gry: 92, grz: -8 }, 'none'); sale(1, 1.78);
+    cielo('c1', 0.7, 0.5); entra(1, 0.78); if (!an) a(0.6, 0.3, entrePalabras(1)); a(0.7, 0.9, { ancho: v(4.5, 4), alto: v(5.4, 5.3), y: 0.32, oy: 0 }); a(0.95, 1.15, { dis: 1 }, 'none'); a(0.95, 1.2, { gry: 92, grz: -8 }, 'none'); sale(1, 1.78);
     // 3. la molienda cae al portafiltro
     a(1.80, 0.95, { cae: 1 }, 'none'); a(1.78, 0.86, { y: PO + 0.45, inc: 33, ancho: v(4.0, 4.4), alto: v(4.4, 4.5) }); a(2.12, 0.55, { monte: 1 }, 'none'); a(2.66, 0.22, { monte: 0.42 }, 'power2.in');
     // 4. por abajo: gota a gota
@@ -198,7 +200,7 @@
   /* ---- dibujar ---- */
   // calidad: si va lento baja la resolución; si bajarla no ayuda (batería baja, pantalla lenta), la vuelve a subir y no toca más
   let T = [], antes = 0, previo = null, fija = false;
-  function vigilar(dt) { if (fija || dt > 180) return; T.push(dt); if (T.length < 40) return; const m = T.sort((a, b) => a - b)[20]; T = []; if (previo) { if (m > previo.m * 0.86) { dpr = previo.dpr; fija = true; medir(); return; } previo = null; } if (m > 23 && dpr > 1) { previo = { m, dpr }; dpr = Math.max(1, dpr * 0.78); medir(); } else if (m <= 23) { if (++vigilar.ok > 6) fija = true; } } vigilar.ok = 0;
+  function vigilar(dt) { if (fija || dt > 180) return; T.push(dt); if (T.length < 40) return; const m = T.sort((a, b) => a - b)[20]; T = []; if (previo) { if (m > previo.m * 0.86) { dpr = previo.dpr; fija = true; medir(); acomodar(); return; } previo = null; } if (m > 23 && dpr > 1) { previo = { m, dpr }; dpr = Math.max(1, dpr * 0.78); medir(); acomodar(); } else if (m <= 23) { if (++vigilar.ok > 6) fija = true; } } vigilar.ok = 0;
   function cuadro(t) {
     if (document.hidden) return; if (++vueltas % 8 === 0) tonoBarra(); const viaje = $('#casa').getBoundingClientRect().top > 0, dia = !viaje && $('#carta').getBoundingClientRect().top > 0 && $('#casa').getBoundingClientRect().bottom < innerHeight + 260;
     const m = viaje ? 'viaje' : dia ? 'dia' : ''; if (m !== modo) { modo = m; enDia = m === 'dia'; escenario.style.visibility = m ? '' : 'hidden'; gsap.set('.momento', { autoAlpha: enDia ? 1 : 0 }); gsap.set('.cielo .cd', { opacity: enDia ? 1 : 0 }); escenario.classList.toggle('de-dia', enDia); if (enDia) { gsap.set('.lema', { opacity: 0 }); } else gsap.set('.lema', { opacity: 1 }); poner(S.h); }

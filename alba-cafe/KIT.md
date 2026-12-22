@@ -10,8 +10,8 @@ Sigue el estilo de los tres videos de referencia: un objeto 3D en el centro, let
 - **Horario, feriados y fiestas**: en `horario.js`. Además hay que cambiar a mano, en `index.html`, la frase "Son las ocho. Alba abre de lunes a sábado, hasta las 21" (está dos veces), `openingHours`, que es el horario para Google, y la barra del día (los dos números, `min` y `max`).
 - **WhatsApp**: `TEL`, al principio de `app.js`. El número que se lee está en `index.html`.
 - **Los demás textos, la dirección y los links**: en `index.html`.
-- **Colores y letras**: al principio de `estilos.css`. Los títulos van en Bodoni Moda y los textos en Jost.
-- **Foto que sale al mandar el link por WhatsApp**: `og.jpg` (1200 × 630). Si cambia la dirección de la página, hay que cambiar también los links `og:` y los de `application/ld+json`, al principio de `index.html`.
+- **Colores y letras**: al principio de `estilos.css`. Los títulos van en Bodoni Moda y los textos en Jost. Los trazos finos de Bodoni se engrosan con `--trazo` (palabras gigantes y títulos) y `--trazo-chico` (precios, reloj y frases): número más chico, trazo más grueso. No pasar de 24, porque en muchos celulares Android los trazos finos desaparecen.
+- **Foto que sale al mandar el link por WhatsApp**: `og.jpg` (1200 × 630), con las letras en el grosor de `--trazo-chico`. Si cambia la dirección de la página, hay que cambiar también los links `og:` y los de `application/ld+json`, al principio de `index.html`.
 - **Los tiempos y los encuadres del recorrido**: `construir()`, en `app.js`. El código del 3D está en `taller-3d/alba-cafe`, con su propio LEEME.
 - **Cuando sea la página oficial**: sacar la línea `<meta name="robots" content="noindex">` y la frase del pie, las dos en `index.html`.
 

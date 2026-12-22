@@ -2,6 +2,8 @@
 :root{
   --noche:#1c0a06; --cafe:#2b120b; --tinta:#4a1e12; --tierra:#a25e41; --teja:#a3402a; --toldo:#d86550; --oro:#c7ac70; --crema:#fffbd8; --papel:#fff4da; --arena:#eac09a;
   --didona:"Bodoni Moda","Bodoni 72",Didot,serif; --texto:"Jost",Futura,"Century Gothic",sans-serif;
+  /* grosor de los trazos finos de Bodoni: número más chico = trazo más grueso (de 6 a 96). No pasar de 24: en muchos celulares los trazos finos desaparecen */
+  --trazo:"opsz" 18; --trazo-chico:"opsz" 11;
   --m:clamp(18px,4.2vw,64px); --barra-alto:60px; --suave:cubic-bezier(.22,1,.36,1); --punta:0 26px 26px 26px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -9,7 +11,7 @@ html{background:var(--arena);-webkit-text-size-adjust:100%;scrollbar-color:var(-
 body{color:var(--tinta);font:400 18px/1.45 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 a{color:inherit;text-decoration:none} ul{list-style:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img,svg,canvas{display:block} b{font-weight:500} cite{font-style:normal}
-h1,h2{font-family:var(--didona);font-weight:800;letter-spacing:-.03em;line-height:.92}
+h1,h2{font-family:var(--didona);font-weight:800;font-variation-settings:var(--trazo);letter-spacing:-.03em;line-height:.92}
 :focus-visible{outline:3px solid var(--toldo);outline-offset:4px;border-radius:4px}
 .oculto,.mov .relato{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .gallo{fill:currentColor} .nombre{overflow:visible}
@@ -36,7 +38,7 @@ h1,h2{font-family:var(--didona);font-weight:800;letter-spacing:-.03em;line-heigh
 .cielo .c4{background:radial-gradient(82vmax 62vmax at 50% 46%,#fffdf0 0,#fff3d3 42%,#f8dcae 100%)}
 .cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#ffefd2 0,#f4cfa4 42%,#e0a176 100%)}
 .disco{position:absolute;left:0;top:0;width:min(46vw,34svh);aspect-ratio:1;margin:calc(min(46vw,34svh)*-.5);border-radius:50%;background:var(--dsol,#fff2cf);opacity:0;will-change:transform}
-.lemas{height:100svh;font-family:var(--didona);font-weight:800;line-height:1;color:var(--tinta)}
+.lemas{height:100svh;font-family:var(--didona);font-weight:800;font-variation-settings:var(--trazo);line-height:1;color:var(--tinta)}
 .lema{position:absolute;inset:0;visibility:hidden} .lema[data-tono=claro]{color:#ffe9c4} .lema.teja{color:var(--teja)}
 .p{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;clip-path:inset(-14% -6% -9% -6%)}
 .p.cola{clip-path:inset(-14% -6% -27% -6%)} .p .l{display:inline-block;will-change:transform}   /* .cola: palabras con g o y */
@@ -94,7 +96,7 @@ main{position:relative;z-index:1;pointer-events:none} main>section{pointer-event
 #sol:focus-visible{outline-offset:-10px;border-radius:22px}
 
 #carta{background:var(--papel);padding-bottom:110px} #carta,#visita,#especiales,#casa{scroll-margin-top:0}
-.toldo{display:block;height:92px;background:radial-gradient(circle at 50% 0,var(--toldo) 0 36.5px,transparent 37.5px) 50% 54px/76px 38px repeat-x,linear-gradient(90deg,rgb(120 40 20/.0) 0 74px,rgb(120 40 20/.22) 74px 76px) 50% 0/76px 54px repeat-x,linear-gradient(var(--toldo) 0 0) 0 0/100% 55px no-repeat}
+.toldo{display:block;height:92px;clip-path:inset(0 0 1px);background:radial-gradient(circle at 50% 0,var(--toldo) 0 36.5px,transparent 37.5px) 50% 54px/76px 38px repeat-x,linear-gradient(90deg,rgb(120 40 20/.0) 0 74px,rgb(120 40 20/.22) 74px 76px) 50% 0/76px 54px repeat-x,linear-gradient(var(--toldo) 0 0) 0 0/100% 55px no-repeat}
 .carta-caja{padding:26px var(--m) 0;max-width:1240px;margin:auto} .carta-titulo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;margin-bottom:12px} .carta-titulo h2{font-size:clamp(76px,22vw,190px);letter-spacing:-.05em} .carta-titulo p{padding-bottom:.5em}
 .solapas{position:sticky;top:calc(var(--barra-alto) + env(safe-area-inset-top) - 1px);z-index:3;background:var(--papel);display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m)*-1) 14px;padding:4px var(--m) 0;box-shadow:0 8px 10px var(--papel)} .solapas::-webkit-scrollbar{display:none}
 .solapas button{flex:none;font-weight:500;font-size:19px;min-height:52px;padding-bottom:10px;position:relative;opacity:.74;transition:opacity .3s} .solapas button[aria-selected=true]{opacity:1} .solapas button em{font-style:normal;font-size:14px;margin-left:6px;color:var(--teja)}
@@ -114,12 +116,15 @@ main{position:relative;z-index:1;pointer-events:none} main>section{pointer-event
 .horas{margin:18px 0;max-width:420px} .horas div{display:flex;align-items:baseline;gap:9px;padding:5px 0} .horas .hoy{font-weight:600} .acceso{max-width:25em} .datos-links{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:24px}
 footer{position:relative;z-index:1;background:var(--cafe);color:var(--crema);padding:80px var(--m) calc(40px + env(safe-area-inset-bottom));text-align:center} footer .gallo{height:clamp(130px,34vw,240px);margin:0 auto 28px} footer .nombre{height:44px;margin:0 auto 44px} footer p{font-size:16px;color:#d9b48c;max-width:26em;margin:auto}
 
+/* precios, reloj y frases en Bodoni: va después de todos los `font:`, que si no lo borran */
+.precios b,.tarros button,.boton b,.carga-hora,.cuento,.puntaje b,.dia-reloj,.direccion{font-variation-settings:var(--trazo-chico)}
+
 /* ---------- versión quieta ---------- */
 .quieta .relato article{position:relative;display:grid;justify-items:center;text-align:center;gap:14px;padding:100px var(--m) 60px;background:radial-gradient(circle at 50% 60%,#fbe6c8,#e3ab81)} .quieta .relato .osc{background:radial-gradient(circle at 50% 60%,#8f3b20,#2f0f08);color:#ffe9c4} .quieta .relato h1,.quieta .relato h2{font-size:clamp(64px,17vw,180px);padding-bottom:.1em} .quieta .relato p{max-width:24em} .quieta .relato img{width:min(88vw,540px);height:auto;aspect-ratio:.83;object-fit:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 8% 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8% 92%,transparent)} .quieta .relato .chorro img{-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)} .quieta .relato .cuadrada img{aspect-ratio:1;-webkit-mask:none;mask:none} .quieta .relato .ancha img{aspect-ratio:1.375;width:min(100%,680px)} .cuartos-lista li{padding:2px 0}
 
 /* ---------- compu ---------- */
 @media(max-width:759px){.hoja ul{columns:1}}
-@media(max-width:374px){.marca{gap:9px} .marca .gallo{height:30px} .marca .nombre{height:20px} .barra nav{gap:15px;font-size:16px}}
+@media(max-width:374px){.marca{gap:9px} .marca .gallo{height:30px} .marca .nombre{height:20px} .barra nav{gap:15px;font-size:16px} .elegir .boton{gap:8px;padding:0 clamp(14px,5vw,20px);font-size:4.45vw} .elegir .boton b{font-size:6.1vw}}
 @media(min-width:760px){
   .visita-caja{grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,110px);align-items:center} #especiales{padding-block:150px} .marca .gallo{height:40px} .marca .nombre{height:26px} :root{--barra-alto:76px} .barra nav{font-size:18px}
 }
