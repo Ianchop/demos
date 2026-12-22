@@ -1,0 +1,26 @@
+/* MADRE: verde botella, crema y letras talladas. */
+:root{
+  --noche:#16211a;--cafe:#22342a;--tinta:#2a3b30;--tierra:#2f4a3a;--teja:#2a3b30;--toldo:#2a3b30;--crema:#fbf6ea;--papel:#fdfaf1;--arena:#f0e6cc;
+  --claro:#fbf3df;--sol:#f3dca6;--punt:#d9c3a0;--suave2:#5c6a5d;--pie:#b9c3b0;--sobre-teja:#fbf6ea;--sobre-tierra:#fbf6ea;--corre:#2a3b30;
+  --mapa:#e6e4cd;--calle:#fffdf6;--plaza:#b3c2a0;--edificio:#d6d2b4;--alba:linear-gradient(#22342a,#8a8a58 58%,#f0dcab);--dia-quieto:linear-gradient(#fffdf4,#d9cd9f);
+  --q1:radial-gradient(circle at 50% 60%,#fffdf4,#ddcfa2);--q2:radial-gradient(circle at 50% 60%,#3f5a49,#101813);
+  --titulo:"League Spartan","Arial Black",sans-serif;--texto:Cabin,system-ui,sans-serif;--peso:800;--ls:-.035em;--alto-t:.9;--medio:600;--esquina:27px;--alto-nombre:22px;--cuerpo:19px;
+  --peso-frase:700;--talle-frase:clamp(30px,7.7vw,66px);--alto-frase:1.1;--ls-frase:-.03em;--talle-esp:clamp(56px,15vw,140px);--tapa:-24%;
+}
+.nota{font-size:19px}
+/* letras talladas: la luz da de un lado y del otro queda el verde */
+.lemas .l{--a:#fffef8;--b:var(--tinta);--c:var(--tinta);background:linear-gradient(101deg,var(--a) 0 48%,var(--b) 48.6% 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:clamp(1.8px,.2vw,3px) var(--c)}
+.lemas .l3 .l{--a:#22332a;--b:#fbf3df;--c:#fbf3df} html[data-noche="1"] .momento .l{--a:#3b5445;--b:#f6eedc;--c:#f6eedc}
+.cielo .c0{background:radial-gradient(75vmax 58vmax at 50% 47%,#fffdf4 0,#f4ead0 42%,#dccf9f 100%)}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#f7ecd0 0,#e6d3a4 50%,#c7ae73 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#8a9870 0,#52694f 48%,#2c4134 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#3f5a49 0,#1f2e25 42%,#0b120e 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 48%,#eef1dc 0,#cdd6b8 46%,#9db08c 100%)}
+.cielo .c4{background:radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fbf6e6 46%,#e6dab4 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#fff6dc 0,#efdcae 46%,#cdb274 100%)}
+/* toldo a rayas, con ondas */
+.toldo{height:94px;background:repeating-linear-gradient(90deg,var(--toldo) 0 40px,#f3ead2 40px 80px) calc(50% + 20px) 0;-webkit-mask:radial-gradient(circle at 50% 0,#000 0 19.4px,transparent 20px) 50% 73px/40px 21px repeat-x,linear-gradient(#000 0 0) 0 0/100% 74px no-repeat;mask:radial-gradient(circle at 50% 0,#000 0 19.4px,transparent 20px) 50% 73px/40px 21px repeat-x,linear-gradient(#000 0 0) 0 0/100% 74px no-repeat}
+.barra.lona{background:var(--toldo);color:var(--crema)} .barra.lona,.barra.osc{--mb:var(--cafe)}
+/* tarjeta de sellos */
+#especiales{display:grid;gap:58px} .tarjeta{background:#fbf6ea;color:#2a3b30;border-radius:18px;padding:26px 24px 28px;width:min(100%,470px);margin:auto;transform:rotate(-2.5deg);--mb:#fbf6ea} .tarjeta .nombre{height:34px;margin-bottom:20px} .casillas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px} .casillas i{aspect-ratio:1;border:2.5px solid #2a3b30;border-radius:50%;display:grid;place-items:center} .sello{width:72%;fill:#b9473c}
+@media(min-width:900px){#especiales{grid-template-columns:1.1fr 1fr;align-items:center;gap:70px}}

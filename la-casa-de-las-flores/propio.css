@@ -1,0 +1,24 @@
+/* LA CASA DE LAS FLORES: rosa camelia, petróleo y damero. */
+:root{
+  --noche:#10282d;--cafe:#274f56;--tinta:#1d3a40;--tierra:#a23b60;--teja:#b03f66;--toldo:#274f56;--crema:#fff7f4;--papel:#fffaf7;--arena:#f7e6e3;
+  --claro:#fff0ee;--sol:#ffe9a8;--punt:#f3cf57;--suave2:#5a7074;--pie:#b9cdd0;--sobre-teja:#fff7f4;--sobre-tierra:#fff3f0;--corre:#b03f66;
+  --mapa:#f7e8e4;--calle:#fff;--plaza:#bcd8c4;--edificio:#e9d2d0;--alba:linear-gradient(#274f56,#c4607f 58%,#f7c9d0);--dia-quieto:linear-gradient(#fffef6,#f7dc8f);
+  --q1:radial-gradient(circle at 50% 60%,#fff7f8,#f0c0cb);--q2:radial-gradient(circle at 50% 60%,#33646d,#0c1f23);
+  --titulo:Caprasimo,"Cooper Black",Georgia,serif;--texto:Hind,system-ui,sans-serif;--ls:-.012em;--alto-t:1;--medio:600;--esquina:24px;--alto-nombre:15px;--cuerpo:19px;
+  --talle-frase:clamp(27px,6.9vw,60px);--alto-frase:1.22;--ls-frase:0em;--talle-esp:clamp(46px,12.4vw,116px);--mb:#fff7f4;
+}
+.nota{font-size:19px} .corre{font-size:clamp(84px,23vw,270px)}
+.cielo .c0{background:radial-gradient(75vmax 58vmax at 50% 47%,#fff3f3 0,#f9d9df 44%,#efb3c1 100%)}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#f3ebfd 0,#dccdf1 48%,#bba6dc 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#e795aa 0,#c4607f 48%,#8c2f51 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#2f646e 0,#17383e 42%,#091a1e 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 48%,#fff6d6 0,#f9e09a 46%,#eebf55 100%)}
+.cielo .c4{background:radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fdf0ed 46%,#f3cfd2 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#effaf4 0,#cbe5d8 46%,#9cc7b2 100%)}
+/* el piso de damero, arriba de la carta */
+.toldo{height:92px;background:repeating-conic-gradient(var(--toldo) 0 25%,var(--papel) 0 50%) 50% 60px/32px 32px repeat-x,linear-gradient(var(--toldo) 0 0) 0 0/100% 61px no-repeat}
+.barra.lona{color:var(--crema);background:var(--toldo)}
+.barra{--mb:transparent}
+/* las flores que salen de la borra */
+#especiales{display:grid;gap:36px;padding-bottom:0} .jardin{width:min(100%,520px);height:auto;margin:auto auto 0;display:block;overflow:visible} .jardin .tallo{fill:none;stroke:#9fc6a4;stroke-width:6;stroke-linecap:round} .jardin .hoja{fill:#86b48f} .jardin .borra{fill:#2a1512} .jardin .mota{fill:#4a2a22}
+@media(min-width:900px){#especiales{grid-template-columns:1.05fr 1fr;align-items:end;gap:60px} .esp-texto{padding-bottom:110px}}

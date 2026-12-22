@@ -1,0 +1,27 @@
+/* NUNNIE: celeste, rosa empolvado, mármol y bronce. */
+:root{
+  --noche:#16262d;--cafe:#f3dedb;--tinta:#2f5361;--tierra:#ecccc7;--teja:#3a6271;--toldo:#fff;--crema:#fffaf8;--papel:#edf4f6;--arena:#e3eef1;
+  --claro:#fbeee9;--sol:#fff3cf;--punt:#9a7630;--suave2:#546b74;--pie:#6d5c5d;--sobre-teja:#fffaf8;--sobre-tierra:#2b414a;--corre:#b9726c;
+  --mapa:#dceaee;--calle:#fff;--plaza:#c2dccb;--edificio:#c5dae1;--alba:linear-gradient(#4a6674,#d9a9a4 58%,#fbeae4);--dia-quieto:linear-gradient(#fff,#ecd2cd);
+  --q1:radial-gradient(circle at 50% 60%,#fff,#d3e4ea);--q2:radial-gradient(circle at 50% 60%,#3c5d6a,#0f1a1f);
+  --titulo:"Yeseva One",Georgia,serif;--texto:Mulish,system-ui,sans-serif;--ls:-.012em;--alto-t:1;--medio:700;--esquina:30px;--alto-nombre:22px;--cuerpo:18px;
+  --talle-frase:clamp(28px,7.1vw,62px);--alto-frase:1.2;--ls-frase:0em;--talle-esp:clamp(48px,12.8vw,120px);
+  --marmol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cg fill='none' stroke='%235f7680' stroke-linecap='round'%3E%3Cg stroke-opacity='.13' stroke-width='5'%3E%3Cpath d='M-20 180C120 210 170 120 300 190S500 330 620 270S820 330 930 260'/%3E%3Cpath d='M120 930C170 800 290 790 330 660S520 540 560 430S780 380 930 480'/%3E%3C/g%3E%3Cg stroke-opacity='.17' stroke-width='1.6'%3E%3Cpath d='M300 190C340 300 280 360 330 460S300 600 330 660'/%3E%3Cpath d='M620 270C640 350 590 380 560 430'/%3E%3Cpath d='M-20 520C80 500 120 570 210 540S300 600 330 660'/%3E%3Cpath d='M700 -20C690 90 760 130 740 230S820 330 930 330'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.nota{font-size:18px;font-weight:500} .tarros button{font-size:19px} #casa{color:#2b414a} .corre{font-size:clamp(84px,23vw,280px)}
+.cielo .c0{background:radial-gradient(75vmax 58vmax at 50% 47%,#fafdfe 0,#d9e9ef 44%,#adcdd8 100%)}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#fff6f3 0,#f5dfdb 48%,#e2b9b3 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#e3b7b2 0,#bf8a86 48%,#7e5458 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#44677a 0,#223842 42%,#0c161a 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 48%,#eff8fb 0,#cbe0e8 46%,#9ac0cd 100%)}
+.cielo .c4{background:var(--marmol) 50% 50%/900px,radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fbf9f7 46%,#e4e0dc 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#fff5f2 0,#f3d9d4 46%,#dcb0aa 100%)}
+/* toldo blanco festoneado */
+.toldo{height:84px;filter:drop-shadow(0 3px 5px rgb(47 83 97/.26));background:radial-gradient(circle at 50% 0,#fff 0 21.6px,transparent 22.4px) 50% 56px/46px 24px repeat-x,linear-gradient(90deg,transparent 0 44px,rgb(47 83 97/.17) 44px 46px) calc(50% + 23px) 0/46px 57px repeat-x,linear-gradient(#fff 0 0) 0 0/100% 57px no-repeat}
+.barra.lona{color:var(--tinta);background:#fff} .m-pin{fill:#3a6271}
+footer{color:#2b414a}
+/* la rama de cerezo */
+#especiales{display:grid;gap:30px} .cerezo{width:min(100%,620px);height:auto;margin:0 auto;display:block;overflow:visible} .cerezo .rama{fill:none;stroke:#80604c;stroke-linecap:round} .cerezo .p{fill:#fffaf8;stroke:#e3b3ad;stroke-width:1} .cerezo .r .p{fill:#e9a9a5;stroke:#c98580} .cerezo .c{fill:#c39a45} .cerezo .boton-flor{fill:#d98f8b}
+#especiales .boton{background:#3a6271;color:#fffaf8}
+@media(min-width:900px){#especiales{grid-template-columns:1fr 1.1fr;align-items:center;gap:60px}}
+@media(max-width:389px){.tarros button{font-size:15.5px;white-space:nowrap}}

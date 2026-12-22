@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nunnie, café y pastelería boutique en Gorriti 73</title>
+<meta name="description" content="Cookies de Nueva York, tortitas, macarons y café en Bahía Blanca. Gorriti 73, todos los días. Pedidos por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9e9ef">
+<meta property="og:title" content="Nunnie, café y pastelería">
+<meta property="og:description" content="Elegí la cookie y pedila por WhatsApp.">
+<meta property="og:image" content="https://ianchop.github.io/demos/nunnie/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/nunnie/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Nunnie">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="librerias/lenis.css">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="propio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Nunnie","telephone":"+5492915261853","address":{"@type":"PostalAddress","streetAddress":"Gorriti 73","addressLocality":"Bahía Blanca","addressRegion":"Buenos Aires","postalCode":"B8000","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.7170346,"longitude":-62.271173},"servesCuisine":["Pastelería","Cafetería","Opciones sin TACC"],"openingHours":["Mo-Fr 08:30-21:00","Sa 09:00-21:00","Su 15:30-21:00"],"url":"https://ianchop.github.io/demos/nunnie/","hasMenu":"https://ianchop.github.io/demos/nunnie/#carta","image":"https://ianchop.github.io/demos/nunnie/og.jpg","sameAs":["https://www.instagram.com/nunniepasteleria/"]}
+</script>
+<script>
+  // antes de pintar: con movimiento y 3D, o la versión quieta
+  (function(){
+    var h = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+    var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
+    h.classList.add(mov ? 'mov' : 'quieta');
+    if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/cafe3d.min.js'; document.head.appendChild(l); }
+  })();
+</script>
+</head>
+<body class="nunnie">
+
+<div class="carga" aria-hidden="true"><div class="carga-cielo"></div><svg class="carga-sol" viewBox="-50 -50 100 100"><path transform="rotate(0)" d="M0 4C-20 -10 -24 -38 -8 -46Q-2 -47 0 -39Q2 -47 8 -46C24 -38 20 -10 0 4Z"/><path transform="rotate(72)" d="M0 4C-20 -10 -24 -38 -8 -46Q-2 -47 0 -39Q2 -47 8 -46C24 -38 20 -10 0 4Z"/><path transform="rotate(144)" d="M0 4C-20 -10 -24 -38 -8 -46Q-2 -47 0 -39Q2 -47 8 -46C24 -38 20 -10 0 4Z"/><path transform="rotate(216)" d="M0 4C-20 -10 -24 -38 -8 -46Q-2 -47 0 -39Q2 -47 8 -46C24 -38 20 -10 0 4Z"/><path transform="rotate(288)" d="M0 4C-20 -10 -24 -38 -8 -46Q-2 -47 0 -39Q2 -47 8 -46C24 -38 20 -10 0 4Z"/></svg><i class="carga-tierra"></i><span class="carga-hora">6:00</span></div>
+
+<header class="barra" data-tono="oscuro">
+  <a class="marca" href="#viaje" aria-label="Nunnie, volver arriba">
+    <svg class="gallo" viewBox="-207.4 -252.4 414.8 414.8" aria-hidden="true"><path class="gA" d="M-135.4 -4.5 -117.4 -9V-141L-135.4 -145.5V-150H-108.4Q-90.7 -150 -80.5 -138.6Q-76.6 -134.1 -73.9 -127.5Q-69.7 -135.3 -64 -141Q-50.5 -154.5 -30.4 -154.5Q-13.6 -154.5 -0.2 -147.4Q13.1 -140.4 20.6 -129Q28.1 -117.6 28.1 -105V-9L46.1 -4.5V0H7.1Q-19.9 0 -19.9 -27V-105Q-19.9 -123.9 -26.6 -133.9Q-33.4 -144 -42.4 -144Q-53.8 -144 -62.8 -132Q-66.7 -126.9 -69.4 -120V-9L-51.4 -4.5V0H-135.4ZM-22.1 45V-51L-40.1 -55.5V-60H-1.1Q25.9 -60 25.9 -33V45Q25.9 63.9 32.6 74Q39.4 84 48.4 84Q59.5 84 68.5 72Q71.8 67.5 75.4 60V-51L57.4 -55.5V-60H141.4V-55.5L123.4 -51V91.5H120.4Q98.5 91.5 87.1 79.5Q82 74.1 79.9 67.5Q75.7 75 70 81Q56.5 94.5 36.4 94.5Q19.6 94.5 6.2 87.5Q-7.1 80.4 -14.6 69Q-22.1 57.6 -22.1 45Z"/></svg>
+    <svg class="nombre" viewBox="0 -76 364.5 82" aria-hidden="true"><use href="#nombre"/></svg>
+  </a>
+  <nav><a href="#carta">Carta</a><a href="#visita">Cómo llegar</a></nav>
+</header>
+
+<!-- EL ESCENARIO: queda fijo detrás de la página. Fondo, palabras gigantes, 3D y textos cortos. -->
+<div class="escenario">
+  <div class="cielo" aria-hidden="true"><i class="c0"></i><i class="c1"></i><i class="t1"></i><i class="c2"></i><i class="t2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><canvas class="cd" width="180" height="360"></canvas></div>
+  <i class="disco"></i>
+  <div class="lemas" aria-hidden="true">
+    <div class="lema l1" data-tono="oscuro"><b class="p">Nunnie</b><b class="p">Pastelería</b></div>
+    <div class="lema l2" data-tono="oscuro"><b class="p">Primero</b><b class="p">el café</b></div>
+    <div class="lema l3" data-tono="claro"><b class="p">Corto</b><b class="p">y dulce</b></div>
+    <div class="lema l4" data-tono="oscuro"><b class="p">Porcelana</b><b class="p">fina</b></div>
+    <div class="lema l5" data-tono="oscuro"><b class="p">Firma</b><b class="p">de la casa</b></div>
+    <div class="lema l6" data-tono="oscuro"><b class="p">Y una</b><b class="p">cookie</b></div>
+    <div class="momento"><b class="p"></b></div>
+  </div>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="notas">
+    <div class="nota  " aria-hidden="true"><p>Café y pastelería boutique en Gorriti&nbsp;73, Bahía&nbsp;Blanca.</p><p class="estado" data-estado></p></div>
+    <div class="nota  " aria-hidden="true"><p>Después, la vitrina. Elegir una sola cosa es lo difícil.</p></div>
+    <div class="nota claro " aria-hidden="true"><p>Flat white, capuccino o latte de avellanas.</p></div>
+    <div class="nota  " aria-hidden="true"><p>Blanca, acanalada y con el filo dorado. Para levantar el meñique.</p></div>
+    <div class="nota  " aria-hidden="true"><p>Son las ocho y media. Nunnie abre todos los días; el domingo, a la tarde.</p></div>
+    <div class="nota elegir ">
+      <div class="tarros" role="radiogroup" aria-label="Elegí la cookie"></div>
+      <div class="ficha" aria-live="polite"><p class="ficha-origen"></p><p class="ficha-gusto"></p></div>
+      <a class="boton" data-pedir target="_blank" rel="noopener"><span></span><b class="ficha-precio"></b></a>
+    </div>
+  </div>
+  <div class="pie-escena" aria-hidden="true"><span class="reloj"></span><i class="linea"><b></b></i><span class="etapa">Bajá</span></div>
+</div>
+
+<main>
+  <section id="viaje">
+    <!-- lo mismo que cuenta la escena, para lectores de pantalla y para la versión quieta -->
+    <div class="relato">
+      <article class=""><h1>Nunnie Pastelería</h1><div><p>Café y pastelería boutique en Gorriti&nbsp;73, Bahía&nbsp;Blanca.</p><p class="estado" data-estado></p></div><img data-src="img/grano.webp" alt="Un grano de café tostado"></article>
+      <article class=""><h2>Primero el café</h2><div><p>Después, la vitrina. Elegir una sola cosa es lo difícil.</p></div><img data-src="img/molido.webp" alt="El grano deshaciéndose en molienda"></article>
+      <article class="osc"><h2>Corto y dulce</h2><div><p>Flat white, capuccino o latte de avellanas.</p></div><img data-src="img/gota.webp" alt="El café cayendo del portafiltro"></article>
+      <article class="chorro"><h2>Porcelana fina</h2><div><p>Blanca, acanalada y con el filo dorado. Para levantar el meñique.</p></div><img data-src="img/taza.webp" alt="Una taza blanca acanalada llenándose de café"></article>
+      <article class="cuadrada"><h2>Firma de la casa</h2><div><p>Son las ocho y media. Nunnie abre todos los días; el domingo, a la tarde.</p></div><img data-src="img/espuma.webp" alt="Un café con leche visto de arriba, con el monograma de Nunnie dibujado"></article>
+      <article class="ancha"><h2>Y una cookie</h2><ul class="opciones-lista"></ul><img data-src="img/final.webp" alt="Una pila de cookies junto a la taza"></article>
+    </div>
+  </section>
+
+  <section id="casa" data-tono="oscuro">
+    <p class="cuento">Una fachada celeste con toldo blanco. Adentro, paredes con cerezos y pájaros pintados, sillones de terciopelo rosa y una vitrina de tortitas firmadas con un sello de chocolate.</p>
+    <div class="opinion">
+      <p>Primero nombran la pastelería y enseguida el lugar. Después vienen los frutos rojos y el pistacho.</p>
+      <a class="puntaje" href="https://www.google.com/maps/search/?api=1&amp;query=Nunnie+Pasteler%C3%ADa+Gorriti+73+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><b>4,6</b><span>en Google,<br>con&nbsp;240&nbsp;opiniones</span></a>
+    </div>
+    <svg class="chorreado" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V64a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0a50 58 0 0 1 -100 0V0ZM37 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM13 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM75 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM137 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM113 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM175 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM237 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM213 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM275 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM337 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM313 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM375 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM437 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM413 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM475 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM537 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM513 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM575 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM637 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM613 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM675 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM737 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM713 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM775 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM837 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM813 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM875 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM937 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM913 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM975 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM1037 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM1013 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM1075 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM1137 78a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM1113 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM1175 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z"/></svg>
+  </section>
+
+  <section id="dia" data-tono="oscuro">
+    <div class="dia-ui">
+      <h2 class="oculto">Qué pedir según la hora</h2>
+      <div class="dia-panel">
+        <p class="dia-hora"><span class="dia-reloj"></span><span class="dia-frase"></span></p>
+        <ul class="dia-ideas"></ul>
+        <!-- la hora avanza sola al bajar; el puntito también se puede arrastrar -->
+        <div class="dia-barra"><span aria-hidden="true">8:30</span><div class="dia-linea"><b></b><input id="sol" type="range" min="8.5" max="21" step="any" value="8.5" aria-label="Hora del día, de 8:30 a 21"></div><span aria-hidden="true">21</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta" data-tono="oscuro">
+    <div class="toldo" aria-hidden="true"></div>
+    <div class="carta-caja">
+      <div class="carta-titulo"><h2>La carta</h2><p>Son los precios de Rappi, con envío, del 22 de diciembre de 2026. En&nbsp;el local pueden ser más bajos.</p></div>
+      <div class="solapas" role="tablist" aria-label="Partes de la carta"></div>
+      <div class="hoja" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="especiales" data-tono="oscuro">
+<div class="esp-texto">
+      <h2>Cocineritos y mesas dulces</h2>
+      <p>Los chicos se ponen el delantal y cocinan de verdad. También festejan cumpleaños.</p>
+      <p>Y si el evento es tuyo, arman la mesa: bocaditos dulces, salados y tortas.</p>
+      <p class="esp-links"><a class="boton" data-wa="Hola, Nunnie. ¿Cuándo es el próximo taller de cocineritos?" target="_blank" rel="noopener">Preguntar por el taller</a><a class="enlace" data-wa="Hola, Nunnie. Quería consultar por una mesa dulce." target="_blank" rel="noopener">Armar una mesa dulce</a></p>
+    </div>
+    <svg class="cerezo" viewBox="0 0 440 290" aria-hidden="true"><path class="rama" stroke-width="10" d="M452 52C384 70 344 118 288 130C226 144 190 126 140 156C104 178 70 186 16 214"/><path class="rama" stroke-width="6" d="M304 126C284 96 252 80 210 64"/><path class="rama" stroke-width="6" d="M196 139C186 172 206 206 190 246"/><path class="rama" stroke-width="5" d="M122 166C98 146 84 122 48 112"/><path class="rama" stroke-width="6" d="M374 82C366 126 386 156 372 200"/><g transform="translate(210 62) rotate(10) scale(1.12)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(262 92) rotate(40) scale(0.8)"><g class="flor r"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(190 248) rotate(-20) scale(1.05)"><g class="flor r"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(198 196) rotate(25) scale(0.72)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(46 110) rotate(0) scale(1)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(16 214) rotate(30) scale(0.95)"><g class="flor r"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(372 202) rotate(15) scale(1.1)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(378 142) rotate(-10) scale(0.74)"><g class="flor r"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(300 128) rotate(50) scale(0.98)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(146 154) rotate(-30) scale(0.9)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(414 62) rotate(12) scale(0.86)"><g class="flor r"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(84 184) rotate(60) scale(0.66)"><g class="flor"><path class="p" transform="rotate(0)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(72)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(144)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(216)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><path class="p" transform="rotate(288)" d="M0 0C-15 -9 -17 -29 -5 -33Q-1 -34 0 -28Q1 -34 5 -33C17 -29 15 -9 0 0Z"/><circle class="c" r="4.6"/><circle class="c" r="1.7" cy="-11" transform="rotate(36)"/><circle class="c" r="1.7" cy="-11" transform="rotate(108)"/><circle class="c" r="1.7" cy="-11" transform="rotate(180)"/><circle class="c" r="1.7" cy="-11" transform="rotate(252)"/><circle class="c" r="1.7" cy="-11" transform="rotate(324)"/></g></g><g transform="translate(238 74) rotate(30)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g><g transform="translate(334 108) rotate(-40)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g><g transform="translate(170 144) rotate(160)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g><g transform="translate(92 140) rotate(-30)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g><g transform="translate(204 224) rotate(80)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g><g transform="translate(364 172) rotate(-70)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g><g transform="translate(52 200) rotate(200)"><path class="boton-flor" d="M0 0C-7 -4 -7 -15 0 -19C7 -15 7 -4 0 0Z"/></g></svg>
+  </section>
+
+  <section id="visita" data-tono="oscuro">
+    <h2 class="corre"><span>Nos vemos en Gorriti</span></h2>
+    <div class="visita-caja">
+      <div class="mapa"><svg viewBox="-165 -168 330 336" role="img" aria-label="Mapa: Nunnie está en Gorriti 73, cerca del Teatro Don Bosco"><g class="aparece"><path class="m-casa" d="M36 146L23 160L-8 130L5 116L36 146Z"/></g><path class="m-calle aparece" d="M233 156L136 63M138 -133L-226 256M-35 246L-131 156L-235 54M236 -42L57 145L-35 246M154 236L-243 -143M37 -231L138 -133L236 -42M-235 54L37 -231M280 -284L138 -133"/><g class="aparece"><text class="m-texto" transform="translate(85 -76) rotate(-47)" dy="3.9">Gorriti</text><text class="m-texto" transform="translate(-110 -16) rotate(43.6)" dy="3.9">Vieytes</text><text class="m-texto" transform="translate(-82 -105) rotate(-46.3)" dy="3.9">Roca</text><text class="m-texto" transform="translate(111 89) rotate(-46.3)" dy="3.9">Rondeau</text><text class="m-texto" transform="translate(128 -143) rotate(44.1)" dy="3.9">Estomba</text><text class="m-texto" transform="translate(-144 143) rotate(44.4)" dy="3.9">Güemes</text><text class="m-grande" x="14" y="138">Teatro Don Bosco</text></g><g class="punto"><circle class="m-pin" r="23"/><g class="m-marca" transform="scale(0.0699) translate(0.0 45.0)"><path class="gA" d="M-135.4 -4.5 -117.4 -9V-141L-135.4 -145.5V-150H-108.4Q-90.7 -150 -80.5 -138.6Q-76.6 -134.1 -73.9 -127.5Q-69.7 -135.3 -64 -141Q-50.5 -154.5 -30.4 -154.5Q-13.6 -154.5 -0.2 -147.4Q13.1 -140.4 20.6 -129Q28.1 -117.6 28.1 -105V-9L46.1 -4.5V0H7.1Q-19.9 0 -19.9 -27V-105Q-19.9 -123.9 -26.6 -133.9Q-33.4 -144 -42.4 -144Q-53.8 -144 -62.8 -132Q-66.7 -126.9 -69.4 -120V-9L-51.4 -4.5V0H-135.4ZM-22.1 45V-51L-40.1 -55.5V-60H-1.1Q25.9 -60 25.9 -33V45Q25.9 63.9 32.6 74Q39.4 84 48.4 84Q59.5 84 68.5 72Q71.8 67.5 75.4 60V-51L57.4 -55.5V-60H141.4V-55.5L123.4 -51V91.5H120.4Q98.5 91.5 87.1 79.5Q82 74.1 79.9 67.5Q75.7 75 70 81Q56.5 94.5 36.4 94.5Q19.6 94.5 6.2 87.5Q-7.1 80.4 -14.6 69Q-22.1 57.6 -22.1 45Z"/></g></g><text class="m-osm" x="-158" y="-157" text-anchor="start">© OpenStreetMap</text></svg></div>
+      <div class="datos">
+        <p class="direccion">Gorriti 73<span>Cerca del Teatro Don Bosco, Bahía Blanca</span></p><p class="estado" data-estado="0"></p><dl class="horas" data-casa="0"></dl><p class="acceso">Entrada, salón y baño con acceso para silla de ruedas.</p><p class="datos-links"><a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Nunnie%2C%20Gorriti%2073%2C%20Bah%C3%ADa%20Blanca" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" data-wa="Hola, Nunnie. Quería hacer un pedido." target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="enlace" href="https://www.instagram.com/nunniepasteleria/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-tono="oscuro">
+  <svg class="gallo" viewBox="-207.4 -252.4 414.8 414.8" aria-hidden="true"><path class="gA" d="M-135.4 -4.5 -117.4 -9V-141L-135.4 -145.5V-150H-108.4Q-90.7 -150 -80.5 -138.6Q-76.6 -134.1 -73.9 -127.5Q-69.7 -135.3 -64 -141Q-50.5 -154.5 -30.4 -154.5Q-13.6 -154.5 -0.2 -147.4Q13.1 -140.4 20.6 -129Q28.1 -117.6 28.1 -105V-9L46.1 -4.5V0H7.1Q-19.9 0 -19.9 -27V-105Q-19.9 -123.9 -26.6 -133.9Q-33.4 -144 -42.4 -144Q-53.8 -144 -62.8 -132Q-66.7 -126.9 -69.4 -120V-9L-51.4 -4.5V0H-135.4ZM-22.1 45V-51L-40.1 -55.5V-60H-1.1Q25.9 -60 25.9 -33V45Q25.9 63.9 32.6 74Q39.4 84 48.4 84Q59.5 84 68.5 72Q71.8 67.5 75.4 60V-51L57.4 -55.5V-60H141.4V-55.5L123.4 -51V91.5H120.4Q98.5 91.5 87.1 79.5Q82 74.1 79.9 67.5Q75.7 75 70 81Q56.5 94.5 36.4 94.5Q19.6 94.5 6.2 87.5Q-7.1 80.4 -14.6 69Q-22.1 57.6 -22.1 45Z"/></svg>
+  <svg class="nombre" viewBox="0 -76 364.5 82" role="img" aria-label="Nunnie"><use href="#nombre"/></svg>
+  <p>Página de muestra, hecha para que Nunnie la vea. Todavía no es su página oficial.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="nombre"><path class="gA" d="M4 -1.5 10 -3V-47L4 -48.5V-50H13Q18.9 -50 22.3 -46.2Q23.6 -44.7 24.5 -42.5Q25.9 -45.1 27.8 -47Q32.3 -51.5 39 -51.5Q44.6 -51.5 49 -49.2Q53.5 -46.8 56 -43Q58.5 -39.2 58.5 -35V-3L64.5 -1.5V0H51.5Q42.5 0 42.5 -9V-35Q42.5 -41.3 40.2 -44.7Q38 -48 35 -48Q31.2 -48 28.2 -44Q26.9 -42.3 26 -40V-3L32 -1.5V0H4ZM77 -15V-47L71 -48.5V-50H84Q93 -50 93 -41V-15Q93 -8.7 95.2 -5.4Q97.5 -2 100.5 -2Q104.2 -2 107.2 -6Q108.3 -7.5 109.5 -10V-47L103.5 -48.5V-50H131.5V-48.5L125.5 -47V0.5H124.5Q117.2 0.5 113.4 -3.5Q111.7 -5.3 111 -7.5Q109.6 -5 107.7 -3Q103.2 1.5 96.5 1.5Q90.9 1.5 86.5 -0.9Q82 -3.2 79.5 -7Q77 -10.8 77 -15ZM139.5 -1.5 145.5 -3V-47L139.5 -48.5V-50H148.5Q154.4 -50 157.8 -46.2Q159.1 -44.7 160 -42.5Q161.4 -45.1 163.3 -47Q167.8 -51.5 174.5 -51.5Q180.1 -51.5 184.6 -49.2Q189 -46.8 191.5 -43Q194 -39.2 194 -35V-3L200 -1.5V0H187Q178 0 178 -9V-35Q178 -41.3 175.8 -44.7Q173.5 -48 170.5 -48Q166.7 -48 163.7 -44Q162.4 -42.3 161.5 -40V-3L167.5 -1.5V0H139.5ZM208 -1.5 214 -3V-47L208 -48.5V-50H217Q222.9 -50 226.3 -46.2Q227.6 -44.7 228.5 -42.5Q229.9 -45.1 231.8 -47Q236.3 -51.5 243 -51.5Q248.6 -51.5 253.1 -49.2Q257.5 -46.8 260 -43Q262.5 -39.2 262.5 -35V-3L268.5 -1.5V0H255.5Q246.5 0 246.5 -9V-35Q246.5 -41.3 244.2 -44.7Q242 -48 239 -48Q235.2 -48 232.2 -44Q230.9 -42.3 230 -40V-3L236 -1.5V0H208ZM276.5 -1.5 282.5 -3V-47L276.5 -48.5V-50H289.5Q298.5 -50 298.5 -41V-3L304.5 -1.5V0H276.5ZM282.5 -63Q282.5 -66 284.5 -68Q286.5 -70 289.5 -70Q292.5 -70 294.5 -68Q296.5 -66 296.5 -63Q296.5 -60 294.5 -58Q292.5 -56 289.5 -56Q286.5 -56 284.5 -58Q282.5 -60 282.5 -63ZM312.5 -25Q312.5 -33.1 315.6 -39.1Q318.7 -45.1 324.2 -48.3Q329.8 -51.5 337 -51.5Q344.2 -51.5 349.6 -48.8Q355.1 -46.1 358.1 -41.5Q361 -37 361 -31.5Q361 -29 360.5 -27.2L360 -25.5Q355.7 -24.6 350.7 -24Q340.2 -22.5 329.5 -22.5Q329.5 -10.9 332.7 -6Q335.9 -1 341.5 -1Q345.4 -1 348.8 -2.9Q352.1 -4.7 354.1 -7.8Q356 -10.8 356 -14H358.5Q358.5 -10 356.1 -6.4Q353.7 -2.8 349.4 -0.7Q345.1 1.5 339.5 1.5Q326.7 1.5 319.6 -5.6Q312.5 -12.6 312.5 -25ZM339.9 -25.5Q341.6 -25.6 343.5 -26Q343.6 -26.5 344 -28.2Q344.5 -30.7 344.5 -33.5Q344.5 -41.8 342.3 -45.7Q340.1 -49.5 337 -49.5Q329.5 -49.5 329.5 -25Q335.9 -25 339.9 -25.5Z"/></g></defs></svg>
+
+<script src="carta.js"></script>
+<script src="horario.js"></script>
+<script src="logo.js"></script>
+<script src="marca.js"></script>
+<script src="librerias/gsap.min.js"></script>
+<script src="librerias/ScrollTrigger.min.js"></script>
+<script src="librerias/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
