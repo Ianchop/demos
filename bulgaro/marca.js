@@ -7,7 +7,7 @@ window.MARCA = {
   letras: { fuente: '400 $ "Krona One", Arial, sans-serif', junta: 0.045, factor: 1, cola: '[gjpqy]', topeCompu: 0.34 },
   tonos: [0, 0, 1, 0, 0, 0], entrada: '#eef0ea',
   carga: [5, 6.5], reloj: [[0, 390], [0.9, 410], [2.9, 425], [4.6, 435], [6.75, 450], [8.4, 455]], etapas: ['Bajá', 'Molienda', 'Espresso', 'Taza', 'Abrimos', 'Para llevar'],
-  luz: [1, 0.90, 0.76], ambiente: 0.74,
+  luz: [1, 0.90, 0.76], ambiente: 0.74, pelicula: { grano: 1.0 },
 
   /* el cielo de cada hora: [hora, claro, medio, oscuro, sol] */
   dia: {
