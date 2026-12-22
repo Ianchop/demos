@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alba Café, café de especialidad en Tres Arroyos</title>
+<meta name="description" content="Alba Café, café de especialidad en Roca 405, esquina Mitre, frente a Plaza Italia, Tres Arroyos. La carta con precios, cuartos de café, horarios y cómo llegar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eac09a">
+<meta property="og:title" content="Alba Café, café de especialidad">
+<meta property="og:description" content="Frente a Plaza Italia, Tres Arroyos. Mirá la carta, elegí tu cuarto de café y fijate cómo llegar.">
+<meta property="og:image" content="https://ianchop.github.io/demos/alba-cafe/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/alba-cafe/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Alba Café">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="librerias/lenis.css">
+<link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Alba Café","telephone":"+5492983385938",
+ "address":{"@type":"PostalAddress","streetAddress":"Roca 405, esquina Mitre","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","postalCode":"B7500","addressCountry":"AR"},
+ "geo":{"@type":"GeoCoordinates","latitude":-38.3774696,"longitude":-60.2668584},
+ "servesCuisine":["Café de especialidad","Brunch","Pastelería"],"openingHours":["Mo-Sa 08:00-21:00"],
+ "url":"https://ianchop.github.io/demos/alba-cafe/","hasMenu":"https://ianchop.github.io/demos/alba-cafe/#carta","image":"https://ianchop.github.io/demos/alba-cafe/og.jpg","sameAs":["https://www.instagram.com/alba.cafe.especial/"]}
+</script>
+<script>
+  // antes de pintar: con movimiento y 3D, o la versión quieta
+  (function(){
+    var h = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+    var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
+    h.classList.add(mov ? 'mov' : 'quieta');
+    if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/alba3d.min.js'; document.head.appendChild(l); }
+  })();
+</script>
+</head>
+<body>
+
+<div class="carga" aria-hidden="true"><div class="carga-cielo"></div><i class="carga-sol"></i><i class="carga-tierra"></i><span class="carga-hora">5:30</span></div>
+
+<header class="barra" data-tono="oscuro">
+  <a class="marca" href="#viaje" aria-label="Alba Café, volver arriba">
+    <svg class="gallo" viewBox="262 324 232 220" aria-hidden="true"><path d="M268 472A66 66 0 0 1 400 472H466A66 66 0 0 1 334 472ZM391 384A27 27 0 1 1 404.5 333.6A27 27 0 0 1 445 357V384ZM405 406a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM445 384H487L445 427ZM445 429H467A21.8 21.8 0 1 1 445 451Z"/></svg>
+    <svg class="nombre" viewBox="0 -98 770 150" aria-hidden="true"><use href="#nombre"/></svg>
+  </a>
+  <nav><a href="#carta">Carta</a><a href="#visita">Cómo llegar</a></nav>
+</header>
+
+<!-- EL ESCENARIO: queda fijo detrás de la página. Fondo, palabras gigantes, 3D y textos cortos. -->
+<div class="escenario">
+  <div class="cielo"><i class="c0"></i><i class="c1"></i><i class="t1"></i><i class="c2"></i><i class="t2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><canvas class="cd" width="180" height="360"></canvas></div>
+  <i class="disco"></i>
+  <div class="lemas" aria-hidden="true">
+    <div class="lema" data-tono="oscuro"><b class="p">Alba</b><b class="p">Café</b></div>
+    <div class="lema" data-tono="oscuro"><b class="p">Recién</b><b class="p">molido</b></div>
+    <div class="lema" data-tono="claro"><b class="p">Gota</b><b class="p">a gota</b></div>
+    <div class="lema" data-tono="oscuro"><b class="p">Taza</b><b class="p">llena</b></div>
+    <div class="lema teja" data-tono="oscuro"><b class="p">Cantó</b><b class="p">el gallo</b></div>
+    <div class="lema" data-tono="oscuro"><b class="p">Llevate</b><b class="p">un cuarto</b></div>
+    <div class="momento"><b class="p"></b></div>
+  </div>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="notas">
+    <div class="nota" aria-hidden="true"><p>Café de especialidad en Tres&nbsp;Arroyos, frente a Plaza&nbsp;Italia.</p><p class="estado" data-estado></p></div>
+    <div class="nota" aria-hidden="true"><p>Brasil, Colombia y Perú. Preguntá en el mostrador cuál toca hoy.</p></div>
+    <div class="nota precios claro" aria-hidden="true"><p><span>Espresso</span><b data-precio="Espresso"></b></p><p><span>Doppio</span><b data-precio="Doppio"></b></p></div>
+    <div class="nota precios" aria-hidden="true"><p><span>Cortado</span><b data-precio="Cortado"></b></p><p><span>Flat white</span><b data-precio="Flat white"></b></p></div>
+    <div class="nota" aria-hidden="true"><p>Son las ocho. Alba abre de lunes a sábado, hasta las 21.</p></div>
+    <div class="nota elegir">
+      <div class="tarros" role="radiogroup" aria-label="Elegí el café"></div>
+      <div class="ficha" aria-live="polite"><p class="ficha-origen"></p><p class="ficha-gusto"></p></div>
+      <a class="boton" data-pedir target="_blank" rel="noopener"><span>Reservar por WhatsApp</span><b class="ficha-precio"></b></a>
+    </div>
+  </div>
+  <div class="pie-escena" aria-hidden="true"><span class="reloj">7:00</span><i class="linea"><b></b></i><span class="etapa">Bajá</span></div>
+</div>
+
+<main>
+  <section id="viaje">
+    <!-- lo mismo que cuenta la escena, para lectores de pantalla y para la versión quieta -->
+    <div class="relato">
+      <article><h1>Alba Café</h1><p>Café de especialidad en Tres Arroyos, frente a Plaza Italia. <span data-estado></span></p><img data-src="img/grano.webp" alt="Un grano de café tostado"></article>
+      <article><h2>Recién molido</h2><p>Brasil, Colombia y Perú. Preguntá en el mostrador cuál toca hoy.</p><img data-src="img/molido.webp" alt="El grano deshaciéndose en molienda"></article>
+      <article class="osc"><h2>Gota a gota</h2><p>Espresso <span data-precio="Espresso"></span>. Doppio <span data-precio="Doppio"></span>.</p><img data-src="img/gota.webp" alt="El café cayendo del portafiltro"></article>
+      <article class="chorro"><h2>Taza llena</h2><p>Cortado <span data-precio="Cortado"></span>. Flat white desde <span data-precio="Flat white"></span>.</p><img data-src="img/taza.webp" alt="Una taza terracota llenándose de café"></article>
+      <article class="cuadrada"><h2>Cantó el gallo</h2><p>Son las ocho. Alba abre de lunes a sábado, hasta las 21.</p><img data-src="img/gallo.webp" alt="Un latte con el gallito de Alba dibujado en leche"></article>
+      <article class="ancha"><h2>Llevate un cuarto</h2><ul class="cuartos-lista"></ul><img data-src="img/cuarto.webp" alt="Un paquete de un cuarto de café junto a la taza"></article>
+    </div>
+  </section>
+
+  <section id="casa" data-tono="claro">
+    <p class="cuento">Alba abrió en junio de 2026 en la esquina de Roca y Mitre. Adelante tiene Plaza Italia; adentro, mesas de madera y sillas terracota; y cuando hay sol, el patio.</p>
+    <div class="opinion">
+      <blockquote><p>“Excelente café, las cosas dulces muy buenas. En especial las tortas.”</p><cite>Jose Morán, en Google</cite></blockquote>
+      <a class="puntaje" href="https://www.google.com/maps/search/?api=1&query=Alba+Caf%C3%A9+Roca+405+Tres+Arroyos" target="_blank" rel="noopener"><b>4,8</b><span>en Google, con 16 opiniones</span></a>
+    </div>
+    <svg class="chorreado" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V62C1172 62 1168 118 1142 118S1112 74 1084 74 1052 168 1022 168 990 58 958 58 922 96 892 96 858 44 826 44 792 206 758 206 722 66 688 66 652 112 622 112 588 52 556 52 520 150 488 150 452 70 420 70 386 100 356 100 322 40 290 40 256 186 222 186 188 60 156 60 120 104 92 104 60 48 32 48 14 72 0 72Z"/></svg>
+  </section>
+
+  <section id="dia" data-tono="oscuro">
+    <div class="dia-ui">
+      <h2 class="oculto">Qué pedir según la hora</h2>
+      <div class="dia-panel">
+        <p class="dia-hora"><span class="dia-reloj">8:00</span><span class="dia-frase"></span></p>
+        <ul class="dia-ideas"></ul>
+        <!-- la hora avanza sola al bajar; el solcito también se puede arrastrar -->
+        <div class="dia-barra"><span aria-hidden="true">8</span><div class="dia-linea"><b></b><input id="sol" type="range" min="8" max="21" step="any" value="8" aria-label="Hora del día, de 8 a 21"></div><span aria-hidden="true">21</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta" data-tono="oscuro">
+    <i class="toldo" aria-hidden="true"></i>
+    <div class="carta-caja">
+      <div class="carta-titulo"><h2>La carta</h2><p>Precios de <span data-fecha-carta></span>, en pesos.</p></div>
+      <div class="solapas" role="tablist" aria-label="Partes de la carta"></div>
+      <div class="hoja" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="especiales" data-tono="claro">
+    <div class="esp-texto">
+      <h2>Sábados de taller</h2>
+      <p>Algunos sábados a la mañana hay desayuno y manos ocupadas: ya hubo bordado, velas y collage. Los lugares son pocos y cada fecha nueva se avisa en Instagram.</p>
+      <p>Para una reunión o un festejo también podés reservar.</p>
+      <p class="esp-links"><a class="boton crema" href="https://www.instagram.com/alba.cafe.especial/" target="_blank" rel="noopener">Ver las fechas en Instagram</a><a class="enlace" data-wa="Hola, Alba. Quería reservar para una reunión." target="_blank" rel="noopener">Reservar para un grupo</a></p>
+    </div>
+    <div class="figuras" aria-hidden="true">
+      <svg class="figura bordado" viewBox="0 0 200 200"><circle class="f1" cx="100" cy="104" r="84"/><circle class="f2" cx="100" cy="104" r="70"/><path class="f3" d="M86 8h28v22H86z"/><g class="puntadas"><path d="M52 122A28 28 0 0 1 108 122"/><path d="M80 122A28 28 0 0 0 136 122"/><path d="M104 82A12 12 0 0 1 128 82"/><path d="M128 84L150 84L128 104"/></g></svg>
+      <svg class="figura vela" viewBox="0 0 200 200"><path class="f1" d="M46 92H154V192H46Z"/><path class="f2" d="M46 92A54 27 0 0 1 154 92A54 27 0 0 1 46 92Z"/><path class="f3" d="M97 60h6v34h-6z"/><path class="llama" d="M100 8C122 32 120 62 100 66C80 62 78 32 100 8Z"/></svg>
+      <svg class="figura collage" viewBox="0 0 200 200"><path class="f1" d="M12 100A60 60 0 0 1 132 100Z"/><path class="f2" d="M70 100H190A60 60 0 0 1 70 100Z"/><path class="f3" d="M132 24H192L132 86Z"/><circle class="f4" cx="44" cy="150" r="26"/></svg>
+    </div>
+  </section>
+
+  <section id="visita" data-tono="oscuro">
+    <h2 class="corre"><span>¿Nos encontramos?</span></h2>
+    <div class="visita-caja">
+      <div class="mapa"><svg viewBox="-172 -196 330 337" role="img" aria-label="Mapa: Alba está en la esquina de Roca y Mitre, frente a Plaza Italia"><g fill="none" stroke="#fff4da" stroke-width="13" stroke-linecap="round"><path d="M-355 -318L-18 7L359 374"/><path d="M310 -162L64 88L-99 258L-182 342"/><path d="M-350 12L-14 340"/><path d="M319 163L308 160L146 5L-187 -320"/><path d="M-24 -323L313 4"/><path d="M310 -162L141 -325"/><path d="M-100 92L306 -328"/><path d="M137 157L-26 326"/><path d="M-14 340L151 171"/><path d="M151 171L313 4"/><path d="M-350 12L-104 -240L-24 -323"/><path d="M141 -325L-347 179"/><path d="M-100 92L-268 -73L-353 -153"/><path d="M-347 348L-184 176L-100 92"/><path d="M152 336L-100 92"/></g><path d="M-96 -75L-21 -153L57 -77L-18 1L-96 -75Z" fill="#c7ac70" stroke="#c7ac70" stroke-width="5" stroke-linejoin="round" class="plaza"/><path d="M-76 -82L40 -82M-78 -72L39 -71M-12 -70L-10 -73L-9 -79L-13 -84L-18 -86L-21 -86L-27 -82L-28 -76L-26 -70L-20 -67L-14 -68L-12 -70M-14 -129L-12 -18M-25 -134L-24 -18M-25 -100L-32 -100M-44 -89L-44 -82M-44 -89L-32 -100M-44 -82L-44 -64M-44 -64L-32 -53M-25 -53L-32 -53M-5 -53L-12 -53M-5 -53L7 -64M7 -71L7 -64M-5 -100L-13 -100M7 -90L7 -82M7 -90L-5 -100M-25 -100L-13 -100M7 -82L7 -71M-38 -95L-58 -115M1 -95L19 -113M1 -58L21 -39M-38 -59L-59 -38M-58 -115L-96 -75L-18 1L57 -77L-21 -153L-58 -115M-76 -82L-90 -82M-78 -72L-93 -72M-25 -53L-12 -53M40 -82L52 -82M39 -71L52 -71M-24 -18L-24 -5M-12 -18L-12 -5M-25 -134L-26 -148M-26 -148L-28 -151M-14 -129L-17 -148M-17 -148L-14 -151M-93 -72L-96 -68M-90 -82L-93 -85M52 -82L55 -85M52 -71L54 -69M-24 -5L-27 -2M-12 -5L-9 -3" fill="none" stroke="#fff4da" stroke-width="3.2" class="senderos"/><g font-family="Jost,sans-serif" font-weight="500" font-size="11.5" fill="#7a4431" text-anchor="middle"><text transform="translate(96 -106) rotate(-45.6)">Roca</text><text transform="translate(-138 -109) rotate(44)">Mitre</text><text transform="translate(88 111) rotate(44)">Mitre</text><text transform="translate(-93 90) rotate(-45)">Roca</text><text transform="translate(116 -21) rotate(44.3)">Humberto Primo</text><text transform="translate(-137 -34) rotate(-46)">Pellegrini</text><text transform="translate(-22 -74) rotate(0)" font-size="15" fill="#4a1e12" stroke="#c7ac70" stroke-width="7" stroke-linejoin="round" paint-order="stroke">Plaza Italia</text></g><g class="punto" transform="translate(13 11)"><circle r="21" fill="#a3402a"/><g transform="scale(.125) translate(-377.5 -434)" fill="#fffbd8"><path d="M268 472A66 66 0 0 1 400 472H466A66 66 0 0 1 334 472ZM391 384A27 27 0 1 1 404.5 333.6A27 27 0 0 1 445 357V384ZM405 406a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM445 384H487L445 427ZM445 429H467A21.8 21.8 0 1 1 445 451Z"/></g></g><text x="-165" y="-186" font-family="Jost,sans-serif" font-size="7.5" fill="#7a4431">© OpenStreetMap</text></svg></div>
+      <div class="datos">
+        <p class="direccion">Roca 405, esquina Mitre<span>Frente a Plaza Italia, Tres Arroyos</span></p>
+        <p class="estado" data-estado></p>
+        <dl class="horas"></dl>
+        <p class="acceso">La entrada y el baño son accesibles para silla de ruedas.</p>
+        <p class="datos-links">
+          <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=-38.3774696,-60.2668584" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="enlace" data-wa="Hola, Alba." target="_blank" rel="noopener">WhatsApp 2983 385938</a>
+          <a class="enlace" href="https://www.instagram.com/alba.cafe.especial/" target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-tono="claro">
+  <svg class="gallo" viewBox="262 324 232 220" aria-hidden="true"><path d="M268 472A66 66 0 0 1 400 472H466A66 66 0 0 1 334 472ZM391 384A27 27 0 1 1 404.5 333.6A27 27 0 0 1 445 357V384ZM405 406a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM445 384H487L445 427ZM445 429H467A21.8 21.8 0 1 1 445 451Z"/></svg>
+  <svg class="nombre" viewBox="0 -98 770 150" role="img" aria-label="Alba Café"><use href="#nombre"/></svg>
+  <p>Página de muestra, hecha para que Alba la vea. Todavía no es su página oficial.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="nombre" fill="none" stroke="currentColor" stroke-width="19.5"><g transform="translate(50 0)"><path d="M40.25 0A40.25 40.25 0 1 1 -40.25 0A40.25 40.25 0 1 1 40.25 0ZM40.25 0V50"/></g><g transform="translate(118.75 0)"><path d="M0 -76V50"/></g><g transform="translate(187.5 0)"><path d="M40.25 0A40.25 40.25 0 1 1 -40.25 0A40.25 40.25 0 1 1 40.25 0ZM-40.25 -76V0"/></g><g transform="translate(296.5 0)"><path d="M40.25 0A40.25 40.25 0 1 1 -40.25 0A40.25 40.25 0 1 1 40.25 0ZM40.25 0V50"/></g><g transform="translate(449 0)"><path d="M36.77 16.37A40.25 40.25 0 1 1 39.64 -6.99"/></g><g transform="translate(555.5 0)"><path d="M40.25 0A40.25 40.25 0 1 1 -40.25 0A40.25 40.25 0 1 1 40.25 0ZM40.25 0V50"/></g><g transform="translate(641.5 0)"><path d="M-10 50V-44A22.5 22.5 0 0 1 12.5 -66.5H23M-24 -40.5H22"/></g><g transform="translate(718.5 0)"><path d="M35.54 18.9A40.25 40.25 0 1 1 40.25 0M-40.25 0H40.25"/><path fill="currentColor" stroke="none" d="M-2 -69L13 -86L41 -95L21 -73Z"/></g></g></defs></svg>
+
+<script src="carta.js"></script>
+<script src="horario.js"></script>
+<script src="librerias/gsap.min.js"></script>
+<script src="librerias/ScrollTrigger.min.js"></script>
+<script src="librerias/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
