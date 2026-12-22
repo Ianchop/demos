@@ -1,0 +1,27 @@
+/* ROSA NEGRA: mitad rosa, mitad negro, como el edificio. */
+:root{
+  --noche:#0f0a0d;--cafe:#141214;--tinta:#141214;--tierra:#f3a9c6;--teja:#a9315f;--toldo:#141214;--crema:#fdeef4;--papel:#fff4f8;--arena:#fbe0ea;
+  --claro:#fdeef4;--sol:#ffe2d6;--punt:#f08fb7;--suave2:#6d4f5b;--pie:#c9a3b2;--sobre-teja:#fff;--sobre-tierra:#141214;--corre:#a9315f;
+  --mapa:#fbe3ec;--calle:#fff;--plaza:#c4d8bd;--edificio:#f2c5d6;--alba:linear-gradient(#141214,#a9315f 58%,#f8c3d8);--dia-quieto:linear-gradient(#fffdfd,#f3b9d0);
+  --q1:radial-gradient(circle at 50% 60%,#fdeaf1,#efa5c2);--q2:radial-gradient(circle at 50% 60%,#3a2a32,#0b080a);
+  --titulo:Anton,"Arial Narrow",Impact,sans-serif;--texto:Archivo,system-ui,sans-serif;--ls:-.012em;--alto-t:1.04;--medio:600;--esquina:14px;--alto-nombre:22px;--cuerpo:17px;
+  --talle-frase:clamp(31px,8vw,72px);--alto-frase:1.18;--ls-frase:0em;--talle-esp:clamp(60px,16vw,150px);
+}
+body{font-stretch:118%} .nota{font-size:17px} .elegir{font-size:16.5px} .carta-titulo h2{letter-spacing:-.015em}
+/* fondos partidos: rosa arriba, negro abajo */
+.cielo .c0{background:linear-gradient(#f4a9c9 0 var(--y0,50%),#141214 var(--y0,50%))}
+.lemas .l1 .p{color:#141214} .lemas .l1 .p:last-child{color:#f4a9c9}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#fdeaf1 0,#f7c0d6 48%,#e78fb3 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#d5578a 0,#a9315f 46%,#5c1737 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#3d2a33 0,#1b1418 42%,#070506 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 46%,#d9628f 0,#b83a6d 46%,#862349 100%)}
+.cielo .c4{background:radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fdeef4 46%,#f5c6d9 100%)}
+.cielo .c5{background:linear-gradient(#f4a9c9 0 var(--y5,72%),#141214 var(--y5,72%))} .lemas .l6 .p{color:#141214}
+@media(min-aspect-ratio:1/1) and (min-width:560px){.cielo .c0{background:linear-gradient(#f4a9c9 0 68%,#141214 68%)} .lemas .l1 .p:last-child{color:#a9315f} .cielo .c5{background:linear-gradient(#f4a9c9 0 calc(100% - 56px),#141214 0)} .elegir.claro{color:#141214}}
+/* toldo negro con la línea dibujada a mano de su carta */
+.toldo{height:88px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='10'%3E%3Cpath d='M0 5C8 -1 18 -1 26 5S44 11 52 5' fill='none' stroke='%23f08fb7' stroke-width='2.4'/%3E%3C/svg%3E") 50% 53px repeat-x,radial-gradient(circle at 50% 0,var(--toldo) 0 24.6px,transparent 25.4px) 50% 61px/52px 26px repeat-x,linear-gradient(var(--toldo) 0 0) 0 0/100% 62px no-repeat}
+.barra.lona{color:var(--crema);background:var(--toldo)}
+.barra{--mb:#f7c0d6} .barra[data-tono=claro],.barra.lona,.barra.osc,footer{--mb:#141214} .m-marca{--mb:#a9315f} .m-pin{fill:transparent}
+/* los globitos */
+#especiales{display:grid;gap:44px} #especiales .boton{background:#141214;color:#fdeef4} .chisme{display:grid;gap:12px;width:100%;max-width:560px;margin:auto} .chisme p{width:fit-content;max-width:84%;padding:13px 21px 14px;border-radius:25px 25px 25px 5px;background:#141214;color:#fdeef4;font-size:19px;font-weight:500;line-height:1.32} .chisme p:nth-child(even){justify-self:end;background:#fff;color:#141214;border-radius:25px 25px 5px 25px}
+@media(min-width:900px){#especiales{grid-template-columns:1fr 1fr;align-items:center;gap:70px} .chisme p{font-size:22px}}
