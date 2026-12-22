@@ -2,6 +2,8 @@
 // La usan las dos páginas: la principal (index.html) y la carta para la mesa (carta.html).
 // Cada plato: sec = sección, n = nombre, d = cómo viene, foto = archivo en fotos/ (o ''),
 // precio = número en pesos (o '' si todavía no está), top = true si va en "Los más pedidos".
+// Menú del día: si se carga el texto (y el precio), aparece en la portada. Vacío = "Preguntá qué hay hoy".
+window.MENU_DIA = { texto:'', precio:'' };
 window.SECCIONES = ['Parrilla','Milanesas','Pastas','Del mar','De la casa','Guarniciones','Postres','Bebidas'];
 window.CARTA = [
   { sec:'Parrilla', n:'Asado de tira', d:'A la parrilla, para compartir', foto:'parrilla', precio:'' },

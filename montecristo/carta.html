@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La carta · Montecristo</title>
+<title>La carta de Montecristo</title>
 <meta name="description" content="La carta de Montecristo, Av. Belgrano 638, Tres Arroyos: parrilla, milanesas, pastas, pescados y mariscos, platos de la casa y postres.">
 <meta name="theme-color" content="#1d1714">
+<meta property="og:title" content="La carta de Montecristo">
+<meta property="og:description" content="Elegí tus platos y pedí por WhatsApp. Av. Belgrano 638, Tres Arroyos.">
+<meta property="og:image" content="https://ianchop.github.io/demos/montecristo/og.jpg">
+<meta property="og:url" content="https://ianchop.github.io/demos/montecristo/carta.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Alegreya+Sans:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script>
   // modo noche guardado (en el salón hay poca luz): se aplica antes de pintar
   try { if (localStorage.getItem('mc-carta-modo') === 'noche') document.documentElement.classList.add('noche'); } catch(e){}
@@ -16,20 +23,20 @@
 <style>
   :root{
     --carbon:#1d1714; --mantel:#f1e3b8; --mostaza:#d9a93a; --baldosa:#b4532a;
-    --bg:#faf6ec; --bg-2:#f2ead8; --ink:#1d1714; --muted:#7b6f63; --line:#e3d9c6;
+    --bg:#faf6ec; --bg-2:#f2ead8; --ink:#1d1714; --muted:#594b40; --line:#e3d9c6;
     --accent:#1d1714; --accent-ink:#faf6ec;
-    --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --script:"Pinyon Script",cursive;
+    --serif:"Instrument Serif",Georgia,serif; --sans:"Alegreya Sans",system-ui,sans-serif; --script:"Pinyon Script",cursive;
     --suave:cubic-bezier(.22,1,.36,1); --pad:clamp(18px,4vw,32px);
   }
-  html.noche{ --bg:#1d1714; --bg-2:#2a211b; --ink:#f1e3b8; --muted:#b39c7d; --line:rgba(241,227,184,.14); --accent:#f1e3b8; --accent-ink:#1d1714; }
+  html.noche{ --bg:#1d1714; --bg-2:#2a211b; --ink:#f1e3b8; --muted:#cdb893; --line:rgba(241,227,184,.14); --accent:#f1e3b8; --accent-ink:#1d1714; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ background:var(--bg); -webkit-text-size-adjust:100%; }
-  body{ background:var(--bg); color:var(--ink); font:400 15px/1.5 var(--sans); -webkit-font-smoothing:antialiased; transition:background .4s,color .4s; }
+  body{ background:var(--bg); color:var(--ink); font:400 17px/1.5 var(--sans); -webkit-font-smoothing:antialiased; transition:background .4s,color .4s; }
   a{ color:inherit; text-decoration:none; }
   button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
   img{ display:block; max-width:100%; }
   :focus-visible{ outline:2px solid var(--mostaza); outline-offset:3px; }
-  .eyebrow{ font:500 11px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .eyebrow{ font:500 16px/1.25 var(--sans); color:var(--muted); }
   .envase{ max-width:760px; margin:0 auto; padding:0 var(--pad); }
 
   /* ---------- Cabecera ---------- */
@@ -37,14 +44,13 @@
   .cabeza img.fondo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; transform:scale(1.05); }
   .cabeza::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(29,23,20,.55),rgba(29,23,20,.35) 45%,rgba(29,23,20,.92)); }
   .cabeza .envase{ position:relative; z-index:1; padding-top:18px; padding-bottom:30px; }
-  .barra-sup{ display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:13px; }
+  .barra-sup{ display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:16px; }
   .barra-sup a:hover{ opacity:.7; }
-  .modo{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid rgba(241,227,184,.35); border-radius:999px; font-size:12px; }
+  .modo{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid rgba(241,227,184,.35); border-radius:10px; font-size:15px; }
   .modo svg{ width:15px; height:15px; }
   .nombre{ font:400 40px/.9 var(--script); margin-top:clamp(44px,9vw,80px); }
   .cabeza h1{ font:400 clamp(76px,21vw,168px)/.86 var(--serif); letter-spacing:-.02em; }
-  .cabeza h1 em{ font-style:italic; }
-  .cabeza .bajada{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-top:18px; font-size:13px; color:rgba(241,227,184,.85); }
+  .cabeza .bajada{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-top:18px; font-size:16px; color:rgba(241,227,184,.85); }
   .vivo{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
   .vivo i{ width:7px; height:7px; border-radius:50%; background:#a8a29a; }
   .vivo.abierto i{ background:#5fcf6a; animation:late 2s infinite; }
@@ -57,19 +63,18 @@
   .lupa svg{ width:17px; height:17px; }
   .secs{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; scroll-behavior:smooth; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); padding-right:30px; }
   .secs::-webkit-scrollbar{ display:none; }
-  .sec-chip{ flex:none; padding:10px 14px; border-radius:999px; font:500 13px/1 var(--sans); color:var(--muted); transition:background .3s,color .3s; }
+  .sec-chip{ flex:none; padding:10px 14px; border-radius:10px; font:500 16px/1 var(--sans); color:var(--muted); transition:background .3s,color .3s; }
   .sec-chip.activa{ background:var(--accent); color:var(--accent-ink); }
   .buscador{ display:none; flex:1; align-items:center; gap:8px; }
   .buscando .buscador{ display:flex; }
   .buscando .secs,.buscando .mozo-btn{ display:none; }
   .buscador input{ flex:1; min-width:0; height:40px; border:0; border-bottom:1px solid var(--ink); background:transparent; color:var(--ink); font:400 22px/1 var(--serif); outline:none; }
   .buscador input::placeholder{ color:var(--muted); }
-  .buscador button{ font-size:13px; color:var(--muted); padding:8px; }
+  .buscador button{ font-size:16px; color:var(--muted); padding:8px; }
 
   /* ---------- Los más pedidos ---------- */
   .top{ padding:30px 0 8px; }
   .top h2{ font:400 30px/1 var(--serif); margin:8px 0 16px; }
-  .top h2 em{ font-style:italic; }
   .carrusel{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 var(--pad) 6px; margin:0 calc(-1 * var(--pad)); }
   .carrusel::-webkit-scrollbar{ display:none; }
   .tarj{ flex:none; position:relative; width:min(58vw,220px); aspect-ratio:3/4; border-radius:18px; overflow:hidden; scroll-snap-align:start; text-align:left; color:#fff; background:var(--bg-2); }
@@ -77,43 +82,43 @@
   .tarj:hover img{ transform:scale(1.05); }
   .tarj::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72)); }
   .tarj span{ position:absolute; z-index:1; left:14px; right:14px; bottom:12px; font:400 22px/1.05 var(--serif); }
-  .tarj small{ display:block; font:500 10px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; opacity:.8; margin-bottom:6px; }
+  .tarj small{ display:block; font:500 14px/1 var(--sans); opacity:.8; margin-bottom:6px; }
 
   /* ---------- Secciones y platos ---------- */
   .seccion{ padding-top:36px; scroll-margin-top:70px; }
   .seccion h2{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; font:400 44px/1 var(--serif); letter-spacing:-.01em; padding-bottom:10px; border-bottom:1px solid var(--ink); }
-  .seccion h2 small{ font:500 11px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .seccion h2 small{ font:500 15px/1 var(--sans); color:var(--muted); }
   .seccion[hidden],.plato[hidden]{ display:none; }
   .plato{ width:100%; display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:16px 0; border-bottom:1px solid var(--line); text-align:left; transition:background .25s; }
   .plato:hover{ background:linear-gradient(90deg,transparent,var(--bg-2) 20%,var(--bg-2) 80%,transparent); }
   .plato .n{ display:block; font:400 23px/1.15 var(--serif); }
-  .plato .d{ display:block; color:var(--muted); font-size:14px; margin-top:3px; }
-  .plato .pr{ display:block; margin-top:6px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .plato .d{ display:block; color:var(--muted); font-size:17px; margin-top:3px; }
+  .plato .pr{ display:block; margin-top:6px; font-weight:700; font-variant-numeric:lining-nums tabular-nums; }
   .plato .mini{ width:76px; height:76px; border-radius:50%; background:var(--bg-2); position:relative; }
   .plato .mini img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
-  .plato .cuenta{ position:absolute; top:0; right:0; min-width:24px; height:24px; padding:0 6px; border-radius:999px; background:var(--mostaza); color:#1d1714; font:600 12px/24px var(--sans); text-align:center; }
+  .plato .cuenta{ position:absolute; top:0; right:0; min-width:24px; height:24px; padding:0 6px; border-radius:10px; background:var(--mostaza); color:#1d1714; font:700 15px/24px var(--sans); text-align:center; }
   .plato .sin-foto{ width:40px; height:40px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; position:relative; }
   .plato .sin-foto svg{ width:16px; height:16px; }
   .plato .sin-foto .cuenta{ top:-8px; right:-8px; }
-  .nada{ padding:40px 0; color:var(--muted); font:italic 400 24px/1.3 var(--serif); }
+  .nada{ padding:40px 0; color:var(--muted); font:400 24px/1.3 var(--serif); }
   .nada[hidden]{ display:none; }
 
   /* ---------- Pie ---------- */
   .pie{ margin-top:56px; padding:44px 0 130px; background:var(--carbon); color:var(--mantel); }
   html.noche .pie{ border-top:1px solid var(--line); background:#15100d; }
-  .pie .eyebrow{ color:#b39c7d; }
+  .pie .eyebrow{ color:#cdb893; }
   .pie-grilla{ display:grid; grid-template-columns:1fr 1fr; gap:28px var(--pad); }
   .pie p.g{ font:400 22px/1.2 var(--serif); margin-top:8px; }
-  .pie a.flecha::after{ content:" →"; }
+  .pie a.flecha{ text-decoration:underline; text-underline-offset:4px; }
   .pie a{ text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
-  .pie .base{ margin-top:36px; padding-top:16px; border-top:1px solid rgba(241,227,184,.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:#b39c7d; }
+  .pie .base{ margin-top:36px; padding-top:16px; border-top:1px solid rgba(241,227,184,.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:15px; color:#cdb893; }
 
   /* ---------- Barra "Mi pedido" ---------- */
-  .mi-pedido{ position:fixed; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%,140%); width:min(calc(100% - 2 * var(--pad)),520px); display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px 14px 20px; border-radius:999px; background:var(--carbon); color:var(--mantel); box-shadow:0 12px 36px rgba(0,0,0,.3); transition:transform .5s var(--suave); }
+  .mi-pedido{ position:fixed; left:50%; bottom:max(16px,env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%,140%); width:min(calc(100% - 2 * var(--pad)),520px); display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 14px 14px 20px; border-radius:10px; background:var(--carbon); color:var(--mantel); box-shadow:0 12px 36px rgba(0,0,0,.3); transition:transform .5s var(--suave); }
   html.noche .mi-pedido{ background:var(--mantel); color:var(--carbon); }
   .mi-pedido.ve{ transform:translate(-50%,0); }
   .mi-pedido b{ font:400 22px/1 var(--serif); }
-  .mi-pedido span.ver{ padding:9px 14px; border-radius:999px; background:var(--mostaza); color:#1d1714; font-weight:600; font-size:13px; }
+  .mi-pedido span.ver{ padding:9px 14px; border-radius:10px; background:var(--mostaza); color:#1d1714; font-weight:700; font-size:16px; }
   .mi-pedido.salto{ animation:salto .45s var(--suave); }
   @keyframes salto{ 40%{ transform:translate(-50%,-8px) scale(1.03); } }
 
@@ -130,52 +135,99 @@
   .cerrar{ position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; border-radius:50%; background:rgba(29,23,20,.65); color:#fff; font-size:22px; line-height:1; }
   .hoja-cuerpo h3{ font:400 38px/1 var(--serif); margin:8px 0 8px; }
   .hoja-cuerpo p.d{ color:var(--muted); }
-  .hoja-cuerpo .pr{ margin-top:10px; font-weight:600; }
+  .hoja-cuerpo .pr{ margin-top:10px; font-weight:700; }
   .acciones{ display:flex; align-items:center; gap:14px; margin-top:22px; }
-  .contador{ display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:999px; padding:4px; }
+  .contador{ display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:10px; padding:4px; }
   .contador button{ width:38px; height:38px; border-radius:50%; font-size:20px; }
   .contador button:hover{ background:var(--bg-2); }
   .contador output{ min-width:28px; text-align:center; font:400 24px/1 var(--serif); }
-  .btn{ flex:1; display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:16px 20px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:14px; text-align:center; }
+  .btn{ flex:1; display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:16px 20px; border-radius:10px; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:17px; text-align:center; }
   .btn svg{ width:18px; height:18px; fill:currentColor; }
   .btn.borde{ background:transparent; color:var(--ink); border:1px solid var(--ink); }
   .lista-pedido li{ display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
   .lista-pedido .n{ font:400 21px/1.15 var(--serif); }
   .lista-pedido .contador{ padding:2px; }
   .lista-pedido .contador button{ width:32px; height:32px; font-size:17px; }
-  .nota-mozo{ margin:18px 0 4px; padding:14px 16px; border-radius:14px; background:var(--bg-2); font-size:14px; }
+  .nota-mozo{ margin:18px 0 4px; padding:14px 16px; border-radius:14px; background:var(--bg-2); font-size:17px; }
   .botones{ display:grid; gap:10px; margin-top:16px; }
-  .tipo{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; margin:6px 0 18px; border-radius:999px; background:var(--bg-2); }
-  .tipo button{ padding:11px 10px; border-radius:999px; font-weight:500; font-size:13px; color:var(--muted); transition:background .3s,color .3s; }
+  .tipo{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; margin:6px 0 18px; border-radius:10px; background:var(--bg-2); }
+  .tipo button{ padding:11px 10px; border-radius:10px; font-weight:500; font-size:16px; color:var(--muted); transition:background .3s,color .3s; }
   .tipo button[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); }
   .campo{ display:grid; gap:6px; margin-top:14px; }
-  .campo span{ font:500 11px/1.2 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .campo span{ font:500 15px/1.2 var(--sans); color:var(--muted); }
   .campo input,.campo textarea{ width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:transparent; color:var(--ink); font:400 16px/1.35 var(--sans); outline:none; resize:vertical; }
   .campo input:focus,.campo textarea:focus{ border-color:var(--ink); }
   .campo input.mesa-num{ width:7.5em; font:400 30px/1 var(--serif); padding:8px 14px; }
   .campo.falta input{ border-color:var(--baldosa); animation:tiembla .35s; }
-  .campo .error{ color:var(--baldosa); font-size:13px; }
+  .campo .error{ color:var(--baldosa); font-size:16px; }
   .campo .error[hidden]{ display:none; }
   @keyframes tiembla{ 25%{ transform:translateX(-5px); } 75%{ transform:translateX(5px); } }
   .solo[hidden]{ display:none; }
-  .enviado{ margin-top:16px; padding:14px 16px; border-radius:14px; border:1px dashed var(--ink); font-size:14px; }
+  .enviado{ margin-top:16px; padding:14px 16px; border-radius:14px; border:1px dashed var(--ink); font-size:17px; }
   .enviado[hidden]{ display:none; }
-  .enviado button{ margin-top:8px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-  .mesa-pill{ display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; background:var(--mostaza); color:#1d1714; font-weight:600; font-size:12px; white-space:nowrap; }
+  .enviado button{ margin-top:8px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .mesa-pill{ display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:10px; background:var(--mostaza); color:#1d1714; font-weight:700; font-size:15px; white-space:nowrap; }
   .mesa-pill[hidden]{ display:none; }
-  .mozo-btn{ flex:none; height:40px; display:inline-flex; align-items:center; gap:7px; padding:0 14px 0 12px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:13px; }
+  .mozo-btn[hidden]{ display:none !important; }
+  .mozo-btn{ flex:none; height:40px; display:inline-flex; align-items:center; gap:7px; padding:0 14px 0 12px; border-radius:10px; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:16px; }
   .mozo-btn svg,.mozo-op svg{ width:17px; height:17px; }
   .mozo-ops{ display:grid; gap:10px; margin-top:18px; }
   .mozo-op{ display:flex; align-items:center; gap:14px; width:100%; padding:16px 18px; border:1px solid var(--line); border-radius:16px; text-align:left; transition:border-color .2s,background .2s; }
   .mozo-op:hover{ border-color:var(--ink); background:var(--bg-2); }
   .mozo-op b{ display:block; font:400 22px/1.1 var(--serif); }
-  .mozo-op small{ color:var(--muted); font-size:13px; }
-  .vaciar{ margin-top:12px; font-size:13px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  .mozo-op small{ color:var(--muted); font-size:16px; }
+  .vaciar{ display:block; margin-top:12px; font-size:16px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+
+  /* ---------- En el salón: el pedido le llega al mozo y la mesa ve si ya pidió ---------- */
+  .campo[hidden]{ display:none; }
+  .estado-mesa{ margin:0 0 8px; font-weight:700; font-size:17px; }
+  .estado-mesa.falta{ color:var(--baldosa); } .estado-mesa.ok{ color:#2f7a3d; }
+  html.noche .estado-mesa.falta{ color:#ec8a5f; } html.noche .estado-mesa.ok{ color:#8fcf95; }
+  .estado-mesa[hidden]{ display:none; }
+  .ok-envio{ display:flex; gap:14px; align-items:flex-start; margin:6px 0 10px; padding:16px; border-radius:14px; background:#e1eed7; color:#1d3a22; animation:aparece-ok .5s var(--suave); }
+  html.noche .ok-envio{ background:#21321f; color:#d3ebcd; }
+  .ok-envio[hidden]{ display:none; }
+  .ok-envio b{ display:block; font:400 25px/1.12 var(--serif); }
+  .ok-envio .t{ display:block; margin-top:4px; font-size:16px; }
+  .ok-tilde{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:#2f7a3d; color:#fff; }
+  .ok-tilde svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:24; stroke-dashoffset:24; animation:trazo .5s .15s var(--suave) forwards; }
+  @keyframes trazo{ to{ stroke-dashoffset:0; } }
+  @keyframes aparece-ok{ from{ opacity:0; transform:scale(.96); } }
+  #pd-armar[hidden],.hechos[hidden]{ display:none; }
+  .hechos{ margin-top:18px; }
+  .hechos h4{ font:400 26px/1.1 var(--serif); padding-bottom:8px; border-bottom:1px solid var(--ink); }
+  .hechos > ol{ list-style:none; }
+  .hecho{ padding:14px 0; border-bottom:1px solid var(--line); }
+  .hecho .h-cab{ display:flex; justify-content:space-between; gap:12px; font-weight:700; }
+  .hecho .h-cab span{ font-weight:400; color:var(--muted); }
+  .hecho .h-items{ margin-top:3px; color:var(--muted); }
+  .pasos{ list-style:none; display:grid; grid-template-columns:repeat(3,1fr); margin-top:12px; }
+  .pasos li{ position:relative; padding:24px 8px 0 0; font-size:15px; line-height:1.2; color:var(--muted); }
+  .pasos li::before{ content:""; position:absolute; z-index:1; left:0; top:3px; width:16px; height:16px; border-radius:50%; background:var(--bg); box-shadow:inset 0 0 0 2px var(--line); }
+  .pasos li::after{ content:""; position:absolute; left:16px; right:0; top:10px; height:2px; background:var(--line); }
+  .pasos li:last-child::after{ display:none; }
+  .pasos li.si{ color:var(--ink); font-weight:700; }
+  .pasos li.si::before{ background:#2f7a3d; box-shadow:none; }
+  .pasos li.si:has(+ .si)::after{ background:#2f7a3d; }
+  .pasos li.ahora{ color:var(--ink); }
+  .pasos li.ahora::before{ box-shadow:inset 0 0 0 2px var(--mostaza); animation:late-m 1.6s infinite; }
+  @keyframes late-m{ 0%{ box-shadow:inset 0 0 0 2px var(--mostaza),0 0 0 0 rgba(217,169,58,.6); } 70%,100%{ box-shadow:inset 0 0 0 2px var(--mostaza),0 0 0 7px rgba(217,169,58,0); } }
+  .mi-pedido > span:first-child{ min-width:0; text-align:left; }
+  .mi-pedido span.ver{ flex:none; white-space:nowrap; font-family:var(--sans); }
+  .mi-pedido .eti::before{ content:none; }
+  .mi-pedido.falta .eti::before{ content:""; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:50%; background:var(--mostaza); vertical-align:1px; animation:punto 1.6s infinite; }
+  @keyframes punto{ 0%{ box-shadow:0 0 0 0 rgba(217,169,58,.7); } 70%,100%{ box-shadow:0 0 0 7px rgba(217,169,58,0); } }
+  .mi-pedido.ok .eti::before,.mi-pedido.llamado .eti::before{ content:"✓"; margin-right:6px; color:#8fcf95; font-weight:700; }
+  html.noche .mi-pedido.ok .eti::before,html.noche .mi-pedido.llamado .eti::before{ color:#2f7a3d; }
+  .mi-pedido.nada span.ver,.mi-pedido.llamado span.ver,.mi-pedido.ok span.ver{ background:transparent; color:inherit; box-shadow:inset 0 0 0 1px currentColor; font-weight:500; }
+  .pie .base a{ text-decoration:underline; }
 
   @media (min-width:900px){
     .tarj{ width:210px; }
   }
-  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:0s !important; scroll-behavior:auto !important; } }
+  /* números parejos: en esta letra, si no, suben y bajan */
+  *{ font-variant-numeric:lining-nums !important; } .tira *,.horas *,output{ font-variant-numeric:lining-nums tabular-nums !important; }
 </style>
 </head>
 <body>
@@ -188,13 +240,13 @@
   <img class="fondo" src="fotos/salon-2.jpg" alt="">
   <div class="envase">
     <div class="barra-sup">
-      <a href="index.html">← Montecristo</a>
+      <a href="index.html">Volver al inicio</a>
       <button class="modo" id="modo" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><span>Modo noche</span>
       </button>
     </div>
     <p class="nombre">Montecristo</p>
-    <h1>La <em>carta</em></h1>
+    <h1>La carta</h1>
     <div class="bajada"><span>Tocá un plato para verlo y anotalo en tu pedido.</span><span style="display:grid;justify-items:end;gap:8px"><span class="mesa-pill" id="mesa-pill" hidden></span><span class="vivo" id="estado"><i></i><span>Horario</span></span></span></div>
   </div>
 </header>
@@ -210,8 +262,7 @@
 
 <main class="envase">
   <section class="top" id="top">
-    <p class="eyebrow">Los más pedidos</p>
-    <h2>Para no <em>dudar</em></h2>
+    <h2>Los más pedidos</h2>
     <div class="carrusel" id="carrusel"></div>
   </section>
   <div id="secciones"></div>
@@ -227,11 +278,11 @@
       <div><p class="eyebrow">Seguinos</p><p class="g"><a href="https://www.instagram.com/montecristoresto/" target="_blank" rel="noopener">@montecristoresto</a></p></div>
     </div>
     <p style="margin-top:28px"><a class="flecha" href="index.html">Volver a la página de Montecristo</a></p>
-    <div class="base"><span>© 2026 Montecristo · Restaurante familiar</span><span>Página hecha por <a href="https://www.instagram.com/psocikian/" target="_blank" rel="noopener">Ian</a></span></div>
+    <div class="base"><span>© 2026 Montecristo, restaurante familiar</span><span><a href="mozos.html">Ingreso del personal</a></span><span>Página hecha por <a href="https://www.instagram.com/psocikian/" target="_blank" rel="noopener">Ian</a></span></div>
   </div>
 </footer>
 
-<button class="mi-pedido" id="barra-pedido" aria-haspopup="dialog"><span><span class="eyebrow" style="color:inherit;opacity:.7">Mi pedido</span><br><b id="barra-txt">0 platos</b></span><span class="ver">Ver</span></button>
+<button class="mi-pedido" id="barra-pedido" aria-haspopup="dialog" aria-live="polite"><span><span class="eyebrow eti" id="barra-eti" style="color:inherit;opacity:.8">Mi pedido</span><br><b id="barra-txt">0 platos</b></span><span class="ver" id="barra-ver">Ver</span></button>
 
 <dialog id="hoja-plato" aria-labelledby="hp-n">
   <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
@@ -251,57 +302,78 @@
 <dialog id="hoja-pedido" aria-labelledby="pd-t">
   <div class="hoja-cuerpo" style="position:relative">
     <button class="cerrar" data-cerrar aria-label="Cerrar" style="background:var(--bg-2);color:var(--ink)">×</button>
-    <p class="eyebrow">Montecristo</p>
     <h3 id="pd-t">Mi pedido</h3>
-    <ul class="lista-pedido" id="pd-lista"></ul>
-    <div class="tipo" role="group" aria-label="Dónde vas a comer" style="margin-top:18px">
-      <button type="button" data-tipo="mesa" aria-pressed="true">Estoy en el salón</button>
-      <button type="button" data-tipo="llevar" aria-pressed="false">Para llevar o delivery</button>
+    <p class="estado-mesa" id="pd-estado" hidden></p>
+    <div class="ok-envio" id="pd-ok" hidden><span class="ok-tilde" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div role="status"><b id="pd-ok-t"></b><span class="t" id="pd-ok-s"></span></div></div>
+    <div id="pd-armar">
+      <ul class="lista-pedido" id="pd-lista"></ul>
+      <div class="tipo" role="group" aria-label="Dónde vas a comer" style="margin-top:18px">
+        <button type="button" data-tipo="mesa" aria-pressed="true">Estoy en el salón</button>
+        <button type="button" data-tipo="llevar" aria-pressed="false">Para llevar o delivery</button>
+      </div>
+      <div class="solo" data-solo="mesa">
+        <label class="campo" id="pd-mesa-campo"><span>Número de mesa</span><input class="mesa-num" id="pd-mesa" type="number" inputmode="numeric" min="1" max="99" placeholder="—"><em class="error" hidden>Poné el número de tu mesa (está en el QR o en la mesa).</em></label>
+        <p class="nota-mozo">Tocá <b>Mandar el pedido</b> y le llega directo al mozo. En esta pantalla vas a ver cuando lo vea.</p>
+      </div>
+      <div class="solo" data-solo="llevar" hidden>
+        <label class="campo"><span>A nombre de</span><input id="pd-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></label>
+        <label class="campo"><span>Dirección (si es delivery)</span><input id="pd-dir" type="text" autocomplete="street-address" placeholder="Calle y número, o “retiro en el local”"></label>
+      </div>
+      <div class="botones">
+        <button class="btn solo" data-solo="mesa" id="pd-mandar" type="button">Mandar el pedido al mozo</button>
+        <a class="btn solo" data-solo="llevar" hidden id="pd-enviar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Pedir por WhatsApp</span></a>
+        <button class="btn borde" data-cerrar>Seguir mirando la carta</button>
+      </div>
+      <button class="vaciar solo" data-solo="mesa" id="pd-prefiero" type="button">Prefiero que venga el mozo a tomarlo</button>
+      <div class="enviado" id="pd-enviado" hidden><b>Se abrió WhatsApp con tu pedido.</b> Tocá <b>Enviar</b> y le llega al local. <br><button id="pd-listo">Ya lo mandé: vaciar la lista</button></div>
+      <button class="vaciar" id="pd-vaciar">Borrar la lista</button>
     </div>
-    <p class="solo nota-mozo" data-solo="mesa"><b>¿Estás en el salón?</b> Mostrale esta lista al mozo cuando venga a la mesa.</p>
-    <div class="solo" data-solo="llevar" hidden>
-      <label class="campo"><span>A nombre de</span><input id="pd-nombre" type="text" autocomplete="name" placeholder="Tu nombre"></label>
-      <label class="campo"><span>Dirección (si es delivery)</span><input id="pd-dir" type="text" autocomplete="street-address" placeholder="Calle y número, o “retiro en el local”"></label>
+    <div class="hechos" id="pd-hechos" hidden>
+      <h4>Lo que ya pidió la mesa</h4>
+      <ol id="pd-hechos-lista"></ol>
+      <p class="nota-mozo" id="pd-sumar">¿Te olvidaste de algo? Anotalo en la carta y mandalo igual: le llega como un pedido aparte.</p>
+      <div class="botones" id="pd-volver"><button class="btn borde" data-cerrar>Volver a la carta</button></div>
     </div>
-    <div class="botones">
-      <a class="btn solo" data-solo="llevar" hidden id="pd-enviar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Pedir por WhatsApp</span></a>
-      <button class="btn borde" data-cerrar>Seguir mirando la carta</button>
-    </div>
-    <div class="enviado" id="pd-enviado" hidden><b>Se abrió WhatsApp con tu pedido.</b> Tocá <b>Enviar</b> y le llega al local. <br><button id="pd-listo">Ya lo mandé: vaciar la lista</button></div>
-    <button class="vaciar" id="pd-vaciar">Borrar la lista</button>
   </div>
 </dialog>
 
 <dialog id="hoja-mozo" aria-labelledby="mz-t">
   <div class="hoja-cuerpo" style="position:relative">
     <button class="cerrar" data-cerrar aria-label="Cerrar" style="background:var(--bg-2);color:var(--ink)">×</button>
-    <p class="eyebrow">Montecristo</p>
     <h3 id="mz-t">Llamar al mozo</h3>
     <label class="campo" id="mz-mesa-campo"><span>Número de mesa</span><input class="mesa-num" id="mz-mesa" type="number" inputmode="numeric" min="1" max="99" placeholder="—"><em class="error" hidden>Poné el número de tu mesa (está en el QR o en la mesa).</em></label>
     <div class="mozo-ops">
-      <button class="mozo-op" data-pide="Que se acerque el mozo a la mesa, por favor."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 9.5V4a1.5 1.5 0 0 1 3 0v6M13 9.5V5a1.5 1.5 0 0 1 3 0v6M16 10a1.5 1.5 0 0 1 3 0v3a8 8 0 0 1-8 8h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg><span><b>Que se acerque</b><small>Para pedir o consultar algo</small></span></button>
-      <button class="mozo-op" data-pide="¿Nos traen la cuenta, por favor?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2ZM9 8h6M9 12h6M9 16h3"/></svg><span><b>La cuenta</b><small>Cuando terminen de comer</small></span></button>
-      <button class="mozo-op" data-pide="¿Nos traen más pan y agua, por favor?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l-1 18H9ZM8.5 9h7"/></svg><span><b>Pan y agua</b><small>Para reponer en la mesa</small></span></button>
+      <button class="mozo-op" data-que="acercarse" data-pide="Que se acerque el mozo a la mesa, por favor."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 9.5V4a1.5 1.5 0 0 1 3 0v6M13 9.5V5a1.5 1.5 0 0 1 3 0v6M16 10a1.5 1.5 0 0 1 3 0v3a8 8 0 0 1-8 8h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg><span><b>Que se acerque</b><small>Para pedir o consultar algo</small></span></button>
+      <button class="mozo-op" data-que="cuenta" data-pide="¿Nos traen la cuenta, por favor?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2ZM9 8h6M9 12h6M9 16h3"/></svg><span><b>La cuenta</b><small>Cuando terminen de comer</small></span></button>
+      <button class="mozo-op" data-que="pan" data-pide="¿Nos traen más pan y agua, por favor?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l-1 18H9ZM8.5 9h7"/></svg><span><b>Pan y agua</b><small>Para reponer en la mesa</small></span></button>
     </div>
-    <div class="enviado" id="mz-enviado" hidden><b>Se abrió WhatsApp.</b> Tocá <b>Enviar</b> y le llega al mozo.</div>
+    <div class="enviado" id="mz-enviado" role="status" hidden></div>
   </div>
 </dialog>
 
+<script src="horario.js"></script>
 <script src="carta.js"></script>
+<script src="salon.js"></script>
 <script>
 (function(){
   // ===== DATOS DEL NEGOCIO (los mismos que en index.html) =====
   var NEGOCIO = 'Montecristo', tel = '5492983551513';
   var telMozo = tel;   // WhatsApp que recibe los pedidos de las mesas y los llamados (puede ser el celu del salón o de la caja)
   // El QR de cada mesa lleva su número: carta.html?mesa=5
-  var M = function(h){ return Math.round(h * 60); }, T = function(a, b){ return [M(a), M(b)]; };
-  var HOR = [0,1,2,3,4,5,6].map(function(d){ return d === 1 ? [] : [T(11.5,15), T(20,24)]; });  // 0 = domingo; lunes cerrado
   // ===========================================
 
   var $ = function(s){ return document.querySelector(s); }, $$ = function(s, c){ return [].slice.call((c || document).querySelectorAll(s)); };
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var plata = function(v){ return v === '' || v == null ? '' : '$ ' + Number(v).toLocaleString('es-AR'); };
   var sinTilde = function(t){ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  var S = window.SALON, desde = 0, vaciado = 0;
+  try { desde = +sessionStorage.getItem('mc-desde') || 0; vaciado = +sessionStorage.getItem('mc-vaciado') || 0; } catch(e){}
+  // desde cuándo está este cliente: si el mozo dejó libre la mesa después, este celular no la vuelve a ocupar solo
+  function seguir(){ desde = Date.now(); try { sessionStorage.setItem('mc-desde', desde); } catch(e){} }
+  function cerrada(){ return !!(S && mesa && S.cerrada(mesa, desde)); }
+  if (!desde) seguir();
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function hhmm(t){ var d = new Date(t); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
   function wa(msg){ return 'https://wa.me/' + tel + '?text=' + encodeURIComponent('¡Hola ' + NEGOCIO + '! ' + msg); }
   $$('[data-wa]').forEach(function(a){ a.href = wa('Quería hacer un pedido para llevar: '); a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -375,13 +447,38 @@
   var pedido = {};
   try { pedido = JSON.parse(sessionStorage.getItem('mc-pedido')) || {}; } catch(e){}
   var barra = $('#barra-pedido');
-  function guardar(){ try { sessionStorage.setItem('mc-pedido', JSON.stringify(pedido)); } catch(e){} }
+  // en el salón, lo que se anota también lo ve el mozo (así sabe que están eligiendo)
+  function guardar(){ try { sessionStorage.setItem('mc-pedido', JSON.stringify(pedido)); } catch(e){} if (S && mesa) seguir(); if (enSalon()) S.anotar(mesa, items()); }
   function total(){ return Object.keys(pedido).reduce(function(a, k){ return a + pedido[k]; }, 0); }
+  function items(){ return Object.keys(pedido).map(function(i){ return { i:+i, n:window.CARTA[i].n, c:pedido[i] }; }); }
+  function enSalon(){ return !!(S && mesa && tipo === 'mesa'); }
+  function laMesa(){ return S && mesa ? S.leer().mesas[String(+mesa)] || null : null; }
+  // el último llamado al mozo, mientras siga pendiente o hasta 5 minutos después de que lo atendieron
+  function llamadoReciente(m){
+    if (!m) return null;
+    return m.llamados.filter(function(l){
+      if (l.que === 'pedir' && (m.aMano > l.hora || m.pedidos.some(function(p){ return p.hora > l.hora; }))) return false;   // ya le tomaron el pedido
+      return !l.atendido || Date.now() - l.atendido < 5 * 60000;
+    }).pop() || null;
+  }
+  function comoVa(m){
+    var p = m.pedidos[m.pedidos.length - 1];
+    if (!p || m.aMano > p.hora) return 'Le pediste al mozo';
+    return p.estado === 'nuevo' ? 'Esperando que lo vea el mozo' : p.estado === 'visto' ? (p.por === 'web' ? 'El mozo ya lo vio' : 'Lo tomó el mozo') : 'Ya está en la mesa';
+  }
+  // la barra de abajo dice siempre, con palabras simples, si la mesa ya pidió o no
   function pintar(saltar){
-    var n = total();
-    $('#barra-txt').textContent = n + (n === 1 ? ' plato' : ' platos');
-    barra.classList.toggle('ve', n > 0);
-    if (saltar && n && !quieto){ barra.classList.remove('salto'); void barra.offsetWidth; barra.classList.add('salto'); }
+    var n = total(), sal = enSalon(), m = sal ? laMesa() : null, hechos = m && (m.pedidos.length || m.aMano), llam = llamadoReciente(m), pide = llam && llam.que === 'pedir';
+    // si pidieron que venga el mozo a tomarles el pedido, no se les dice que les falta mandarlo
+    var est = !sal ? (n ? 'lista' : '') : n && !pide ? 'falta' : llam ? 'llamado' : hechos ? 'ok' : 'nada';
+    var eti = 'Mi pedido', txt = n + (n === 1 ? ' plato' : ' platos'), ver = 'Ver';
+    if (est === 'falta'){ eti = 'Todavía no lo mandaste'; txt += n === 1 ? ' anotado' : ' anotados'; ver = 'Mandar'; }
+    else if (est === 'llamado'){ eti = 'Mesa ' + mesa; txt = llam.atendido ? 'El mozo ya viene' : 'Ya le avisamos al mozo'; }
+    else if (est === 'ok'){ var ult = m.pedidos[m.pedidos.length - 1]; eti = ult && ult.por === 'web' && !(m.aMano > ult.hora) ? 'Pedido enviado' : 'Ya pidieron'; txt = comoVa(m); }
+    else if (est === 'nada'){ eti = 'Mesa ' + mesa; txt = 'Todavía no pidieron'; ver = 'Llamar al mozo'; }
+    barra.className = 'mi-pedido' + (est ? ' ve ' + est : '');
+    $('#barra-eti').textContent = eti; $('#barra-txt').textContent = txt; $('#barra-ver').textContent = ver;
+    if (saltar && n && !quieto){ void barra.offsetWidth; barra.classList.add('salto'); }
     $$('[data-i]').forEach(function(b){ var c = b.querySelector('.cuenta'); if (!c) return; var q = pedido[b.dataset.i] || 0; c.hidden = !q; c.textContent = q; });
   }
   pintar();
@@ -414,10 +511,10 @@
     mesa = String(v || '').replace(/\D/g, '').slice(0, 2);
     try { sessionStorage.setItem('mc-mesa', mesa); } catch(e){}
     $('#mesa-pill').hidden = !mesa; $('#mesa-pill').textContent = 'Mesa ' + mesa;
-    $('#mz-mesa').value = mesa;
+    $('#mz-mesa').value = mesa; $('#pd-mesa').value = mesa;
   }
   ponerMesa(mesa);
-  ['#mz-mesa'].forEach(function(s){
+  ['#mz-mesa', '#pd-mesa'].forEach(function(s){
     $(s).addEventListener('input', function(){ ponerMesa(this.value); this.closest('.campo').classList.remove('falta'); this.closest('.campo').querySelector('.error').hidden = true; armarEnvio(); });
   });
   function pedirMesa(campo){
@@ -448,13 +545,51 @@
       ul.appendChild(li);
     });
     armarEnvio();
+    $('#pd-armar').hidden = !total();
+    $('#pd-mesa-campo').hidden = !!mesa;
+    pintarHechos();
   }
+  // lo que la mesa ya pidió, con los pasos: enviado → lo vio el mozo → en la mesa
+  function pintarHechos(){
+    var m = enSalon() ? laMesa() : null, n = total(), hay = !!(m && (m.pedidos.length || m.aMano)), es = $('#pd-estado'), ol = $('#pd-hechos-lista');
+    var llam = llamadoReciente(m), pide = llam && llam.que === 'pedir', web = hay && m.pedidos.some(function(p){ return p.por === 'web'; });
+    $('#pd-hechos').hidden = !hay; $('#pd-sumar').hidden = $('#pd-volver').hidden = !!n;
+    es.hidden = !(tipo === 'mesa' && mesa && S);
+    es.className = 'estado-mesa ' + (n && !pide ? 'falta' : hay || pide ? 'ok' : '');
+    es.textContent = 'Mesa ' + mesa + ': ' + (n && !pide ? 'todavía no lo mandaste' : pide ? (llam.atendido ? 'el mozo ya viene a tomarte el pedido' : 'ya le avisamos al mozo, viene a tomarte el pedido') : hay ? (web ? 'pedido enviado' : 'ya pidieron') : 'todavía no pidieron');
+    ol.innerHTML = '';
+    if (!hay) return;
+    m.pedidos.slice().reverse().forEach(function(p){
+      var li = el('li', 'hecho'), cab = el('p', 'h-cab'), cant = p.items.reduce(function(a, x){ return a + x.c; }, 0);
+      cab.appendChild(el('b', '', 'Pedido de las ' + hhmm(p.hora))); cab.appendChild(el('span', '', cant + (cant === 1 ? ' plato' : ' platos')));
+      li.appendChild(cab); li.appendChild(el('p', 'h-items', p.items.map(function(x){ return x.c + ' ' + x.n; }).join(', ')));
+      var pasos = el('ol', 'pasos'), hecho = { nuevo:1, visto:2, entregado:3 }[p.estado] || 1;
+      (p.por === 'web' ? ['Enviado', 'El mozo lo vio', 'En la mesa'] : ['Anotado', 'Lo confirmó el mozo', 'En la mesa']).forEach(function(t, k){ pasos.appendChild(el('li', k < hecho ? 'si' : k === hecho ? 'ahora' : '', t)); });
+      li.appendChild(pasos); ol.appendChild(li);
+    });
+    if (m.aMano){ var li = el('li', 'hecho'); li.appendChild(el('p', 'h-cab', 'Le pediste al mozo en la mesa')); li.appendChild(el('p', 'h-items', 'A las ' + hhmm(m.aMano) + '.')); ol.appendChild(li); }
+  }
+  function okEnvio(t, sub){ $('#pd-ok-t').textContent = t; $('#pd-ok-s').textContent = sub; var o = $('#pd-ok'); o.hidden = true; void o.offsetWidth; o.hidden = false; }
+  // mandar el pedido al mozo (o pedir que venga a tomarlo)
+  $('#pd-mandar').addEventListener('click', function(){
+    if (!pedirMesa('#pd-mesa-campo') || !total()) return;
+    seguir(); S.pedir(mesa, items());
+    pedido = {}; try { sessionStorage.setItem('mc-pedido', '{}'); } catch(e){}
+    okEnvio('¡Listo! Tu pedido le llegó al mozo.', 'No hace falta llamarlo. Acá abajo vas a ver cuando lo vea.');
+    pintar(); armarPedido(); pd.scrollTop = 0;
+  });
+  $('#pd-prefiero').addEventListener('click', function(){
+    if (!pedirMesa('#pd-mesa-campo')) return;
+    seguir(); S.llamar(mesa, 'pedir');
+    okEnvio('Listo, ya le avisamos al mozo.', 'Viene a la mesa a tomarte el pedido. Tu lista queda guardada acá.');
+    pintar(); armarPedido(); pd.scrollTop = 0;
+  });
   $$('.tipo button', pd).forEach(function(b){
     b.addEventListener('click', function(){
       tipo = b.dataset.tipo;
       $$('.tipo button', pd).forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
       $$('.solo', pd).forEach(function(x){ x.hidden = x.dataset.solo !== tipo; });
-      $('#pd-enviado').hidden = true; armarEnvio();
+      $('#pd-enviado').hidden = true; $('#pd-ok').hidden = true; armarEnvio(); pintar(); armarPedido();
     });
   });
   ['#pd-nombre', '#pd-dir'].forEach(function(s){ $(s).addEventListener('input', armarEnvio); });
@@ -465,19 +600,33 @@
   $('#pd-lista').addEventListener('click', function(e){
     var b = e.target.closest('[data-d]'); if (!b) return; var i = b.closest('li').dataset.i;
     pedido[i] = (pedido[i] || 0) + +b.dataset.d; if (pedido[i] <= 0) delete pedido[i];
-    guardar(); pintar(); if (!total()) pd.close(); else armarPedido();
+    guardar(); pintar(); var m = laMesa(); if (!total() && !(m && (m.pedidos.length || m.aMano))) pd.close(); else armarPedido();
   });
-  barra.addEventListener('click', function(){ $('#pd-enviado').hidden = true; armarPedido(); pd.showModal(); });
+  barra.addEventListener('click', function(){
+    if ((barra.classList.contains('nada') || barra.classList.contains('llamado')) && !total()) return abrirMozo();
+    $('#pd-enviado').hidden = true; $('#pd-ok').hidden = true; armarPedido(); pd.showModal();
+  });
   $('#pd-vaciar').addEventListener('click', function(){ pedido = {}; guardar(); pintar(); pd.close(); });
 
-  // ---------- Llamar al mozo ----------
+  // ---------- Llamar al mozo: en el salón le llega al panel de los mozos ----------
   var mz = $('#hoja-mozo');
-  $('#mozo-btn').addEventListener('click', function(){ $('#mz-enviado').hidden = true; mz.showModal(); if (!mesa) $('#mz-mesa').focus(); });
+  var PIDIO = { acercarse:'que se acerque', cuenta:'la cuenta', pan:'pan y agua', pedir:'que venga a tomarte el pedido' };
+  function abrirMozo(){ pintarMozo(); mz.showModal(); if (!mesa) $('#mz-mesa').focus(); }
+  function pintarMozo(){
+    var box = $('#mz-enviado'), l = S ? llamadoReciente(laMesa()) : null;
+    if (!S) return;
+    box.hidden = !l; box.innerHTML = '';
+    if (!l) return;
+    box.appendChild(el('b', '', l.atendido ? 'El mozo ya viene.' : 'Listo, ya le avisamos al mozo.'));
+    box.appendChild(document.createTextNode(' Pediste ' + PIDIO[l.que] + ' a las ' + hhmm(l.hora) + '.'));
+  }
+  $('#mozo-btn').addEventListener('click', abrirMozo);
   $$('.mozo-op').forEach(function(b){
     b.addEventListener('click', function(){
       if (!pedirMesa('#mz-mesa-campo')) return;
-      open('https://wa.me/' + telMozo + '?text=' + encodeURIComponent('MESA ' + mesa + ' · ' + b.dataset.pide), '_blank', 'noopener');
-      $('#mz-enviado').hidden = false;
+      if (S){ seguir(); S.llamar(mesa, b.dataset.que); pintarMozo(); pintar(); return; }
+      open('https://wa.me/' + telMozo + '?text=' + encodeURIComponent('MESA ' + mesa + ': ' + b.dataset.pide), '_blank', 'noopener');
+      $('#mz-enviado').textContent = 'Se abrió WhatsApp. Tocá Enviar y le llega al mozo.'; $('#mz-enviado').hidden = false;
     });
   });
 
@@ -493,19 +642,37 @@
   modo();
 
   // ---------- Abierto / cerrado ----------
-  var ar = new Intl.DateTimeFormat('en-US', { weekday:'short', hour:'numeric', minute:'numeric', hourCycle:'h23', timeZone:'America/Argentina/Buenos_Aires' }).formatToParts(new Date()),
-      parte = function(t){ return ar.filter(function(x){ return x.type === t; })[0].value; },
-      hoy = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parte('weekday')), ahora = +parte('hour') * 60 + +parte('minute');
-  function hora(m){ if (m >= 1440) return '00'; var h = Math.floor(m / 60), mm = m % 60; return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); }
-  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  var tramo = HOR[hoy].filter(function(x){ return ahora >= x[0] && ahora < x[1]; })[0], txt;
-  if (tramo) txt = 'Abierto hasta las ' + hora(tramo[1]);
-  else {
-    var luego = HOR[hoy].filter(function(x){ return x[0] > ahora; })[0];
-    if (luego) txt = 'Abre hoy a las ' + hora(luego[0]);
-    else for (var k = 1; k <= 7; k++){ var dd = (hoy + k) % 7; if (HOR[dd].length){ txt = 'Abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[dd]) + ' a las ' + hora(HOR[dd][0][0]); break; } }
+  var est = window.HORARIO.estado();
+  $('#estado').classList.toggle('abierto', est.abierto); $('#estado span').textContent = est.corto;
+
+  // ---------- Desde la página: ?plato=3 abre ese plato; ?para=llevar deja listo el pedido para llevar ----------
+  var q = new URLSearchParams(location.search), qp = q.get('plato');
+  if (!mesa){
+    if (q.get('para') === 'llevar' || qp !== null){ $('.tipo [data-tipo="llevar"]').click(); $('#mozo-btn').hidden = true; }
+    if (qp !== null && window.CARTA[+qp]) abrirPlato(+qp);
   }
-  $('#estado').classList.toggle('abierto', !!tramo); $('#estado span').textContent = txt;
+
+  // ---------- En el salón: la mesa y el panel de los mozos se hablan ----------
+  if (S){
+    var vaciarLista = function(){ pedido = {}; try { sessionStorage.setItem('mc-pedido', '{}'); } catch(e){} };
+    // la lista de este celular queda vacía si el mozo ya tomó el pedido o si la mesa se fue
+    var alDia = function(){
+      if (!mesa) return;
+      var m = laMesa();
+      if (m && m.vaciar && m.vaciar > vaciado){ vaciado = m.vaciar; try { sessionStorage.setItem('mc-vaciado', vaciado); } catch(e){} vaciarLista(); }
+      if (enSalon() && cerrada() && total()) vaciarLista();
+    };
+    S.escuchar(function(){ alDia(); pintar(); if (pd.open) armarPedido(); if (mz.open) pintarMozo(); });
+    alDia();
+    if (enSalon()){
+      $('.bajada span').textContent = 'Anotá tus platos y mandale el pedido al mozo desde acá.';
+      if (!cerrada()) S.anotar(mesa, items());
+      pintar();
+    }
+    var sigoAca = function(){ if (enSalon() && !document.hidden && !cerrada()) S.entrar(mesa); };
+    setInterval(sigoAca, 60000);
+    document.addEventListener('visibilitychange', sigoAca);
+  }
 })();
 </script>
 </body>

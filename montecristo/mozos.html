@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salón · Montecristo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1714">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Alegreya+Sans:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carbon:#1d1714; --carbon-2:#271f1a; --carbon-3:#342a22; --mantel:#f1e3b8; --mostaza:#d9a93a; --baldosa:#b4532a; --ladrillo:#ec8a5f; --verde:#8fcf95;
+    --muted:#cdb893; --line:rgba(241,227,184,.14);
+    --serif:"Instrument Serif",Georgia,serif; --sans:"Alegreya Sans",system-ui,sans-serif; --script:"Pinyon Script",cursive;
+    --suave:cubic-bezier(.22,1,.36,1); --pad:clamp(16px,4vw,32px);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ background:var(--carbon); color:var(--mantel); -webkit-text-size-adjust:100%; }
+  body{ font:400 17px/1.45 var(--sans); -webkit-font-smoothing:antialiased; min-height:100vh; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  a{ color:inherit; text-underline-offset:3px; }
+  :focus-visible{ outline:2px solid var(--mostaza); outline-offset:3px; }
+  [hidden]{ display:none !important; }
+  .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:12px 18px; border-radius:10px; background:var(--mantel); color:var(--carbon); font-weight:700; font-size:17px; text-decoration:none; text-align:center; transition:transform .12s; }
+  .btn:active{ transform:scale(.97); }
+  .btn.borde{ background:none; color:var(--mantel); box-shadow:inset 0 0 0 1px rgba(241,227,184,.45); font-weight:500; }
+  .btn.peligro{ color:var(--ladrillo); box-shadow:inset 0 0 0 1.5px var(--ladrillo); }
+
+  /* ---------- Ingreso con PIN ---------- */
+  .ingreso{ min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:36px var(--pad); text-align:center; }
+  .ingreso .nombre{ font:400 44px/.9 var(--script); }
+  .ingreso h1{ font:400 clamp(40px,10vw,64px)/1 var(--serif); letter-spacing:-.01em; }
+  .ingreso .sub{ color:var(--muted); max-width:28ch; }
+  .puntos{ display:flex; gap:16px; margin:14px 0 2px; }
+  .puntos i{ width:16px; height:16px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--mantel); transition:background .15s,transform .2s var(--suave); }
+  .puntos i.lleno{ background:var(--mantel); transform:scale(1.12); }
+  .puntos.mal{ animation:tiembla .4s; }
+  @keyframes tiembla{ 20%,60%{ transform:translateX(-9px); } 40%,80%{ transform:translateX(9px); } }
+  .error{ min-height:1.45em; color:var(--ladrillo); font-weight:500; }
+  .teclado{ display:grid; grid-template-columns:repeat(3,76px); gap:12px 18px; }
+  .teclado button{ height:76px; border-radius:50%; background:var(--carbon-2); box-shadow:inset 0 0 0 1px var(--line); font:400 34px/1 var(--serif); transition:background .15s,transform .12s; }
+  .teclado button:active{ background:var(--carbon-3); transform:scale(.93); }
+  .teclado .chico{ font:500 16px/1 var(--sans); background:none; box-shadow:none; color:var(--muted); }
+  .demo-pin{ margin-top:8px; color:var(--muted); font-size:16px; }
+  .volver{ color:var(--muted); font-size:16px; }
+
+  /* ---------- Panel ---------- */
+  .tope{ position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px var(--pad); padding-top:calc(10px + env(safe-area-inset-top)); background:rgba(29,23,20,.95); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .marca{ display:flex; align-items:baseline; gap:10px; }
+  .marca span{ font:400 30px/1 var(--script); }
+  .marca b{ font:400 26px/1 var(--serif); }
+  .tope .salir{ padding:10px 14px; border-radius:10px; box-shadow:inset 0 0 0 1px var(--line); font-size:16px; }
+  .contenido{ max-width:1200px; margin:0 auto; padding:18px var(--pad) 64px; }
+  .hola{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; color:var(--muted); font-size:16px; }
+  .sonido{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px; box-shadow:inset 0 0 0 1px var(--line); font-size:16px; color:var(--mantel); }
+  .sonido i{ width:9px; height:9px; border-radius:50%; background:#8d8479; }
+  .sonido[aria-pressed="true"] i{ background:var(--verde); }
+  .resumen{ margin-top:14px; font:400 clamp(30px,6vw,46px)/1.05 var(--serif); letter-spacing:-.01em; }
+  .resumen em{ font-style:normal; color:var(--mostaza); }
+  .sub-res{ margin-top:8px; color:var(--muted); }
+  .sub-res b{ color:var(--mantel); font-weight:500; }
+
+  /* avisos: lo que hay que atender ya, el que más espera arriba */
+  .avisos{ display:grid; gap:10px; margin-top:20px; }
+  .aviso{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; padding:10px 10px 10px 10px; border-radius:14px; background:var(--carbon-2); box-shadow:inset 0 0 0 1px var(--line); animation:entra .45s var(--suave); }
+  .aviso .num{ width:54px; height:54px; display:grid; place-items:center; border-radius:12px; font:400 32px/1 var(--serif); }
+  .aviso.pedido .num{ background:var(--baldosa); color:#fff; }
+  .aviso.llamado .num{ background:var(--mostaza); color:var(--carbon); }
+  .aviso.atencion .num{ box-shadow:inset 0 0 0 2px var(--ladrillo); color:var(--ladrillo); }
+  .aviso .btn.borde{ min-width:64px; }
+  .aviso .txt{ min-width:0; text-align:left; }
+  .aviso .txt b{ display:block; font-size:18px; line-height:1.2; }
+  .aviso .txt small{ display:block; margin-top:2px; color:var(--muted); font-size:16px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .aviso .btn{ min-height:48px; padding:10px 16px; }
+  @keyframes entra{ from{ opacity:0; transform:translateY(-8px); } }
+
+  /* las mesas: siempre en el mismo orden, así cada mozo las encuentra rápido */
+  .cab-sec{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:30px 0 12px; }
+  .cab-sec h2{ font:400 32px/1 var(--serif); }
+  .mesas{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .mesa{ display:flex; flex-direction:column; align-items:flex-start; min-height:132px; padding:12px 14px 14px; border-radius:14px; background:var(--carbon-2); box-shadow:inset 0 0 0 1px var(--line); text-align:left; transition:transform .12s; }
+  .mesa:active{ transform:scale(.97); }
+  .mesa .num{ font:400 46px/.9 var(--serif); margin-bottom:auto; }
+  .mesa .tit{ display:flex; align-items:center; gap:6px; margin-top:10px; font-weight:700; font-size:17px; line-height:1.2; }
+  .mesa .tit svg{ width:17px; height:17px; flex:none; }
+  .mesa .det{ margin-top:2px; color:var(--muted); font-size:15px; line-height:1.3; }
+  .k-libre{ opacity:.55; } .k-libre .tit{ font-weight:500; }
+  .k-sin,.k-mirando{ box-shadow:inset 0 0 0 1.5px rgba(241,227,184,.5); }
+  .k-sin.tarde{ box-shadow:inset 0 0 0 2px var(--ladrillo); } .k-sin.tarde .det{ color:var(--ladrillo); }
+  .k-eligiendo{ box-shadow:inset 0 0 0 2px var(--mostaza); } .k-eligiendo .tit{ color:var(--mostaza); }
+  .k-eligiendo.tarde{ box-shadow:inset 0 0 0 2px var(--ladrillo); } .k-eligiendo.tarde .tit{ color:var(--ladrillo); }
+  .k-pidio .tit{ color:var(--verde); }
+  .k-nuevo{ background:var(--baldosa); color:#fff; box-shadow:none; animation:late-r 1.6s infinite; } .k-nuevo .det{ color:rgba(255,255,255,.88); }
+  .k-llama{ background:var(--mostaza); color:var(--carbon); box-shadow:none; animation:late-m 1.6s infinite; } .k-llama .det{ color:rgba(29,23,20,.78); }
+  @keyframes late-r{ 0%{ box-shadow:0 0 0 0 rgba(236,138,95,.55); } 70%,100%{ box-shadow:0 0 0 12px rgba(236,138,95,0); } }
+  @keyframes late-m{ 0%{ box-shadow:0 0 0 0 rgba(217,169,58,.55); } 70%,100%{ box-shadow:0 0 0 12px rgba(217,169,58,0); } }
+  .leyenda{ display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; color:var(--muted); font-size:15px; }
+  .leyenda span{ display:inline-flex; align-items:center; gap:7px; }
+  .leyenda i{ width:13px; height:13px; border-radius:4px; }
+
+  /* para mostrar la demo */
+  .demo{ margin-top:40px; padding:18px; border-radius:14px; box-shadow:inset 0 0 0 1px rgba(241,227,184,.25); }
+  .demo h2{ font:400 26px/1.1 var(--serif); }
+  .demo p{ margin-top:6px; color:var(--muted); font-size:16px; max-width:62ch; }
+  .demo .botones{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+
+  /* la hoja de una mesa */
+  dialog{ border:0; padding:0; background:var(--carbon); color:var(--mantel); width:100%; max-width:560px; max-height:92vh; margin:auto auto 0; border-radius:22px 22px 0 0; overflow:auto; }
+  dialog::backdrop{ background:rgba(10,7,5,.65); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+  dialog[open]{ animation:sube .4s var(--suave); }
+  @keyframes sube{ from{ transform:translateY(30%); opacity:0; } }
+  @media (min-width:700px){ dialog{ margin:auto; border-radius:22px; } }
+  .hoja{ position:relative; padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom)); }
+  .cerrar{ position:absolute; top:14px; right:14px; width:42px; height:42px; border-radius:50%; background:var(--carbon-2); font-size:24px; line-height:1; }
+  .hoja h2{ font:400 52px/1 var(--serif); }
+  .hoja .estado{ margin-top:6px; font-weight:700; }
+  .e-nuevo,.estado.tarde{ color:var(--ladrillo); } .e-llama,.e-eligiendo{ color:var(--mostaza); } .e-pidio{ color:var(--verde); } .e-libre{ color:var(--muted); }
+  .bloque{ margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+  .bloque h3{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font:400 26px/1.1 var(--serif); }
+  .meta{ margin-top:4px; color:var(--muted); font-size:16px; }
+  .chip{ font:700 16px/1.2 var(--sans); }
+  .chip.nuevo{ color:var(--ladrillo); } .chip.visto{ color:var(--mostaza); } .chip.entregado{ color:var(--verde); }
+  .items{ list-style:none; margin:10px 0 4px; }
+  .items li{ display:flex; align-items:baseline; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:19px; line-height:1.25; }
+  .items li b{ min-width:2.2em; font:400 26px/1 var(--serif); color:var(--mostaza); }
+  .acciones{ display:grid; gap:8px; margin-top:12px; }
+  .nota-demo{ margin-top:20px; color:var(--muted); font-size:16px; }
+
+  /* aviso que baja de arriba cuando entra algo */
+  .toast{ white-space:pre-line; text-align:center; position:fixed; z-index:40; left:50%; top:calc(12px + env(safe-area-inset-top)); width:max-content; max-width:calc(100% - 2 * var(--pad)); padding:14px 18px; border-radius:14px; background:var(--mantel); color:var(--carbon); font-weight:700; box-shadow:0 12px 32px rgba(0,0,0,.4); transform:translate(-50%,-160%); transition:transform .45s var(--suave); pointer-events:none; }
+  .toast.ve{ transform:translate(-50%,0); }
+
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none !important; transition-duration:.01ms !important; } }
+  *{ font-variant-numeric:lining-nums tabular-nums !important; }
+</style>
+</head>
+<body>
+
+<!-- Ingreso: cada mozo entra con su PIN -->
+<main class="ingreso" id="ingreso">
+  <p class="nombre">Montecristo</p>
+  <h1>Ingreso del personal</h1>
+  <p class="sub">Poné tu PIN para ver las mesas y los pedidos.</p>
+  <div class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="sr" id="pin-txt" aria-live="polite"></p>
+  <p class="error" id="pin-error" role="alert"></p>
+  <div class="teclado" id="teclado" role="group" aria-label="Teclado del PIN">
+    <button type="button" data-t="1">1</button><button type="button" data-t="2">2</button><button type="button" data-t="3">3</button>
+    <button type="button" data-t="4">4</button><button type="button" data-t="5">5</button><button type="button" data-t="6">6</button>
+    <button type="button" data-t="7">7</button><button type="button" data-t="8">8</button><button type="button" data-t="9">9</button>
+    <span></span><button type="button" data-t="0">0</button><button type="button" class="chico" data-t="borrar" aria-label="Borrar un número">Borrar</button>
+  </div>
+  <p class="demo-pin">Es una demo: el PIN es 1234.</p>
+  <a class="volver" href="index.html">Volver a la página</a>
+</main>
+
+<!-- Panel del salón -->
+<div id="panel" hidden>
+  <header class="tope">
+    <div class="marca"><span>Montecristo</span><b>Salón</b></div>
+    <button class="salir" id="salir" type="button">Salir</button>
+  </header>
+  <main class="contenido">
+    <div class="hola"><span>Entraste como <b id="quien"></b></span><button class="sonido" id="sonido" type="button" aria-pressed="true"><i></i><span>Sonido</span></button></div>
+    <h1 class="resumen" id="resumen"></h1>
+    <p class="sub-res" id="sub-res"></p>
+    <section class="avisos" id="avisos" aria-live="polite" aria-label="Para atender ahora"></section>
+
+    <div class="cab-sec"><h2>Mesas</h2></div>
+    <section class="mesas" id="mesas" aria-label="Mesas del salón"></section>
+    <div class="leyenda" aria-hidden="true">
+      <span><i style="background:var(--baldosa)"></i>Pedido nuevo</span>
+      <span><i style="background:var(--mostaza)"></i>Te llama</span>
+      <span><i style="box-shadow:inset 0 0 0 2px var(--mostaza)"></i>Eligiendo en el celu</span>
+      <span><i style="box-shadow:inset 0 0 0 1.5px rgba(241,227,184,.6)"></i>No pidió todavía</span>
+      <span><i style="background:var(--verde)"></i>Ya pidió</span>
+    </div>
+
+    <section class="demo" aria-labelledby="demo-t">
+      <h2 id="demo-t">Para mostrar cómo funciona</h2>
+      <p>Abrí la carta de una mesa en otra pestaña, anotá unos platos y mandalos: acá aparecen al instante, con un aviso y un sonido. En esta demo los pedidos viajan dentro del mismo celular o compu; para que lleguen del celular de cada cliente al de cada mozo, se conecta a un servidor.</p>
+      <div class="botones">
+        <a class="btn" href="carta.html?mesa=7" target="_blank" rel="noopener">Abrir la carta de la mesa 7</a>
+        <button class="btn borde" id="ejemplo" type="button">Llenar con mesas de ejemplo</button>
+        <button class="btn borde" id="vaciar" type="button">Vaciar el salón</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="hoja-mesa" aria-labelledby="hm-t">
+  <div class="hoja">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="hm-t">Mesa</h2>
+    <p class="estado" id="hm-estado"></p>
+    <div id="hm-cuerpo"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+<script src="carta.js"></script>
+<script src="salon.js"></script>
+<script>
+(function(){
+  // ===== MOZOS: cada uno entra con su PIN =====
+  // En la demo los PIN están acá. Con un servidor, se revisan allá y no quedan a la vista.
+  var MOZOS = [
+    { nombre:'Mozo 1', pin:'1234' },
+    { nombre:'Mozo 2', pin:'5678' }
+  ];
+  // ============================================
+
+  var $ = function(s){ return document.querySelector(s); }, $$ = function(s, c){ return [].slice.call((c || document).querySelectorAll(s)); };
+  var S = window.SALON, CARTA = window.CARTA || [];
+  var yo = null;
+  try { yo = JSON.parse(localStorage.getItem('mc-mozo')); } catch(e){}
+
+  var QUE = { acercarse:'Quiere que te acerques', cuenta:'Pide la cuenta', pan:'Pide pan y agua', pedir:'Quiere que le tomes el pedido' };
+  var minutos = function(t){ return Math.max(0, Math.floor((Date.now() - t) / 60000)); };
+  var hace = function(t){ var m = minutos(t); if (m < 1) return 'recién'; if (m < 60) return 'hace ' + m + ' min'; return 'hace ' + Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : ''); };
+  var hora = function(t){ var d = new Date(t); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); };
+  var cuantos = function(items){ return items.reduce(function(a, x){ return a + x.c; }, 0); };
+  var cap = function(t){ return t.charAt(0).toUpperCase() + t.slice(1); };
+  var platos = function(n){ return n + (n === 1 ? ' plato' : ' platos'); };
+  var anotados = function(n){ return platos(n) + (n === 1 ? ' anotado' : ' anotados'); };
+  var nombre = function(x){ return x.n || (CARTA[x.i] || {}).n || 'Plato'; };
+  var resumenItems = function(items){ return items.map(function(x){ return x.c + ' ' + nombre(x); }).join(', '); };
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function boton(txt, hacer, n, id, cls){ var b = el('button', cls || 'btn', txt); b.type = 'button'; b.dataset.hacer = hacer; b.dataset.mesa = n; if (id) b.dataset.id = id; return b; }
+  var TILDE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  // ---------- Ingreso con PIN (teclado en pantalla o el de la compu) ----------
+  var pin = '';
+  function pintarPin(){
+    $$('.puntos i').forEach(function(p, k){ p.classList.toggle('lleno', k < pin.length); });
+    $('#pin-txt').textContent = pin.length ? pin.length + ' de 4 números' : '';
+  }
+  function tecla(t){
+    if (t === 'borrar') pin = pin.slice(0, -1);
+    else if (/^\d$/.test(t) && pin.length < 4) pin += t;
+    else return;
+    $('#pin-error').textContent = ''; pintarPin();
+    if (pin.length === 4) setTimeout(probar, 140);
+  }
+  function probar(){
+    var m = MOZOS.filter(function(x){ return x.pin === pin; })[0];
+    pin = ''; pintarPin();
+    if (!m){
+      var p = $('.puntos'); p.classList.remove('mal'); void p.offsetWidth; p.classList.add('mal');
+      $('#pin-error').textContent = 'Ese PIN no es. Probá de nuevo.';
+      if (navigator.vibrate) navigator.vibrate(120);
+      return;
+    }
+    yo = { nombre:m.nombre, desde:Date.now() };
+    try { localStorage.setItem('mc-mozo', JSON.stringify(yo)); } catch(e){}
+    activarSonido(); entrar();
+  }
+  $('#teclado').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) tecla(b.dataset.t); });
+  addEventListener('keydown', function(e){
+    if ($('#ingreso').hidden) return;
+    if (/^\d$/.test(e.key)) tecla(e.key); else if (e.key === 'Backspace') tecla('borrar');
+  });
+
+  function entrar(){
+    $('#ingreso').hidden = true; $('#panel').hidden = false;
+    $('#quien').textContent = yo.nombre;
+    vistos = null; pintar(S.leer()); pantallaPrendida();
+    scrollTo(0, 0);
+  }
+  $('#salir').addEventListener('click', function(){
+    try { localStorage.removeItem('mc-mozo'); } catch(e){}
+    yo = null; $('#panel').hidden = true; $('#ingreso').hidden = false; document.title = 'Salón · Montecristo';
+    if ($('#hoja-mesa').open) $('#hoja-mesa').close();
+  });
+
+  // ---------- Cómo está cada mesa ----------
+  function estado(m){
+    if (!m || !m.abierta) return { k:'libre', t:'Libre', d:'' };
+    var llam = m.llamados.filter(function(l){ return !l.atendido; }), nuevos = m.pedidos.filter(function(p){ return p.estado === 'nuevo'; });
+    var yaPidio = m.pedidos.length || m.aMano;
+    if (llam.length){ var l = llam[llam.length - 1]; return { k:'llama', t:QUE[l.que] || 'Te llama', d:cap(hace(l.hora)) + (l.que === 'pedir' && m.anotado.length ? ', anotó ' + platos(cuantos(m.anotado)) : yaPidio ? ', ya pidió' : ''), urg:1 }; }
+    if (nuevos.length){ var t = nuevos.reduce(function(a, p){ return a + cuantos(p.items); }, 0); return { k:'nuevo', t:'Pedido nuevo', d:platos(t) + ' por la web, ' + hace(nuevos[0].hora), urg:1 }; }
+    if (m.anotado.length){
+      // anotaron y hace rato que no tocan nada: capaz creen que ya pidieron
+      var quieto = m.anotadoHora && minutos(m.anotadoHora) >= 5;
+      if (quieto) return { k:'eligiendo', t:'Anotó y no lo mandó', d:anotados(cuantos(m.anotado)) + ' ' + hace(m.anotadoHora), tarde:1, urg:1 };
+      return { k:'eligiendo', t:yaPidio ? 'Está sumando platos' : 'Eligiendo en el celu', d:anotados(cuantos(m.anotado)) + ', sin mandar' };
+    }
+    if (yaPidio){
+      var web = m.pedidos.some(function(p){ return p.por === 'web'; }), falta = m.pedidos.some(function(p){ return p.estado !== 'entregado'; });
+      return { k:'pidio', t:'Ya pidió', d:(web ? 'Por la web' : 'Con el mozo') + (m.pedidos.length ? (falta ? ', en la cocina' : ', ya comen') : '') };
+    }
+    if (m.viendo && Date.now() - m.viendo < 10 * 60000) return { k:'mirando', t:'No pidió todavía', d:'Está mirando la carta' };
+    var tarde = minutos(m.abierta) >= 10;
+    return { k:'sin', t:'No pidió todavía', d:'Se sentaron ' + hace(m.abierta), tarde:tarde, urg:tarde ? 1 : 0 };
+  }
+
+  // ---------- Pintar el panel ----------
+  function pintar(d){
+    if (!yo) return;
+    var ms = d.mesas || {}, nums = [];
+    for (var n = 1; n <= S.MESAS; n++) nums.push(n);
+    Object.keys(ms).forEach(function(k){ if (nums.indexOf(+k) < 0) nums.push(+k); });
+    nums.sort(function(a, b){ return a - b; });
+
+    var c = { urg:0, pidio:0, sin:0, eligiendo:0, libre:0 }, grid = $('#mesas'), avisos = [];
+    grid.innerHTML = '';
+    nums.forEach(function(n){
+      var m = ms[n], e = estado(m), b = el('button', 'mesa k-' + e.k + (e.tarde ? ' tarde' : ''));
+      b.type = 'button'; b.dataset.abrir = n;
+      b.appendChild(el('span', 'num', n));
+      var t = el('span', 'tit'); if (e.k === 'pidio') t.innerHTML = TILDE; t.appendChild(document.createTextNode(e.t)); b.appendChild(t);
+      if (e.d) b.appendChild(el('span', 'det', e.d));
+      b.setAttribute('aria-label', 'Mesa ' + n + ': ' + e.t + (e.d ? ', ' + e.d : ''));
+      grid.appendChild(b);
+      if (e.urg) c.urg++;
+      if (e.k === 'libre') c.libre++; else if (m.pedidos.length || m.aMano) c.pidio++; else c.sin++;
+      if (m){
+        m.pedidos.forEach(function(p){ if (p.estado === 'nuevo') avisos.push({ t:p.hora, n:n, tipo:'pedido', id:p.id, b:'Pedido nuevo: ' + platos(cuantos(p.items)), s:cap(hace(p.hora)) + ': ' + resumenItems(p.items) }); });
+        m.llamados.forEach(function(l){ if (!l.atendido) avisos.push({ t:l.hora, n:n, tipo:'llamado', id:l.id, b:QUE[l.que] || 'Te llama', s:'Desde el celu de la mesa, ' + hace(l.hora) }); });
+        if (e.k === 'eligiendo' && e.tarde) avisos.push({ t:m.anotadoHora, n:n, tipo:'atencion', b:'Anotó en el celu y no lo mandó', s:cap(hace(m.anotadoHora)) + ': ' + resumenItems(m.anotado) });
+        if (e.k === 'sin' && e.tarde) avisos.push({ t:m.abierta, n:n, tipo:'atencion', b:'No pidió todavía', s:'Se sentaron ' + hace(m.abierta) });
+      }
+    });
+
+    // arriba, lo que hay que atender: el que más espera primero
+    var av = $('#avisos'); av.innerHTML = '';
+    // primero pedidos y llamados (el que más espera arriba), después las mesas para mirar
+    avisos.sort(function(a, b){ return (a.tipo === 'atencion') - (b.tipo === 'atencion') || a.t - b.t; }).forEach(function(a){
+      var row = el('div', 'aviso ' + a.tipo), num = el('button', 'num', a.n), txt = el('button', 'txt');
+      num.type = txt.type = 'button'; num.dataset.abrir = txt.dataset.abrir = a.n; num.setAttribute('aria-label', 'Ver la mesa ' + a.n);
+      txt.appendChild(el('b', '', a.b)); txt.appendChild(el('small', '', a.s));
+      row.appendChild(num); row.appendChild(txt);
+      if (a.tipo === 'atencion'){ var v = el('button', 'btn borde', 'Ver'); v.type = 'button'; v.dataset.abrir = a.n; row.appendChild(v); }
+      else row.appendChild(a.tipo === 'pedido' ? boton('Lo vi', 'visto', a.n, a.id) : boton('Voy', 'atender', a.n, a.id));
+      av.appendChild(row);
+    });
+
+    var urg = c.urg;
+    $('#resumen').innerHTML = '';
+    if (urg){ $('#resumen').appendChild(el('em', '', urg + (urg === 1 ? ' mesa' : ' mesas'))); $('#resumen').appendChild(document.createTextNode(urg === 1 ? ' te espera' : ' te esperan')); }
+    else $('#resumen').textContent = 'Todo atendido';
+    var partes = [];
+    if (c.pidio) partes.push('<b>' + c.pidio + '</b> ya ' + (c.pidio === 1 ? 'pidió' : 'pidieron'));
+    if (c.sin) partes.push('<b>' + c.sin + '</b> no ' + (c.sin === 1 ? 'pidió' : 'pidieron') + ' todavía');
+    partes.push('<b>' + c.libre + '</b> ' + (c.libre === 1 ? 'libre' : 'libres'));
+    $('#sub-res').innerHTML = (partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes[partes.length - 1] : partes[0]) + '.';
+    document.title = (urg ? '(' + urg + ') ' : '') + 'Salón · Montecristo';
+  }
+
+  // ---------- La hoja de una mesa ----------
+  var hojaN = null, hoja = $('#hoja-mesa');
+  function abrirMesa(n){ hojaN = n; pintarHoja(); if (!hoja.open) hoja.showModal(); }
+  hoja.addEventListener('close', function(){ hojaN = null; });
+  hoja.addEventListener('click', function(e){ if (e.target === hoja || e.target.closest('[data-cerrar]')) hoja.close(); });
+  function listaItems(items){
+    var ul = el('ul', 'items');
+    items.forEach(function(x){ var li = el('li'); li.appendChild(el('b', '', x.c + '×')); li.appendChild(el('span', '', nombre(x))); ul.appendChild(li); });
+    return ul;
+  }
+  function bloque(titulo, meta){ var b = el('div', 'bloque'); if (titulo) b.appendChild(el('h3', '', titulo)); if (meta) b.appendChild(el('p', 'meta', meta)); return b; }
+  function acciones(b, botones){ var a = el('div', 'acciones'); botones.forEach(function(x){ a.appendChild(x); }); b.appendChild(a); }
+  function pintarHoja(){
+    if (hojaN == null) return;
+    var n = hojaN, m = S.leer().mesas[String(n)], e = estado(m), c = $('#hm-cuerpo'), b;
+    $('#hm-t').textContent = 'Mesa ' + n;
+    $('#hm-estado').textContent = e.t + (e.d ? ': ' + e.d.charAt(0).toLowerCase() + e.d.slice(1) : ''); $('#hm-estado').className = 'estado e-' + e.k + (e.tarde ? ' tarde' : '');
+    c.innerHTML = '';
+    if (!m || !m.abierta){
+      b = bloque(null, 'Está libre. Cuando se sienten, marcala: así se ve cuánto hace que esperan para pedir.');
+      acciones(b, [boton('Se sentaron', 'sentar', n)]); c.appendChild(b);
+    } else {
+      m.llamados.filter(function(l){ return !l.atendido; }).forEach(function(l){
+        b = bloque(QUE[l.que] || 'Te llama', 'Lo pidieron desde el celu de la mesa, ' + hace(l.hora) + '.');
+        acciones(b, [boton('Voy', 'atender', n, l.id)]); c.appendChild(b);
+      });
+      m.pedidos.slice().reverse().forEach(function(p){
+        b = bloque(null, p.por === 'web' ? 'Lo mandaron desde el celu de la mesa' + (p.mozo ? '. Lo vio ' + p.mozo + '.' : '.') : 'Lo habían anotado en el celu y lo confirmó ' + (p.mozo || 'el mozo') + '.');
+        var h = el('h3', '', 'Pedido de las ' + hora(p.hora));
+        h.appendChild(el('span', 'chip ' + p.estado, p.estado === 'nuevo' ? 'Nuevo' : p.estado === 'visto' ? 'En la cocina' : 'Entregado'));
+        b.insertBefore(h, b.firstChild); b.appendChild(listaItems(p.items));
+        if (p.estado === 'nuevo') acciones(b, [boton('Lo vi, va a la cocina', 'visto', n, p.id)]);
+        else if (p.estado === 'visto') acciones(b, [boton('Ya está en la mesa', 'entregado', n, p.id, 'btn borde')]);
+        else b.appendChild(el('p', 'meta', 'Entregado a las ' + hora(p.entregado || p.hora) + '.'));
+        c.appendChild(b);
+      });
+      if (m.anotado.length){
+        b = bloque('Anotado en el celu, sin mandar', e.tarde ? 'Lo anotaron ' + hace(m.anotadoHora) + ' y no tocaron “Mandar”. Capaz creen que ya pidieron: acercate y preguntales. Si te dicen que sí, confirmalo vos.' : 'Lo están eligiendo y todavía no tocaron “Mandar”. Si te lo piden a vos, confirmalo desde acá.');
+        b.appendChild(listaItems(m.anotado));
+        acciones(b, [boton('Confirmar este pedido', 'confirmar', n), boton('Ya les tomé el pedido en la mesa', 'amano', n, null, 'btn borde')]);
+        c.appendChild(b);
+      }
+      if (m.aMano) c.appendChild(bloque('Pidió con el mozo', 'Lo tomó ' + (m.aManoMozo || 'un mozo') + ' en la mesa, a las ' + hora(m.aMano) + '.'));
+      else if (!m.pedidos.length && !m.anotado.length){
+        b = bloque('Todavía no pidió', m.viendo && Date.now() - m.viendo < 10 * 60000 ? 'Están mirando la carta en el celu. Si ves que no se animan, acercate.' : 'Se sentaron ' + hace(m.abierta) + '. Cuando les tomes el pedido, marcalo: así los demás saben.');
+        acciones(b, [boton('Ya les tomé el pedido', 'amano', n)]); c.appendChild(b);
+      }
+      b = bloque(); acciones(b, [boton('La mesa se fue: dejarla libre', 'cerrar', n, null, 'btn borde')]); c.appendChild(b);
+    }
+    var nd = el('p', 'nota-demo'), lk = el('a', '', 'Abrir la carta de la mesa ' + n + ', como la ve el cliente');
+    lk.href = 'carta.html?mesa=' + n; lk.target = '_blank'; lk.rel = 'noopener'; nd.appendChild(lk); c.appendChild(nd);
+  }
+
+  // ---------- Lo que hacen los mozos ----------
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-hacer]');
+    if (!b){ var t = e.target.closest('[data-abrir]'); if (t) abrirMesa(+t.dataset.abrir); return; }
+    var n = +b.dataset.mesa, id = b.dataset.id, quien = yo ? yo.nombre : 'Un mozo';
+    switch (b.dataset.hacer){
+      case 'sentar': S.sentar(n); break;
+      case 'visto': S.avanzar(n, id, 'visto', quien); break;
+      case 'entregado': S.avanzar(n, id, 'entregado', quien); break;
+      case 'atender': S.atender(n, id, quien); break;
+      case 'amano': S.aMano(n, quien); break;
+      case 'confirmar': S.confirmarAnotado(n, quien); break;
+      case 'cerrar':
+        if (!b.dataset.seguro){ b.dataset.seguro = 1; b.textContent = 'Tocá otra vez para dejarla libre'; b.className = 'btn peligro'; return; }
+        S.cerrar(n); hoja.close(); break;
+    }
+  });
+
+  // ---------- Avisos: lo nuevo suena, vibra y baja un cartel ----------
+  var vistos = null, tToast = null;
+  function novedades(d){
+    var ids = {}, nuevas = [];
+    Object.keys(d.mesas || {}).forEach(function(k){
+      var m = d.mesas[k];
+      m.pedidos.forEach(function(p){ if (p.estado === 'nuevo'){ ids[p.id] = 1; if (vistos && !vistos[p.id]) nuevas.push('Mesa ' + m.n + ': pedido nuevo'); } });
+      m.llamados.forEach(function(l){ if (!l.atendido){ ids[l.id] = 1; if (vistos && !vistos[l.id]) nuevas.push('Mesa ' + m.n + ': ' + (QUE[l.que] || 'te llama').toLowerCase()); } });
+      var e = estado(m), id = e.tarde ? (e.k === 'sin' ? 's' + m.n + '-' + m.abierta : 'a' + m.n + '-' + m.anotadoHora) : '';
+      if (id){ ids[id] = 1; if (vistos && !vistos[id]) nuevas.push('Mesa ' + m.n + ': ' + (e.k === 'sin' ? 'hace ' + minutos(m.abierta) + ' min que se sentaron y no pidieron' : 'anotó en el celu y no lo mandó')); }
+    });
+    vistos = ids;
+    if (!nuevas.length) return;
+    var t = $('#toast'); t.textContent = nuevas.join('\n'); t.classList.add('ve');
+    clearTimeout(tToast); tToast = setTimeout(function(){ t.classList.remove('ve'); }, 4500);
+    sonar(); if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
+  }
+  var ac = null, conSonido = true;
+  try { conSonido = localStorage.getItem('mc-mozo-sonido') !== 'no'; } catch(e){}
+  function activarSonido(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e){} }
+  addEventListener('pointerdown', activarSonido);
+  function sonar(){
+    if (!conSonido || !ac) return;
+    var t0 = ac.currentTime;
+    [988, 1319].forEach(function(f, k){
+      var o = ac.createOscillator(), g = ac.createGain(), t = t0 + k * .17;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .55);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .6);
+    });
+  }
+  function pintarSonido(){ $('#sonido').setAttribute('aria-pressed', conSonido); $('#sonido span').textContent = conSonido ? 'Sonido' : 'Sin sonido'; }
+  $('#sonido').addEventListener('click', function(){ conSonido = !conSonido; try { localStorage.setItem('mc-mozo-sonido', conSonido ? 'si' : 'no'); } catch(e){} pintarSonido(); if (conSonido){ activarSonido(); sonar(); } });
+  pintarSonido();
+
+  // que la pantalla no se apague mientras el panel está abierto
+  function pantallaPrendida(){ try { if ('wakeLock' in navigator && !document.hidden) navigator.wakeLock.request('screen').catch(function(){}); } catch(e){} }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && yo) pantallaPrendida(); });
+
+  // ---------- Para la demo ----------
+  $('#ejemplo').addEventListener('click', function(){
+    var T = Date.now(), M = function(x){ return T - x * 60000; };
+    var it = function(n, c){ return { i:CARTA.map(function(p){ return p.n; }).indexOf(n), n:n, c:c }; };
+    var mesa = function(n, o){ var m = { n:n, abierta:0, viendo:0, anotado:[], pedidos:[], llamados:[], aMano:0 }; for (var k in o) m[k] = o[k]; return m; };
+    S.poner({ mesas:{
+      2: mesa(2, { abierta:M(7), viendo:M(1), pedidos:[{ id:'ej1' + T, hora:M(1), por:'web', estado:'nuevo', items:[it('Milanesa napolitana', 2), it('Papas fritas', 1), it('Gaseosas', 2)] }] }),
+      3: mesa(3, { abierta:M(5), viendo:M(0), anotadoHora:M(1), anotado:[it('Cazuela de mariscos', 1), it('Rabas', 1)] }),
+      5: mesa(5, { abierta:M(58), viendo:M(50), pedidos:[{ id:'ej2' + T, hora:M(49), por:'web', estado:'entregado', visto:M(48), entregado:M(31), mozo:'Mozo 2', items:[it('Asado de tira', 2), it('Ensalada mixta', 1), it('Vinos', 1)] }], llamados:[{ id:'ej3' + T, hora:M(2), que:'cuenta' }] }),
+      6: mesa(6, { abierta:M(22), aMano:M(16), aManoMozo:'Mozo 2' }),
+      8: mesa(8, { abierta:M(13) }),
+      9: mesa(9, { abierta:M(3), viendo:M(1) }),
+      11: mesa(11, { abierta:M(15), viendo:M(10), pedidos:[{ id:'ej4' + T, hora:M(10), por:'web', estado:'visto', visto:M(9), mozo:'Mozo 1', items:[it('Bife de chorizo a caballo', 1), it('Revuelto Gramajo', 1), it('Agua', 2)] }] })
+    } });
+  });
+  $('#vaciar').addEventListener('click', function(){
+    var b = this; if (!b.dataset.seguro){ b.dataset.seguro = 1; b.textContent = 'Tocá otra vez para vaciar'; b.className = 'btn peligro'; return; }
+    delete b.dataset.seguro; b.textContent = 'Vaciar el salón'; b.className = 'btn borde'; S.vaciarTodo();
+  });
+
+  // ---------- En vivo ----------
+  S.escuchar(function(d){ if (!yo) return; novedades(d); pintar(d); pintarHoja(); });
+  setInterval(function(){ if (yo){ var d = S.leer(); novedades(d); pintar(d); pintarHoja(); } }, 20000);
+  if (yo) entrar(); else pintarPin();
+})();
+</script>
+</body>
+</html>
