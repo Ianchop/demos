@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>proyecto, café y cerámica en viamonte 50</title>
+<meta name="description" content="Café, cerámica, objetos y arquitectura en Bahía Blanca. Viamonte 50, de lunes a sábado, a la mañana y a la tarde. Con patio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="proyecto">
+<meta property="og:description" content="café, cerámica, objetos y arquitectura. hay lugar en el patio.">
+<meta property="og:image" content="https://ianchop.github.io/demos/proyecto-cafe/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/proyecto-cafe/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="proyecto">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="librerias/lenis.css">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="propio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"proyecto","address":{"@type":"PostalAddress","streetAddress":"viamonte 50","addressLocality":"Bahía Blanca","addressRegion":"Buenos Aires","postalCode":"B8000","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.7222994,"longitude":-62.2723236},"servesCuisine":["Café de especialidad","Pastelería"],"openingHours":["Mo-Fr 08:00-13:00","Mo-Fr 16:30-20:00","Sa 09:00-13:00","Sa 17:00-20:30"],"url":"https://ianchop.github.io/demos/proyecto-cafe/","hasMenu":"https://ianchop.github.io/demos/proyecto-cafe/#carta","image":"https://ianchop.github.io/demos/proyecto-cafe/og.jpg","sameAs":["https://www.instagram.com/somosproyecto.cafe/"]}
+</script>
+<script>
+  // antes de pintar: con movimiento y 3D, o la versión quieta
+  (function(){
+    var h = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+    var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
+    h.classList.add(mov ? 'mov' : 'quieta');
+    if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/cafe3d.min.js'; document.head.appendChild(l); }
+  })();
+</script>
+</head>
+<body class="proyecto-cafe">
+
+<div class="carga" aria-hidden="true"><div class="carga-cielo"></div><svg class="carga-sol" viewBox="-50 -50 100 100"><path fill-rule="evenodd" d="M-40 -48H-14V-36A40 40 0 1 1 -14 28V48H-40ZM10 -24A20 20 0 1 0 10 16A20 20 0 1 0 10 -24Z"/></svg><i class="carga-tierra"></i><span class="carga-hora">5:30</span></div>
+
+<header class="barra" data-tono="oscuro">
+  <a class="marca" href="#viaje" aria-label="proyecto, volver arriba">
+    <svg class="gallo" viewBox="180 826 404 442" aria-hidden="true"><path class="gA" d="M237 838H312V872A148 148 0 1 1 312 1104V1256H237ZM380 912A76 76 0 1 0 380 1064A76 76 0 1 0 380 912Z"/></svg>
+    <svg class="nombre" viewBox="0 -76 415.8 100" aria-hidden="true"><use href="#nombre"/></svg>
+  </a>
+  <nav><a href="#carta">Carta</a><a href="#visita">Cómo llegar</a></nav>
+</header>
+
+<!-- EL ESCENARIO: queda fijo detrás de la página. Fondo, palabras gigantes, 3D y textos cortos. -->
+<div class="escenario">
+  <div class="cielo" aria-hidden="true"><i class="c0"></i><i class="c1"></i><i class="t1"></i><i class="c2"></i><i class="t2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><canvas class="cd" width="180" height="360"></canvas></div>
+  <i class="disco"></i>
+  <div class="lemas" aria-hidden="true">
+    <div class="lema l1" data-tono="oscuro"><b class="p">proyecto</b><b class="p">café</b></div>
+    <div class="lema l2" data-tono="claro"><b class="p">en</b><b class="p">obra</b></div>
+    <div class="lema l3" data-tono="claro"><b class="p">a</b><b class="p">plomo</b></div>
+    <div class="lema l4" data-tono="oscuro"><b class="p">vista</b><b class="p">de frente</b></div>
+    <div class="lema l5" data-tono="oscuro"><b class="p">vista</b><b class="p">en planta</b></div>
+    <div class="lema l6" data-tono="oscuro"><b class="p">llevate</b><b class="p">una pieza</b></div>
+    <div class="momento"><b class="p"></b></div>
+  </div>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="notas">
+    <div class="nota  " aria-hidden="true"><p>café, cerámica, objetos y arquitectura en viamonte&nbsp;50, bahía&nbsp;blanca.</p><p class="estado" data-estado></p></div>
+    <div class="nota claro " aria-hidden="true"><p>primero se rompe todo. después se construye.</p></div>
+    <div class="nota claro " aria-hidden="true"><p>espresso, latte de pistacho o una lágrima que es lágrima de verdad.</p></div>
+    <div class="nota  " aria-hidden="true"><p>taza rosa con el asa azul, igual que las mesas y las sillas.</p></div>
+    <div class="nota  " aria-hidden="true"><p>son las ocho. proyecto abre de lunes a sábado y corta al mediodía.</p></div>
+    <div class="nota elegir ">
+      <div class="tarros" role="radiogroup" aria-label="elegí por dónde seguir"></div>
+      <div class="ficha" aria-live="polite"><p class="ficha-origen"></p><p class="ficha-gusto"></p></div>
+      <a class="boton" data-pedir target="_blank" rel="noopener"><span></span><b class="ficha-precio"></b></a>
+    </div>
+  </div>
+  <div class="pie-escena" aria-hidden="true"><span class="reloj"></span><i class="linea"><b></b></i><span class="etapa">Bajá</span></div>
+</div>
+
+<main>
+  <section id="viaje">
+    <!-- lo mismo que cuenta la escena, para lectores de pantalla y para la versión quieta -->
+    <div class="relato">
+      <article class=""><h1>proyecto café</h1><div><p>café, cerámica, objetos y arquitectura en viamonte&nbsp;50, bahía&nbsp;blanca.</p><p class="estado" data-estado></p></div><img data-src="img/grano.webp" alt="un grano de café tostado"></article>
+      <article class=""><h2>en obra</h2><div><p>primero se rompe todo. después se construye.</p></div><img data-src="img/molido.webp" alt="el grano deshaciéndose en molienda"></article>
+      <article class="osc"><h2>a plomo</h2><div><p>espresso, latte de pistacho o una lágrima que es lágrima de verdad.</p></div><img data-src="img/gota.webp" alt="el café cayendo del portafiltro"></article>
+      <article class="chorro"><h2>vista de frente</h2><div><p>taza rosa con el asa azul, igual que las mesas y las sillas.</p></div><img data-src="img/taza.webp" alt="una taza rosa con el asa azul llenándose de café"></article>
+      <article class="cuadrada"><h2>vista en planta</h2><div><p>son las ocho. proyecto abre de lunes a sábado y corta al mediodía.</p></div><img data-src="img/espuma.webp" alt="un café con leche visto de arriba, con la p de proyecto dibujada"></article>
+      <article class="ancha"><h2>llevate una pieza</h2><ul class="opciones-lista"></ul><img data-src="img/final.webp" alt="un jarrón de cerámica junto a la taza"></article>
+    </div>
+  </section>
+
+  <section id="casa" data-tono="claro">
+    <p class="cuento">manuela y amparo hicieron un lugar que es varios a la vez: café, taller de cerámica, almacén de objetos y estudio. mesas rosa chicle, sillas azul cobalto y un patio con enredadera.</p>
+    <div class="opinion">
+      <p>lo que más se repite: que te sentís como en casa, que el patio es lindo y que el café sale bien.</p>
+      <a class="puntaje" href="https://www.google.com/maps/search/?api=1&amp;query=proyecto.cafe+Viamonte+50+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><b>4,7</b><span>en Google,<br>con&nbsp;34&nbsp;opiniones</span></a>
+    </div>
+    <svg class="chorreado" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V40H1120V51H1040V62H960V73H880V84H800V95H720V106H640V117H560V128H480V139H400V150H320V161H240V172H160V183H80V194H0V0Z"/></svg>
+  </section>
+
+  <section id="dia" data-tono="oscuro">
+    <div class="dia-ui">
+      <h2 class="oculto">Qué pedir según la hora</h2>
+      <div class="dia-panel">
+        <p class="dia-hora"><span class="dia-reloj"></span><span class="dia-frase"></span></p>
+        <ul class="dia-ideas"></ul>
+        <!-- la hora avanza sola al bajar; el puntito también se puede arrastrar -->
+        <div class="dia-barra"><span aria-hidden="true">8</span><div class="dia-linea"><b></b><input id="sol" type="range" min="8" max="20" step="any" value="8" aria-label="Hora del día, de 8 a 20"></div><span aria-hidden="true">20</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta" data-tono="oscuro">
+    <div class="toldo" aria-hidden="true"><span class="cota">viamonte 50</span></div>
+    <div class="carta-caja">
+      <div class="carta-titulo"><h2>la carta</h2><p>los precios, en el mostrador.</p></div>
+      <div class="solapas" role="tablist" aria-label="Partes de la carta"></div>
+      <div class="hoja" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="especiales" data-tono="oscuro">
+<div class="esp-texto">
+      <h2>mucho más que café</h2>
+      <p>siempre hay algo en marcha en la mesa larga. preguntá qué toca esta semana.</p>
+      <p class="esp-links"><a class="boton" href="https://www.instagram.com/somosproyecto.cafe/" target="_blank" rel="noopener">preguntar por la próxima fecha</a></p>
+    </div>
+    <div class="planos">
+      <figure><svg class="plano" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 62C78 48 48 46 26 54V146C48 138 78 140 100 154"/><path d="M100 62C122 48 152 46 174 54V146C152 138 122 140 100 154"/><path d="M100 62V154"/><path d="M42 74C56 70 72 72 84 78M42 92C56 88 72 90 84 96M42 110C56 106 72 108 84 114"/><path d="M116 78C128 72 144 70 158 74M116 96C128 90 144 88 158 92"/><path class="fina" d="M26 176L174 176M26 170v12M174 170v12"/><text x="100" y="192">abierto</text></svg><figcaption><b>anticlub</b>leer acompañado, con la librería don quijote.</figcaption></figure>
+      <figure><svg class="plano" viewBox="0 0 200 200" aria-hidden="true"><path d="M66 26H134C138 70 128 98 100 100C72 98 62 70 66 26Z"/><path d="M100 100V160"/><path d="M70 162H130"/><path d="M65 56H135"/><circle cx="88" cy="74" r="4"/><circle cx="104" cy="82" r="3"/><path class="fina" d="M166 26L166 162M160 26h12M160 162h12"/><text x="184" y="94" transform="rotate(-90 184 94)">vol. 1</text></svg><figcaption><b>fuera de carta</b>una noche de vino, con sommelier.</figcaption></figure>
+      <figure><svg class="plano" viewBox="0 0 200 200" aria-hidden="true"><path d="M84 26H116"/><path d="M84 26C84 52 88 58 76 72C54 94 52 134 78 162H122C148 134 146 94 124 72C112 58 116 52 116 26"/><path d="M58 104H142M56 118H144"/><path d="M100 18V170" stroke-dasharray="none"/><path class="fina" d="M58 184L142 184M58 178v12M142 178v12"/><text x="100" y="198">a mano</text></svg><figcaption><b>cerámica</b>ensuciarse las manos y llevarse la pieza.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="visita" data-tono="oscuro">
+    <h2 class="corre"><span>hay lugar en el patio</span></h2>
+    <div class="visita-caja">
+      <div class="mapa"><svg viewBox="-165 -168 330 336" role="img" aria-label="Mapa: proyecto está en Viamonte 50, a metros de Av. Colón"><g class="aparece"></g><path class="m-calle aparece" d="M146 -65L-32 -239M-329 -327L49 33M49 33L253 228M61 240L-49 132M161 -249L64 -145L-127 53L-222 148M250 37L146 -65M-200 170L-142 229M245 -165L-49 132L-142 229M-235 -49L-221 -49L-216 -51L-129 -136L-32 -239M61 240L250 37M-49 132L-127 53L-235 -49"/><g class="aparece"><text class="m-texto" transform="translate(-73 -83) rotate(43.7)" dy="3.9">Viamonte</text><text class="m-texto" transform="translate(-108 33) rotate(-46.3)" dy="3.9">Moreno</text><text class="m-texto" transform="translate(88 70) rotate(43.5)" dy="3.9">Darregueira</text><text class="m-texto" transform="translate(108 -26) rotate(-45.2)" dy="3.9">Av. Colón</text><text class="m-texto" transform="translate(-66 115) rotate(45.6)" dy="3.9">Terrada</text><text class="m-texto" transform="translate(90 -119) rotate(44.3)" dy="3.9">Castelli</text><text class="m-texto" transform="translate(-144 -123) rotate(-44.6)" dy="3.9">Rondeau</text></g><g class="punto"><circle class="m-pin" r="23"/><g class="m-marca" transform="scale(0.0656) translate(-382.0 -1047.0)"><path class="gA" d="M237 838H312V872A148 148 0 1 1 312 1104V1256H237ZM380 912A76 76 0 1 0 380 1064A76 76 0 1 0 380 912Z"/></g></g><text class="m-osm" x="158" y="163" text-anchor="end">© OpenStreetMap</text></svg></div>
+      <div class="datos">
+        <p class="direccion">viamonte 50<span>a metros de av. colón, bahía blanca</span></p><p class="estado" data-estado="0"></p><dl class="horas" data-casa="0"></dl><p class="acceso">entrada, salón, baño y estacionamiento con acceso para silla de ruedas.</p><p class="datos-links"><a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=proyecto.cafe%2C%20Viamonte%2050%2C%20Bah%C3%ADa%20Blanca" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.instagram.com/somosproyecto.cafe/" target="_blank" rel="noopener">escribirles por instagram</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-tono="claro">
+  <svg class="gallo" viewBox="180 826 404 442" aria-hidden="true"><path class="gA" d="M237 838H312V872A148 148 0 1 1 312 1104V1256H237ZM380 912A76 76 0 1 0 380 1064A76 76 0 1 0 380 912Z"/></svg>
+  <svg class="nombre" viewBox="0 -76 415.8 100" role="img" aria-label="proyecto"><use href="#nombre"/></svg>
+  <p>Página de muestra, hecha para que proyecto la vea. Todavía no es su página oficial.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="nombre"><path class="gA" d="M33.4 1Q28.5 1 24.4 -0.9Q20.3 -2.8 17.7 -6.2Q15.1 -9.5 14.7 -13.8V-34.3Q15.1 -38.6 17.7 -42.1Q20.3 -45.6 24.4 -47.6Q28.5 -49.6 33.4 -49.6Q40.3 -49.6 45.7 -46.3Q51 -43 54 -37.3Q57.1 -31.6 57.1 -24.3Q57.1 -17 54 -11.3Q51 -5.6 45.7 -2.3Q40.3 1 33.4 1ZM5.4 20.5V-48.6H20.7V-36.1L18.2 -24.3L20.5 -12.5V20.5ZM30.6 -12.8Q33.9 -12.8 36.4 -14.3Q38.8 -15.8 40.2 -18.4Q41.6 -21 41.6 -24.3Q41.6 -27.7 40.2 -30.3Q38.8 -32.9 36.4 -34.4Q33.9 -35.8 30.7 -35.8Q27.5 -35.8 25.1 -34.4Q22.6 -32.9 21.2 -30.3Q19.8 -27.7 19.8 -24.3Q19.8 -21 21.1 -18.4Q22.5 -15.8 25 -14.3Q27.5 -12.8 30.6 -12.8ZM65.9 0V-48.6H81.2V0ZM81.2 -26.7 74.8 -31.7Q76.7 -40.2 81.2 -44.9Q85.7 -49.6 93.7 -49.6Q97.2 -49.6 99.8 -48.5Q102.5 -47.5 104.5 -45.3L95.4 -33.8Q94.4 -34.9 92.9 -35.5Q91.4 -36.1 89.5 -36.1Q85.7 -36.1 83.5 -33.8Q81.2 -31.4 81.2 -26.7ZM131.6 1.1Q124.1 1.1 118 -2.2Q112 -5.6 108.5 -11.4Q105 -17.2 105 -24.4Q105 -31.6 108.5 -37.3Q112 -43 118 -46.4Q124 -49.7 131.6 -49.7Q139.2 -49.7 145.2 -46.4Q151.2 -43.1 154.7 -37.4Q158.2 -31.6 158.2 -24.4Q158.2 -17.2 154.7 -11.4Q151.2 -5.6 145.2 -2.2Q139.2 1.1 131.6 1.1ZM131.6 -12.8Q134.9 -12.8 137.4 -14.2Q139.9 -15.7 141.2 -18.4Q142.6 -21 142.6 -24.4Q142.6 -27.8 141.2 -30.4Q139.8 -32.9 137.4 -34.4Q134.9 -35.8 131.6 -35.8Q128.4 -35.8 125.9 -34.4Q123.4 -32.9 122 -30.3Q120.6 -27.7 120.6 -24.3Q120.6 -21 122 -18.4Q123.4 -15.7 125.9 -14.2Q128.4 -12.8 131.6 -12.8ZM180.5 0.2 160.5 -48.6H177L189.7 -9.9H183.6L196.6 -48.6H213.1L192.3 0.2ZM168 20.5 182.6 -11 192.3 0.2 183.7 20.5ZM242.1 1.1Q234.2 1.1 228 -2.2Q221.9 -5.4 218.4 -11.2Q214.9 -17 214.9 -24.3Q214.9 -31.6 218.3 -37.4Q221.8 -43.1 227.7 -46.4Q233.6 -49.7 241 -49.7Q248.2 -49.7 253.7 -46.6Q259.2 -43.5 262.4 -38Q265.5 -32.5 265.5 -25.4Q265.5 -24.1 265.4 -22.7Q265.2 -21.2 264.8 -19.3L222.9 -19.2V-29.7L258.3 -29.8L251.7 -25.4Q251.6 -29.6 250.4 -32.4Q249.2 -35.1 246.8 -36.5Q244.5 -38 241.1 -38Q237.5 -38 234.8 -36.4Q232.2 -34.7 230.8 -31.7Q229.3 -28.7 229.3 -24.4Q229.3 -20.1 230.8 -17.1Q232.4 -14 235.2 -12.4Q238.1 -10.7 242 -10.7Q245.6 -10.7 248.5 -12Q251.4 -13.2 253.6 -15.7L262 -7.3Q258.4 -3.1 253.3 -1Q248.2 1.1 242.1 1.1ZM297.4 1.1Q289.9 1.1 283.8 -2.2Q277.7 -5.5 274.2 -11.3Q270.7 -17.1 270.7 -24.3Q270.7 -31.6 274.2 -37.4Q277.8 -43.1 283.9 -46.4Q290 -49.7 297.6 -49.7Q303.3 -49.7 308.1 -47.8Q312.8 -45.8 316.5 -41.9L306.7 -32.1Q305 -34 302.8 -34.9Q300.5 -35.8 297.6 -35.8Q294.3 -35.8 291.8 -34.4Q289.2 -32.9 287.8 -30.4Q286.3 -27.8 286.3 -24.4Q286.3 -21 287.8 -18.4Q289.2 -15.8 291.8 -14.3Q294.4 -12.8 297.6 -12.8Q300.6 -12.8 303 -13.9Q305.3 -14.9 307 -16.8L316.7 -7Q312.9 -3 308.1 -0.9Q303.3 1.1 297.4 1.1ZM330.6 0V-68.7H345.9V0ZM319.6 -35.6V-48.6H356.9V-35.6ZM387 1.1Q379.5 1.1 373.5 -2.2Q367.4 -5.6 363.9 -11.4Q360.4 -17.2 360.4 -24.4Q360.4 -31.6 363.9 -37.3Q367.4 -43 373.4 -46.4Q379.4 -49.7 387 -49.7Q394.6 -49.7 400.6 -46.4Q406.6 -43.1 410.1 -37.4Q413.6 -31.6 413.6 -24.4Q413.6 -17.2 410.1 -11.4Q406.6 -5.6 400.6 -2.2Q394.6 1.1 387 1.1ZM387 -12.8Q390.3 -12.8 392.8 -14.2Q395.3 -15.7 396.7 -18.4Q398 -21 398 -24.4Q398 -27.8 396.6 -30.4Q395.2 -32.9 392.8 -34.4Q390.3 -35.8 387 -35.8Q383.8 -35.8 381.3 -34.4Q378.8 -32.9 377.4 -30.3Q376 -27.7 376 -24.3Q376 -21 377.4 -18.4Q378.8 -15.7 381.3 -14.2Q383.8 -12.8 387 -12.8Z"/></g></defs></svg>
+
+<script src="carta.js"></script>
+<script src="horario.js"></script>
+<script src="logo.js"></script>
+<script src="marca.js"></script>
+<script src="librerias/gsap.min.js"></script>
+<script src="librerias/ScrollTrigger.min.js"></script>
+<script src="librerias/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

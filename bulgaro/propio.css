@@ -1,0 +1,25 @@
+/* BÚLGARO: verde del cartel, azulejo blanco y barro. */
+:root{
+  --noche:#0f261c;--cafe:#1f4a36;--tinta:#1b3d2d;--tierra:#17181a;--teja:#24573f;--toldo:#17181a;--crema:#f4f3ee;--papel:#f7f6f1;--arena:#e4e8df;
+  --claro:#eef0e2;--sol:#f7ecd0;--punt:#a9c1ae;--suave2:#50665a;--pie:#a9c1ae;--sobre-teja:#f4f3ee;--sobre-tierra:#f4f3ee;--corre:#24573f;
+  --mapa:#e1e8dd;--calle:#fbfbf7;--plaza:#b7ccb6;--edificio:#c9d4c4;--alba:linear-gradient(#17382a,#5f8468 58%,#e6d3a4);--dia-quieto:linear-gradient(#fff,#c9d6c3);
+  --q1:radial-gradient(circle at 50% 60%,#fdfdf9,#c3d1bf);--q2:radial-gradient(circle at 50% 60%,#2d5f47,#0d1f17);
+  --titulo:"Krona One",Arial,sans-serif;--texto:"Work Sans",system-ui,sans-serif;--ls:-.045em;--alto-t:1;--esquina:2px;--alto-nombre:19px;
+  --talle-frase:clamp(23px,5.7vw,48px);--alto-frase:1.3;--ls-frase:-.03em;--talle-esp:clamp(34px,8.6vw,82px);
+  --azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='88'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.085' stroke-width='3'%3E%3Cpath d='M0 0H132M0 44H132M0 0V44M66 44V88'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-opacity='.75' stroke-width='2' fill='none'%3E%3Cpath d='M4 4H128M70 48H132M0 48H62'/%3E%3C/g%3E%3C/svg%3E");
+}
+.gallo{display:none} .tarros button{font-size:19px} .precios b{font-size:26px} .direccion{font-size:clamp(34px,9vw,60px)} .carta-titulo h2{font-size:clamp(44px,12.5vw,120px)} .corre{font-size:clamp(70px,19vw,220px)} .puntaje b{font-size:clamp(58px,15vw,100px)} .dia-reloj{font-size:clamp(40px,11vw,58px)} .boton b{font-size:19px}
+/* fondo de cada parte del recorrido */
+.cielo .c0{background:var(--azulejo),radial-gradient(75vmax 58vmax at 50% 47%,#fff 0,#eef0e8 40%,#c5d0c1 100%)}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#dfe8dc 0,#b9cbb8 50%,#96b09a 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#6d9179 0,#356a50 50%,#1f4a36 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#2b664a 0,#173a2a 42%,#0b1b14 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 48%,#f2e6df 0,#dfc3b8 48%,#c99c8f 100%)}
+.cielo .c4{background:var(--azulejo),radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#f5f5ef 46%,#d6ddd1 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#f3e5dd 0,#e3c8bc 46%,#c99c8f 100%)}
+/* el toldo negro de la puerta */
+.toldo{height:78px;background:var(--toldo);display:flex;align-items:center;justify-content:center;border-bottom:1px solid #000} .toldo .nombre{height:20px;color:var(--crema)}
+#carta{background:var(--papel)} .barra.lona{color:var(--crema);background:var(--toldo)}
+/* club y eventos */
+#especiales{display:grid;gap:56px} .pila{width:min(100%,400px);height:auto;margin:auto;overflow:hidden} .pila .b{fill:#b98a63} .pila .v{fill:#a4bfab} .pila .r{fill:#c99c8f} .pila .n{fill:#33363a} .pila .o{fill:none;stroke-width:17;stroke-linecap:round}
+@media(min-width:900px){#especiales{grid-template-columns:1.15fr 1fr;align-items:end;gap:60px}}

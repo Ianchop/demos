@@ -1,0 +1,27 @@
+/* PROYECTO: papel cuadriculado, azul cobalto y rosa chicle. Todo en minúscula, como escriben ellas. */
+:root{
+  --noche:#0d1647;--cafe:#2941bc;--tinta:#2941bc;--tierra:#f3c6bf;--teja:#2941bc;--toldo:#2941bc;--crema:#fff;--papel:#fff;--arena:#eef0fb;
+  --claro:#fff;--sol:#fff0ea;--punt:#f5b9b0;--suave2:#4c5690;--pie:#c6cef5;--sobre-teja:#fff;--sobre-tierra:#1d2f96;--corre:#e8705f;
+  --mapa:#eef0fb;--calle:#fff;--plaza:#bfe0cb;--edificio:#d5dbf6;--alba:linear-gradient(#1d2f8f,#e8705f 58%,#fbe0da);--dia-quieto:linear-gradient(#fff,#f3cfc9);
+  --q1:radial-gradient(circle at 50% 60%,#fff,#dfe4fa);--q2:radial-gradient(circle at 50% 60%,#2f49cc,#0d1647);
+  --titulo:Outfit,"Century Gothic",sans-serif;--texto:"IBM Plex Sans",system-ui,sans-serif;--peso:800;--ls:-.045em;--alto-t:.94;--medio:600;--esquina:0px;--alto-nombre:22px;--cuerpo:18px;
+  --peso-frase:700;--talle-frase:clamp(30px,7.6vw,66px);--alto-frase:1.12;--ls-frase:-.035em;--talle-esp:clamp(54px,14.4vw,136px);
+  --cuad:linear-gradient(rgb(41 65 188/.15) 0 0) 0 0/100% 1.5px,linear-gradient(90deg,rgb(41 65 188/.13) 1.5px,transparent 1.5px) 50% 0/36px 36px,linear-gradient(rgb(41 65 188/.13) 1.5px,transparent 1.5px) 50% 0/36px 36px;
+  --cuadb:linear-gradient(90deg,rgb(255 255 255/.15) 1.5px,transparent 1.5px) 50% 0/36px 36px,linear-gradient(rgb(255 255 255/.15) 1.5px,transparent 1.5px) 50% 0/36px 36px;
+}
+body{text-transform:lowercase} .nota{font-size:18px}
+.cielo .c0{background:var(--cuad),radial-gradient(80vmax 60vmax at 50% 47%,#fff 0,#fdfdff 50%,#e9ecfb 100%)}
+.cielo .c1{background:var(--cuadb),radial-gradient(80vmax 60vmax at 50% 40%,#3d57d6 0,#2941bc 50%,#1c2f95 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#f6b1a5 0,#e8705f 48%,#a83f4c 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#2a40b0 0,#14206a 42%,#080e33 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 48%,#fdeeeb 0,#f6d2cb 46%,#e9aba1 100%)}
+.cielo .c4{background:var(--cuad),radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fdfdff 50%,#e6eafb 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#fff 0,#e9edff 48%,#c6cff8 100%)}
+/* la carta acotada, como un plano */
+.toldo{height:104px;position:relative;background:linear-gradient(var(--toldo) 0 0) 0 0/100% 58px no-repeat} .cota{position:absolute;left:var(--m);right:var(--m);top:72px;height:22px;display:flex;align-items:center;gap:12px;border-inline:2px solid;color:#2941bc;font:500 14px/1 "IBM Plex Mono",monospace} .cota::before,.cota::after{content:"";flex:1;height:2px;background:currentColor}
+.barra.lona{color:#fff;background:var(--toldo)} #carta{background:var(--cuad),#fff} .solapas{background:#fff;box-shadow:0 1.5px 0 rgb(41 65 188/.4)}
+.dia-reloj{letter-spacing:-.05em}
+/* los planos que se dibujan */
+#especiales{display:grid;gap:44px} .planos{display:grid;gap:34px;width:100%} .planos figure{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:20px;align-items:center} .planos figcaption b{display:block;font:var(--peso) 25px/1.05 var(--titulo);letter-spacing:-.035em;margin-bottom:5px} .plano{width:100%;height:auto;overflow:visible;background:var(--cuad),#fff} .plano path,.plano circle,.plano line{fill:none;stroke:#2941bc;stroke-width:3;stroke-linejoin:round} .plano .fina{stroke:#e8705f;stroke-width:2} .plano text{font:500 13px "IBM Plex Mono",monospace;fill:#e8705f;text-anchor:middle}
+@media(min-width:900px){#especiales{gap:60px} .planos{grid-template-columns:repeat(3,1fr);gap:40px} .planos figure{grid-template-columns:1fr;align-items:start} .planos figcaption b{font-size:32px}}
+@media(max-width:389px){.tarros button{font-size:17.5px;white-space:nowrap}}

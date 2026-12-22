@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Búlgaro, café de especialidad en Zapiola 15</title>
+<meta name="description" content="Café de especialidad en Bahía Blanca: espresso, filtrado, fríos y café por cuarto kilo, en grano o molido. Zapiola 15, de lunes a sábado.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef0e8">
+<meta property="og:title" content="Búlgaro, café en Zapiola 15">
+<meta property="og:description" content="Espresso, filtrado y café por cuarto, en grano o molido. Bajá y mirá cómo se hace.">
+<meta property="og:image" content="https://ianchop.github.io/demos/bulgaro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/bulgaro/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Búlgaro">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="librerias/lenis.css">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="propio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Búlgaro","telephone":"+542915661373","address":{"@type":"PostalAddress","streetAddress":"Zapiola 15","addressLocality":"Bahía Blanca","addressRegion":"Buenos Aires","postalCode":"B8000","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.7139625,"longitude":-62.261655},"servesCuisine":["Café de especialidad","Pastelería"],"openingHours":["Mo-Fr 07:30-20:00","Sa 08:30-12:30","Sa 16:00-20:00"],"url":"https://ianchop.github.io/demos/bulgaro/","hasMenu":"https://ianchop.github.io/demos/bulgaro/#carta","image":"https://ianchop.github.io/demos/bulgaro/og.jpg","sameAs":["https://www.instagram.com/bulgarocoffee/"]}
+</script>
+<script>
+  // antes de pintar: con movimiento y 3D, o la versión quieta
+  (function(){
+    var h = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+    var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
+    h.classList.add(mov ? 'mov' : 'quieta');
+    if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/cafe3d.min.js'; document.head.appendChild(l); }
+  })();
+</script>
+</head>
+<body class="bulgaro">
+
+<div class="carga" aria-hidden="true"><div class="carga-cielo"></div><svg class="carga-sol" viewBox="-50 -50 100 100"><circle r="50"/></svg><i class="carga-tierra"></i><span class="carga-hora">5:00</span></div>
+
+<header class="barra" data-tono="oscuro">
+  <a class="marca" href="#viaje" aria-label="Búlgaro, volver arriba">
+    <svg class="gallo" viewBox="-14.1 -96 120 120" aria-hidden="true"><path class="gA" d="M-14.1 -36a60 60 0 1 0 120 0a60 60 0 1 0 -120 0Z"/><path class="gB" d="M19.9 -66H50.1Q55.6 -66 59.7 -64.8Q63.9 -63.6 66.6 -61.6Q69.3 -59.5 70.6 -56.7Q71.9 -53.8 71.9 -50.5Q71.9 -45.2 68.5 -41.1Q72.4 -38.8 74.3 -35.1Q76.2 -31.4 76.2 -26.7Q76.2 -22.8 74.9 -19.6Q73.6 -16.4 70.9 -14.2Q68.2 -11.9 64.1 -10.7Q60 -9.5 54.5 -9.5H19.9ZM54.5 -44.3Q56 -44.3 57.4 -44.2Q59.8 -46.5 59.8 -49.5Q59.8 -52.5 57.4 -54.2Q55 -55.9 50.4 -55.9H31.4V-44.3ZM54.7 -19.5Q59.4 -19.5 61.8 -21.5Q64.2 -23.4 64.2 -27.1Q64.2 -30.7 61.8 -32.7Q59.4 -34.7 54.7 -34.7H31.4V-19.5Z"/></svg>
+    <svg class="nombre" viewBox="0 -76 640.7 80" aria-hidden="true"><use href="#nombre"/></svg>
+  </a>
+  <nav><a href="#carta">Carta</a><a href="#visita">Cómo llegar</a></nav>
+</header>
+
+<!-- EL ESCENARIO: queda fijo detrás de la página. Fondo, palabras gigantes, 3D y textos cortos. -->
+<div class="escenario">
+  <div class="cielo" aria-hidden="true"><i class="c0"></i><i class="c1"></i><i class="t1"></i><i class="c2"></i><i class="t2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><canvas class="cd" width="180" height="360"></canvas></div>
+  <i class="disco"></i>
+  <div class="lemas" aria-hidden="true">
+    <div class="lema l1" data-tono="oscuro"><b class="p">BUL</b><b class="p">GARO</b></div>
+    <div class="lema l2" data-tono="oscuro"><b class="p">De la</b><b class="p">tolva</b></div>
+    <div class="lema l3" data-tono="claro"><b class="p">Gota</b><b class="p">a gota</b></div>
+    <div class="lema l4" data-tono="oscuro"><b class="p">Taza</b><b class="p">de barro</b></div>
+    <div class="lema l5" data-tono="oscuro"><b class="p">Alma</b><b class="p">de mundo</b></div>
+    <div class="lema l6" data-tono="oscuro"><b class="p">Para</b><b class="p">llevar</b></div>
+    <div class="momento"><b class="p"></b></div>
+  </div>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="notas">
+    <div class="nota  " aria-hidden="true"><p>Café de especialidad en Zapiola&nbsp;15, Bahía&nbsp;Blanca.</p><p class="estado" data-estado></p></div>
+    <div class="nota  " aria-hidden="true"><p>El café está en la tolva. Te lo llevás en grano o te lo muelen ahí.</p></div>
+    <div class="nota claro " aria-hidden="true"><p>Espresso, filtrado o frío. El de la tolva cambia: preguntá cuál hay hoy.</p></div>
+    <div class="nota  " aria-hidden="true"><p>Las tazas son de cerámica, hechas a mano, con el borde de barro sin esmaltar.</p></div>
+    <div class="nota  " aria-hidden="true"><p>Son las siete y media. Búlgaro abre de lunes a sábado.</p></div>
+    <div class="nota elegir ">
+      <div class="tarros" role="radiogroup" aria-label="Elegí cómo lo querés"></div>
+      <div class="ficha" aria-live="polite"><p class="ficha-origen"></p><p class="ficha-gusto"></p></div>
+      <a class="boton" data-pedir target="_blank" rel="noopener"><span></span><b class="ficha-precio"></b></a>
+    </div>
+  </div>
+  <div class="pie-escena" aria-hidden="true"><span class="reloj"></span><i class="linea"><b></b></i><span class="etapa">Bajá</span></div>
+</div>
+
+<main>
+  <section id="viaje">
+    <!-- lo mismo que cuenta la escena, para lectores de pantalla y para la versión quieta -->
+    <div class="relato">
+      <article class=""><h1>BUL<wbr>GARO</h1><div><p>Café de especialidad en Zapiola&nbsp;15, Bahía&nbsp;Blanca.</p><p class="estado" data-estado></p></div><img data-src="img/grano.webp" alt="Un grano de café tostado"></article>
+      <article class=""><h2>De la tolva</h2><div><p>El café está en la tolva. Te lo llevás en grano o te lo muelen ahí.</p></div><img data-src="img/molido.webp" alt="El grano deshaciéndose en molienda"></article>
+      <article class="osc"><h2>Gota a gota</h2><div><p>Espresso, filtrado o frío. El de la tolva cambia: preguntá cuál hay hoy.</p></div><img data-src="img/gota.webp" alt="El café cayendo del portafiltro"></article>
+      <article class="chorro"><h2>Taza de barro</h2><div><p>Las tazas son de cerámica, hechas a mano, con el borde de barro sin esmaltar.</p></div><img data-src="img/taza.webp" alt="Una taza de gres verde agua llenándose de café"></article>
+      <article class="cuadrada"><h2>Alma de mundo</h2><div><p>Son las siete y media. Búlgaro abre de lunes a sábado.</p></div><img data-src="img/espuma.webp" alt="Un café con leche visto de arriba, con una hoja dibujada"></article>
+      <article class="ancha"><h2>Para llevar</h2><ul class="opciones-lista"></ul><img data-src="img/final.webp" alt="Un paquete verde de Búlgaro junto a la taza"></article>
+    </div>
+  </section>
+
+  <section id="casa" data-tono="claro">
+    <p class="cuento">Tomás y Genaro son amigos desde primer grado. En septiembre de 2022 abrieron Búlgaro en Zapiola 15: azulejo blanco afuera, barra negra adentro y un patio.</p>
+    <div class="opinion">
+      <p>En las opiniones se repite lo mismo: la carta es corta y todo sale bien. Nombran el café, el alfajor, la música y el patio.</p>
+      <a class="puntaje" href="https://www.google.com/maps/search/?api=1&amp;query=Bulgaro+Zapiola+15+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><b>4,9</b><span>en Google,<br>con&nbsp;271&nbsp;opiniones</span></a>
+    </div>
+    <svg class="chorreado" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V56H1100V150H1000V56H900V104H800V56H700V188H600V104H500V56H400V150H300V104H200V56H100V104H0Z"/></svg>
+  </section>
+
+  <section id="dia" data-tono="oscuro">
+    <div class="dia-ui">
+      <h2 class="oculto">Qué pedir según la hora</h2>
+      <div class="dia-panel">
+        <p class="dia-hora"><span class="dia-reloj"></span><span class="dia-frase"></span></p>
+        <ul class="dia-ideas"></ul>
+        <!-- la hora avanza sola al bajar; el puntito también se puede arrastrar -->
+        <div class="dia-barra"><span aria-hidden="true">7:30</span><div class="dia-linea"><b></b><input id="sol" type="range" min="7.5" max="20" step="any" value="7.5" aria-label="Hora del día, de 7:30 a 20"></div><span aria-hidden="true">20</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta" data-tono="oscuro">
+    <div class="toldo" aria-hidden="true"><svg class="nombre" viewBox="0 -76 640.7 80"><use href="#nombre"/></svg></div>
+    <div class="carta-caja">
+      <div class="carta-titulo"><h2>La carta</h2><p>Es corta. Los precios, en el mostrador.</p></div>
+      <div class="solapas" role="tablist" aria-label="Partes de la carta"></div>
+      <div class="hoja" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="especiales" data-tono="claro">
+<div class="esp-texto">
+      <h2>El club y la barra que viaja</h2>
+      <p>Con Bulgaro Club sumás puntos cada vez que venís.</p>
+      <p>Y si hay casamiento o encuentro en el trabajo, la barra va adonde estés: los mismos baristas, el mismo café.</p>
+      <p class="esp-links"><a class="boton crema" href="https://forms.gle/6UsfVFaJzrzbfS8h7" target="_blank" rel="noopener">Pedir la barra</a><a class="enlace" href="https://www.bulgaroclub.com" target="_blank" rel="noopener">Entrar al club</a></p>
+    </div>
+    <svg class="pila" viewBox="40 -76 340 540" aria-hidden="true"><g transform="translate(0 0)"><path class="o n" d="M292 354C356 346 360 424 280 422" style="stroke:#33363a"/><path class="n" d="M92 320H292C292 380 286 432 262 448H122C98 432 92 380 92 320Z"/><path class="b" d="M88 313H296V327H88ZM128 446H256V457H128Z"/></g><g transform="translate(0 0)"><path class="o r" d="M292 214C356 206 360 284 280 282" style="stroke:#c99c8f"/><path class="r" d="M92 180H292C292 240 286 292 262 308H122C98 292 92 240 92 180Z"/><path class="b" d="M88 173H296V187H88ZM128 306H256V317H128Z"/></g><g transform="translate(0 0)"><path class="o v" d="M292 74C356 66 360 144 280 142" style="stroke:#a4bfab"/><path class="v" d="M92 40H292C292 100 286 152 262 168H122C98 152 92 100 92 40Z"/><path class="b" d="M88 33H296V47H88ZM128 166H256V177H128Z"/></g></svg>
+  </section>
+
+  <section id="visita" data-tono="oscuro">
+    <h2 class="corre"><span>Zapiola 15</span></h2>
+    <div class="visita-caja">
+      <div class="mapa"><svg viewBox="-165 -168 330 336" role="img" aria-label="Mapa: Búlgaro está en Zapiola 15, entre Dorrego y Alsina, cerca del Teatro Municipal"><g class="aparece"><path class="m-plaza" d="M157 89L194 123L201 124L212 113L212 108L174 72L167 71L156 82L157 89Z"/><path class="m-plaza" d="M133 144L157 165L164 165L169 160L170 157L169 155L144 132L141 131L137 131L132 137L131 140L133 144Z"/><path class="m-casa" d="M129 110L148 89L162 103L169 106L176 113L179 113L195 128L186 137L182 133L175 139L179 143L169 153L148 135L152 132L145 126L143 120L138 115L136 117L129 110Z"/></g><path class="m-calle aparece" d="M8 23L252 267M-88 124L-165 50L-258 -45M-225 270L223 -205M168 -146L244 -29M164 56L259 150M-83 319L244 -29M11 234L22 223L22 218L103 132L105 131L110 134L94 118L13 203L12 202L9 205L6 202L-7 215L-3 220L-18 236M224 115L162 179M-266 -245L-161 -142L-70 -50L8 23M-253 142L164 -295M104 320L-88 124M-258 -45L-161 -142L-62 -235M130 93L124 83L123 73L57 -36L32 -74L3 -127L-62 -235M135 88L129 78L123 73"/><g class="aparece"><text class="m-texto" transform="translate(-93 -73) rotate(45.5)" dy="3.9">Zapiola</text><text class="m-texto" transform="translate(50 66) rotate(45.4)" dy="3.9">Dorrego</text><text class="m-texto" transform="translate(-59 94) rotate(-46.4)" dy="3.9">Yrigoyen</text><text class="m-texto" transform="translate(14 -106) rotate(61.2)" dy="3.9">Av. Alem</text><text class="m-texto" transform="translate(-132 15) rotate(-46.4)" dy="3.9">Sarmiento</text><text class="m-texto" transform="translate(147 74) rotate(-47)" dy="3.9">Alsina</text><text class="m-texto" transform="translate(-130 84) rotate(44.2)" dy="3.9">Alvarado</text><text class="m-texto" transform="translate(-75 139) rotate(46.2)" dy="3.9">Lamadrid</text><text class="m-grande" x="106" y="121">Teatro Municipal</text></g><g class="punto"><circle class="m-pin" r="23"/><g class="m-marca" transform="scale(0.2417) translate(-45.9 36.0)"><path class="gA" d="M-14.1 -36a60 60 0 1 0 120 0a60 60 0 1 0 -120 0Z"/><path class="gB" d="M19.9 -66H50.1Q55.6 -66 59.7 -64.8Q63.9 -63.6 66.6 -61.6Q69.3 -59.5 70.6 -56.7Q71.9 -53.8 71.9 -50.5Q71.9 -45.2 68.5 -41.1Q72.4 -38.8 74.3 -35.1Q76.2 -31.4 76.2 -26.7Q76.2 -22.8 74.9 -19.6Q73.6 -16.4 70.9 -14.2Q68.2 -11.9 64.1 -10.7Q60 -9.5 54.5 -9.5H19.9ZM54.5 -44.3Q56 -44.3 57.4 -44.2Q59.8 -46.5 59.8 -49.5Q59.8 -52.5 57.4 -54.2Q55 -55.9 50.4 -55.9H31.4V-44.3ZM54.7 -19.5Q59.4 -19.5 61.8 -21.5Q64.2 -23.4 64.2 -27.1Q64.2 -30.7 61.8 -32.7Q59.4 -34.7 54.7 -34.7H31.4V-19.5Z"/></g></g><text class="m-osm" x="158" y="-157" text-anchor="end">© OpenStreetMap</text></svg></div>
+      <div class="datos">
+        <p class="direccion">Zapiola 15<span>Cerca del Teatro Municipal, Bahía Blanca</span></p><p class="estado" data-estado="0"></p><dl class="horas" data-casa="0"></dl><p class="datos-links"><a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bulgaro%2C%20Zapiola%2015%2C%20Bah%C3%ADa%20Blanca" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.instagram.com/bulgarocoffee/" target="_blank" rel="noopener">Escribirles por Instagram</a><a class="enlace" href="tel:+542915661373">Llamar</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-tono="claro">
+  <svg class="gallo" viewBox="-14.1 -96 120 120" aria-hidden="true"><path class="gA" d="M-14.1 -36a60 60 0 1 0 120 0a60 60 0 1 0 -120 0Z"/><path class="gB" d="M19.9 -66H50.1Q55.6 -66 59.7 -64.8Q63.9 -63.6 66.6 -61.6Q69.3 -59.5 70.6 -56.7Q71.9 -53.8 71.9 -50.5Q71.9 -45.2 68.5 -41.1Q72.4 -38.8 74.3 -35.1Q76.2 -31.4 76.2 -26.7Q76.2 -22.8 74.9 -19.6Q73.6 -16.4 70.9 -14.2Q68.2 -11.9 64.1 -10.7Q60 -9.5 54.5 -9.5H19.9ZM54.5 -44.3Q56 -44.3 57.4 -44.2Q59.8 -46.5 59.8 -49.5Q59.8 -52.5 57.4 -54.2Q55 -55.9 50.4 -55.9H31.4V-44.3ZM54.7 -19.5Q59.4 -19.5 61.8 -21.5Q64.2 -23.4 64.2 -27.1Q64.2 -30.7 61.8 -32.7Q59.4 -34.7 54.7 -34.7H31.4V-19.5Z"/></svg>
+  <svg class="nombre" viewBox="0 -76 640.7 80" role="img" aria-label="Búlgaro"><use href="#nombre"/></svg>
+  <p>Página de muestra, hecha para que Búlgaro la vea. Todavía no es su página oficial.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="nombre"><path class="gA" d="M10.8 -76.3H51.6Q59.1 -76.3 64.6 -74.7Q70.2 -73.1 73.8 -70.4Q77.5 -67.6 79.3 -63.7Q81.1 -59.9 81.1 -55.5Q81.1 -48.2 76.5 -42.7Q81.7 -39.6 84.3 -34.6Q86.9 -29.6 86.9 -23.3Q86.9 -18 85.1 -13.7Q83.3 -9.4 79.7 -6.3Q76.1 -3.3 70.5 -1.6Q65 0 57.5 0H10.8ZM57.6 -47Q59.6 -47 61.5 -46.9Q64.7 -50 64.7 -54Q64.7 -58.2 61.5 -60.4Q58.3 -62.7 52 -62.7H26.3V-47ZM57.9 -13.5Q64.1 -13.5 67.4 -16.2Q70.6 -18.8 70.6 -23.7Q70.6 -28.6 67.4 -31.3Q64.1 -34.1 57.9 -34.1H26.3V-13.5ZM99.7 -76.3H115.2V-34.3Q115.2 -29.1 116.6 -25.1Q118 -21 120.8 -18.3Q123.6 -15.5 127.8 -14Q131.9 -12.6 137.5 -12.6Q142.9 -12.6 147.1 -14Q151.3 -15.5 154.1 -18.3Q156.9 -21 158.3 -25.1Q159.7 -29.1 159.7 -34.3V-76.3H175.2V-32.4Q175.2 -24.9 172.7 -18.8Q170.1 -12.6 165.3 -8.2Q160.4 -3.8 153.4 -1.4Q146.4 1 137.5 1Q128.5 1 121.5 -1.4Q114.5 -3.8 109.6 -8.2Q104.8 -12.6 102.2 -18.8Q99.7 -24.9 99.7 -32.4ZM194 -76.3H209.5V-13.6H253.9V0H194ZM263.7 -38.9Q263.7 -46.9 266.7 -53.9Q269.7 -60.9 275.5 -66.1Q281.3 -71.3 289.8 -74.3Q298.3 -77.2 309.2 -77.2Q313.2 -77.2 317.2 -76.8Q321.1 -76.4 325 -75.5Q328.9 -74.7 332.6 -73.3Q336.3 -72 339.6 -70.1L332.5 -58.4Q330.5 -59.6 327.9 -60.5Q325.4 -61.5 322.5 -62.1Q319.6 -62.8 316.5 -63.1Q313.4 -63.5 310.3 -63.5Q303 -63.5 297.4 -61.6Q291.7 -59.8 287.8 -56.5Q283.9 -53.2 281.8 -48.6Q279.8 -44 279.8 -38.6Q279.8 -32.9 281.9 -28.2Q284.1 -23.4 288 -20Q292 -16.6 297.6 -14.7Q303.2 -12.7 310.2 -12.7Q315.7 -12.7 320.3 -14Q324.9 -15.2 328.3 -17.5Q331.7 -19.8 333.8 -23.1Q336 -26.3 336.7 -30.4H310V-43.1H350.6V-43.1L350.6 -43.1Q351.9 -37.3 351.4 -31.7Q350.9 -26.2 348.9 -21.3Q346.8 -16.4 343.2 -12.3Q339.6 -8.2 334.5 -5.2Q329.5 -2.2 323.1 -0.6Q316.7 1 309.1 1Q298.4 1 290 -2.1Q281.6 -5.2 275.7 -10.6Q269.9 -16.1 266.8 -23.3Q263.7 -30.6 263.7 -38.9ZM394.9 -76.3H411.3L448.2 0H432L425.9 -12.8H381.3L375.4 0H359.1ZM419.8 -25.6 403.3 -60.3 387.2 -25.6ZM460.1 -76.3H498.9Q507.7 -76.3 514.2 -74.5Q520.6 -72.7 524.9 -69.2Q529.1 -65.7 531.2 -60.7Q533.3 -55.8 533.3 -49.5Q533.3 -45.2 532.2 -41.4Q531.2 -37.5 529.1 -34.3Q527 -31.1 523.7 -28.6Q520.5 -26.1 516.2 -24.4L532.8 0H513.8L499.5 -21.7H499L475.6 -21.7V0H460.1ZM499.3 -35.1Q503.7 -35.1 507 -36.1Q510.3 -37.2 512.5 -39Q514.7 -40.9 515.8 -43.5Q516.9 -46.2 516.9 -49.5Q516.9 -55.9 512.5 -59.4Q508.2 -62.8 499.3 -62.8H475.6V-35.1ZM547.1 -38.4Q547.1 -47 550.2 -54.2Q553.4 -61.4 559.2 -66.5Q564.9 -71.7 572.9 -74.5Q581 -77.3 590.7 -77.3Q600.4 -77.3 608.5 -74.5Q616.6 -71.7 622.3 -66.5Q628 -61.4 631.2 -54.2Q634.4 -47 634.4 -38.4Q634.4 -29.7 631.2 -22.4Q628 -15.2 622.3 -10Q616.6 -4.7 608.5 -1.8Q600.4 1.1 590.7 1.1Q581 1.1 572.9 -1.8Q564.9 -4.7 559.2 -10Q553.4 -15.2 550.2 -22.4Q547.1 -29.7 547.1 -38.4ZM562.5 -38.4Q562.5 -32.5 564.7 -27.7Q566.8 -23 570.6 -19.7Q574.4 -16.3 579.5 -14.5Q584.7 -12.7 590.7 -12.7Q596.8 -12.7 601.9 -14.5Q607.1 -16.3 610.8 -19.7Q614.6 -23 616.7 -27.7Q618.9 -32.5 618.9 -38.4Q618.9 -44.3 616.7 -49Q614.6 -53.7 610.8 -56.9Q607.1 -60.2 601.9 -61.9Q596.8 -63.6 590.7 -63.6Q584.7 -63.6 579.5 -61.9Q574.4 -60.2 570.6 -56.9Q566.8 -53.7 564.7 -49Q562.5 -44.3 562.5 -38.4Z"/></g></defs></svg>
+
+<script src="carta.js"></script>
+<script src="horario.js"></script>
+<script src="logo.js"></script>
+<script src="marca.js"></script>
+<script src="librerias/gsap.min.js"></script>
+<script src="librerias/ScrollTrigger.min.js"></script>
+<script src="librerias/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

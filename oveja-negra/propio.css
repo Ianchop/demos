@@ -1,0 +1,23 @@
+/* OVEJA NEGRA: negro, lana y el rojo del ciclomotor. */
+:root{
+  --noche:#0b0b0c;--cafe:#0b0b0c;--tinta:#141416;--tierra:#6a1c20;--teja:#b5402f;--toldo:#141416;--crema:#fbf3e0;--papel:#fbf8f1;--arena:#f3e6cd;
+  --claro:#fff6e4;--sol:#fbf3e0;--punt:#fbf3e0;--suave2:#6a594e;--pie:#c9bba4;--sobre-teja:#fff8ea;--sobre-tierra:#fbf3e0;--corre:#141416;
+  --mapa:#f0e0c2;--calle:#fffdf8;--plaza:#c3cba4;--edificio:#dcc8a2;--alba:linear-gradient(#3d1114,#b5402f 58%,#f0cda2);--dia-quieto:linear-gradient(#fffaf0,#ecd3a6);
+  --q1:radial-gradient(circle at 50% 60%,#fffaf0,#e9d0a2);--q2:radial-gradient(circle at 50% 60%,#2a2a2e,#050506);
+  --titulo:"Bagel Fat One","Arial Rounded MT Bold",sans-serif;--texto:Karla,system-ui,sans-serif;--ls:-.005em;--alto-t:.98;--medio:700;--esquina:18px;--alto-nombre:21px;--cuerpo:19px;
+  --talle-frase:clamp(28px,7.1vw,62px);--alto-frase:1.2;--ls-frase:0em;--talle-esp:clamp(54px,14.5vw,136px);
+}
+.nota{font-size:19px} .tarros button{font-size:22px} .estado{letter-spacing:0}
+.cielo .c0{background:radial-gradient(75vmax 58vmax at 50% 47%,#fffaf0 0,#f6e7c8 42%,#e5c894 100%)}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#f8dcbb 0,#eabf93 48%,#d0905f 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#c54f3f 0,#8a2a2b 46%,#4a1216 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#33333a 0,#17171a 40%,#050506 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 44%,#de6b57 0,#bf4837 44%,#8e2a24 100%)}
+.cielo .c4{background:radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fbf6ea 44%,#ecdcbc 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#fff6e4 0,#f4dfb8 44%,#dfba83 100%)}
+/* lana negra colgando arriba de la carta */
+.toldo{height:80px;background:radial-gradient(circle at 50% 0,var(--toldo) 0 29px,transparent 29.7px) 0 42px/62px 36px repeat-x,radial-gradient(circle at 50% 0,var(--toldo) 0 21px,transparent 21.7px) 31px 46px/62px 32px repeat-x,linear-gradient(var(--toldo) 0 0) 0 0/100% 48px no-repeat}
+.barra.lona{color:var(--crema);background:var(--toldo)} .barra.lona,.barra.osc{--mb:var(--toldo)}
+/* el rebaño */
+#especiales{padding-bottom:0} .campo{margin:64px calc(var(--m)*-1) 0;padding:20px 0 0;overflow:hidden;border-bottom:16px solid #4a1216} .rebano{display:flex;align-items:flex-end;gap:clamp(12px,3.4vw,40px);width:max-content;padding:0 var(--m)} .rebano svg{height:clamp(118px,31vw,220px);width:auto;color:#fbf3e0;--mb:var(--tierra);overflow:visible} .rebano svg:nth-child(3n){height:clamp(100px,26vw,186px)} .rebano .negra{color:#0b0b0c;--mb:#fbf3e0;height:clamp(134px,35vw,250px)!important}
+.quieta .rebano{flex-wrap:wrap;width:auto}

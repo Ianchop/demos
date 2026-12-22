@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonsai, casa de café en Dorrego 89</title>
+<meta name="description" content="Café de especialidad, té en hebras y café en grano de tres orígenes. Dorrego 89, Bahía Blanca. De lunes a sábado, a la mañana y a la tarde.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf3dd">
+<meta property="og:title" content="Bonsai, casa de café">
+<meta property="og:description" content="Café con paciencia, en Dorrego 89.">
+<meta property="og:image" content="https://ianchop.github.io/demos/bonsai/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/bonsai/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Bonsai">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="librerias/lenis.css">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="propio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Bonsai","address":{"@type":"PostalAddress","streetAddress":"Dorrego 89","addressLocality":"Bahía Blanca","addressRegion":"Buenos Aires","postalCode":"B8000","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-38.7149639,"longitude":-62.2606785},"servesCuisine":["Café de especialidad","Té en hebras"],"openingHours":["Mo-Sa 08:00-13:00","Mo-Sa 16:00-20:00"],"url":"https://ianchop.github.io/demos/bonsai/","hasMenu":"https://ianchop.github.io/demos/bonsai/#carta","image":"https://ianchop.github.io/demos/bonsai/og.jpg","sameAs":["https://www.instagram.com/bonsai.casadecafe/"]}
+</script>
+<script>
+  // antes de pintar: con movimiento y 3D, o la versión quieta
+  (function(){
+    var h = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+    var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
+    h.classList.add(mov ? 'mov' : 'quieta');
+    if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/cafe3d.min.js'; document.head.appendChild(l); }
+  })();
+</script>
+</head>
+<body class="bonsai">
+
+<div class="carga" aria-hidden="true"><div class="carga-cielo"></div><svg class="carga-sol" viewBox="-50 -50 100 100"><circle r="50"/></svg><i class="carga-tierra"></i><span class="carga-hora">5:30</span></div>
+
+<header class="barra" data-tono="oscuro">
+  <a class="marca" href="#viaje" aria-label="Bonsai, volver arriba">
+    <svg class="gallo" viewBox="28 418 372 372" aria-hidden="true"><path class="gA" d="M134 508C150 474 190 462 218 462C250 462 286 478 300 508C262 498 240 500 216 502C190 498 164 500 134 508ZM92 524C112 508 138 508 176 524C168 540 148 546 126 540C112 536 102 534 92 524ZM340 522C322 508 292 510 250 526C262 542 286 546 306 538C320 534 332 532 340 522ZM38 550C70 540 120 544 172 560C150 580 104 582 78 570C62 562 46 562 38 550ZM388 548C356 540 304 544 246 562C268 580 318 580 346 568C362 562 380 560 388 548ZM58 588C84 584 116 588 148 600C132 618 98 620 78 610C66 604 58 598 58 588ZM386 588C358 584 316 588 282 602C300 618 338 620 360 610C374 604 384 598 386 588Z"/><path class="gA tr" stroke-width="7" d="M214 540C176 560 236 574 206 596C190 608 176 604 168 612M226 556C246 580 208 590 222 612M232 590C250 590 262 598 266 606"/><path class="gB" d="M112 634H328C326 684 300 732 262 736H176C140 732 114 684 112 634Z"/><path class="gB tr" stroke-width="12" d="M324 648C356 640 358 690 310 692"/></svg>
+    <svg class="nombre" viewBox="0 -84 313.1 90" aria-hidden="true"><use href="#nombre"/></svg>
+  </a>
+  <nav><a href="#carta">Carta</a><a href="#visita">Cómo llegar</a></nav>
+</header>
+
+<!-- EL ESCENARIO: queda fijo detrás de la página. Fondo, palabras gigantes, 3D y textos cortos. -->
+<div class="escenario">
+  <div class="cielo" aria-hidden="true"><i class="c0"></i><i class="c1"></i><i class="t1"></i><i class="c2"></i><i class="t2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><canvas class="cd" width="180" height="360"></canvas></div>
+  <i class="disco"></i>
+  <div class="lemas" aria-hidden="true">
+    <div class="lema l1" data-tono="oscuro"><b class="p">Bonsai</b><b class="p">Café</b></div>
+    <div class="lema l2" data-tono="oscuro"><b class="p">El</b><b class="p">ritual</b></div>
+    <div class="lema l3" data-tono="claro"><b class="p">Con</b><b class="p">paciencia</b></div>
+    <div class="lema l4" data-tono="oscuro"><b class="p">Leche</b><b class="p">tibia</b></div>
+    <div class="lema l5" data-tono="oscuro"><b class="p">Crece</b><b class="p">en la taza</b></div>
+    <div class="lema l6" data-tono="oscuro"><b class="p">Tres</b><b class="p">orígenes</b></div>
+    <div class="momento"><b class="p"></b></div>
+  </div>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="notas">
+    <div class="nota  " aria-hidden="true"><p>Casa de café en Dorrego&nbsp;89, Bahía&nbsp;Blanca. La atienden un padre y su hijo.</p><p class="estado" data-estado></p></div>
+    <div class="nota  " aria-hidden="true"><p>Empieza cuando se muele el grano: el olor llega antes que la taza.</p></div>
+    <div class="nota claro " aria-hidden="true"><p>En V60 o en prensa francesa. El filtrado tarda, y está bien que tarde.</p></div>
+    <div class="nota  " aria-hidden="true"><p>La leche sale tibia, que es cuando queda más dulce. Si te gusta más caliente, avisá.</p></div>
+    <div class="nota  " aria-hidden="true"><p>Son las ocho. Bonsai abre de lunes a sábado, y descansa a la siesta.</p></div>
+    <div class="nota elegir ">
+      <div class="tarros" role="radiogroup" aria-label="Elegí el origen"></div>
+      <div class="ficha" aria-live="polite"><p class="ficha-origen"></p><p class="ficha-gusto"></p></div>
+      <a class="boton" data-pedir target="_blank" rel="noopener"><span></span><b class="ficha-precio"></b></a>
+    </div>
+  </div>
+  <div class="pie-escena" aria-hidden="true"><span class="reloj"></span><i class="linea"><b></b></i><span class="etapa">Bajá</span></div>
+</div>
+
+<main>
+  <section id="viaje">
+    <!-- lo mismo que cuenta la escena, para lectores de pantalla y para la versión quieta -->
+    <div class="relato">
+      <article class=""><h1>Bonsai Café</h1><div><p>Casa de café en Dorrego&nbsp;89, Bahía&nbsp;Blanca. La atienden un padre y su hijo.</p><p class="estado" data-estado></p></div><img data-src="img/grano.webp" alt="Un grano de café tostado"></article>
+      <article class=""><h2>El ritual</h2><div><p>Empieza cuando se muele el grano: el olor llega antes que la taza.</p></div><img data-src="img/molido.webp" alt="El grano deshaciéndose en molienda"></article>
+      <article class="osc"><h2>Con paciencia</h2><div><p>En V60 o en prensa francesa. El filtrado tarda, y está bien que tarde.</p></div><img data-src="img/gota.webp" alt="El café cayendo del portafiltro"></article>
+      <article class="chorro"><h2>Leche tibia</h2><div><p>La leche sale tibia, que es cuando queda más dulce. Si te gusta más caliente, avisá.</p></div><img data-src="img/taza.webp" alt="Una taza marrón llenándose de café"></article>
+      <article class="cuadrada"><h2>Crece en la taza</h2><div><p>Son las ocho. Bonsai abre de lunes a sábado, y descansa a la siesta.</p></div><img data-src="img/espuma.webp" alt="Un café con leche visto de arriba, con un bonsái dibujado"></article>
+      <article class="ancha"><h2>Tres orígenes</h2><ul class="opciones-lista"></ul><img data-src="img/final.webp" alt="Una bolsa crema de café en grano junto a la taza"></article>
+    </div>
+  </section>
+
+  <section id="casa" data-tono="claro">
+    <p class="cuento">Un padre y su hijo lo empezaron en febrero de 2025. En marzo vino la inundación y hubo que esperar. Abrieron en julio, con un bonsái pintado en la pared.</p>
+    <div class="opinion">
+      <p>Casi todas hablan de la atención y de la calma. A una clienta le preguntaron cómo le gusta el café antes de sugerirle uno.</p>
+      <a class="puntaje" href="https://www.google.com/maps/search/?api=1&amp;query=Bonsai+Casa+de+Caf%C3%A9+Dorrego+89+Bah%C3%ADa+Blanca" target="_blank" rel="noopener"><b>4,8</b><span>en Google,<br>con&nbsp;37&nbsp;opiniones</span></a>
+    </div>
+    <svg class="chorreado" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V48H0ZM-90 54C-37 27 87 25 149 50C96 77 -18 79 -90 54ZM82 49C140 22 278 10 347 45C288 76 161 80 82 49ZM273 55C329 32 462 23 528 51C472 77 349 80 273 55ZM456 47C492 16 577 16 619 43C583 72 505 75 456 47ZM574 52C618 24 722 11 774 48C730 81 634 85 574 52ZM718 55C775 26 909 15 976 50C919 83 795 87 718 55ZM904 58C937 26 1017 28 1056 54C1023 84 949 87 904 58ZM1014 56C1054 27 1150 17 1198 51C1158 83 1069 87 1014 56ZM1146 56C1196 24 1312 20 1371 51C1321 84 1214 87 1146 56ZM-106 92C-48 71 89 62 158 89C100 113 -27 116 -106 92ZM111 97C181 71 348 62 432 93C361 121 207 124 111 97ZM621 97C670 64 785 63 842 93C794 125 687 129 621 97ZM803 97C865 61 1012 64 1086 92C1024 126 888 129 803 97ZM1035 91C1092 62 1227 52 1295 86C1237 119 1113 122 1035 91ZM-97 135C-31 108 125 98 203 130C137 161 -7 164 -97 135ZM182 138C236 115 365 108 429 134C375 160 256 163 182 138ZM412 137C461 106 578 104 636 133C586 163 479 166 412 137ZM620 138C691 111 858 106 941 135C871 163 716 166 620 138ZM919 142C985 114 1142 113 1221 138C1155 166 1009 169 919 142ZM1200 134C1251 109 1372 101 1433 130C1381 159 1270 162 1200 134ZM-90 181C-24 163 133 155 211 178C145 199 0 201 -90 181ZM220 186C282 168 429 167 503 184C441 202 305 204 220 186ZM751 189C792 169 888 160 936 186C896 209 807 212 751 189Z"/></svg>
+  </section>
+
+  <section id="dia" data-tono="oscuro">
+    <div class="dia-ui">
+      <h2 class="oculto">Qué pedir según la hora</h2>
+      <div class="dia-panel">
+        <p class="dia-hora"><span class="dia-reloj"></span><span class="dia-frase"></span></p>
+        <ul class="dia-ideas"></ul>
+        <!-- la hora avanza sola al bajar; el puntito también se puede arrastrar -->
+        <div class="dia-barra"><span aria-hidden="true">8</span><div class="dia-linea"><b></b><input id="sol" type="range" min="8" max="20" step="any" value="8" aria-label="Hora del día, de 8 a 20"></div><span aria-hidden="true">20</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carta" data-tono="oscuro">
+    <div class="toldo" aria-hidden="true"><svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 0H1200V84H0ZM-144 92C-88 64 45 62 111 88C55 115 -68 118 -144 92ZM40 86C96 67 229 59 295 83C239 104 116 107 40 86ZM224 86C274 59 394 54 454 82C403 110 293 113 224 86ZM389 83C428 56 520 54 565 80C527 107 442 110 389 83ZM516 86C580 61 732 61 807 82C743 106 603 108 516 86ZM726 84C768 60 867 51 917 80C875 108 783 111 726 84ZM863 83C919 57 1049 48 1115 79C1059 108 939 111 863 83ZM1044 85C1081 56 1169 59 1213 82C1176 108 1095 111 1044 85ZM1166 93C1229 65 1379 65 1454 89C1391 116 1252 119 1166 93ZM-126 116C-54 94 116 88 201 113C129 137 -28 139 -126 116ZM158 117C227 96 390 93 471 114C402 135 252 137 158 117ZM430 118C504 97 678 91 765 115C691 138 531 140 430 118ZM899 118C944 97 1049 89 1102 114C1058 138 960 140 899 118ZM1076 122C1146 103 1311 97 1394 119C1324 140 1171 142 1076 122ZM-109 143C-54 127 75 128 140 141C85 156 -35 157 -109 143Z"/></svg></div>
+    <div class="carta-caja">
+      <div class="carta-titulo"><h2>La carta</h2><p>Son precios de noviembre de 2025: hoy pueden ser otros.</p></div>
+      <div class="solapas" role="tablist" aria-label="Partes de la carta"></div>
+      <div class="hoja" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="especiales" data-tono="claro">
+<div class="esp-texto">
+      <h2>Crece de a poco</h2>
+      <p>El café también se aprende con tiempo. Cada tanto dan un curso de barismo, para salir tirando un espresso.</p>
+      <p>Y para seguir en casa hay cafeteras Bialetti, teteras y café de tres orígenes.</p>
+      <p class="esp-links"><a class="boton crema" href="https://www.instagram.com/bonsai.casadecafe/" target="_blank" rel="noopener">Preguntar por el curso</a></p>
+    </div>
+    <svg class="arbol" viewBox="0 70 440 410" aria-hidden="true"><path class="asa" d="M314 408C350 398 354 450 300 452"/><path class="tronco" stroke-width="15" d="M222 396C214 352 246 330 234 298C222 270 190 262 194 228C198 198 216 190 208 140"/><path class="tronco" stroke-width="8" d="M196 250C176 232 150 232 116 206"/><path class="tronco" stroke-width="8" d="M208 276C170 286 120 268 78 284"/><path class="tronco" stroke-width="8" d="M195 220C226 206 268 204 314 172"/><path class="tronco" stroke-width="9" d="M234 306C276 302 316 274 362 254"/><path class="tronco" stroke-width="6" d="M212 262C230 250 240 244 256 234"/><g class="copa"></g><ellipse class="tierra" cx="222" cy="395" rx="92" ry="8"/><path class="taza" d="M126 396H318C316 440 292 470 260 474H184C152 470 128 440 126 396Z"/></svg>
+  </section>
+
+  <section id="visita" data-tono="oscuro">
+    <h2 class="corre"><span>Sentate un rato</span></h2>
+    <div class="visita-caja">
+      <div class="mapa"><svg viewBox="-165 -168 330 336" role="img" aria-label="Mapa: Bonsai está en Dorrego 89, a la vuelta del Teatro Municipal"><g class="aparece"><path class="m-plaza" d="M72 -22L109 12L116 13L127 2L127 -3L89 -39L82 -40L71 -29L72 -22Z"/><path class="m-plaza" d="M48 33L72 54L79 54L85 49L85 46L84 44L59 21L56 20L52 20L47 26L47 29L48 33Z"/><path class="m-casa" d="M44 -1L64 -22L77 -9L84 -5L91 2L95 2L110 17L101 26L97 22L90 28L95 32L85 42L64 24L67 21L60 15L58 8L53 4L52 6L44 -1Z"/></g><path class="m-calle aparece" d="M-77 -88L78 68L221 208M-173 13L-250 -61M-264 109L83 -257M83 -257L159 -140M80 -55L284 147M-256 305L-77 110L19 9L211 -197L338 -326M-184 235L-170 220L-167 222L-158 213L-159 210L-158 207L-78 122L-74 123L-63 112L-63 107L18 21L20 20L26 23L9 7L-72 92L-73 91L-76 94L-79 91L-92 104L-87 109L-166 193L-165 194L-169 197L-172 195L-182 206L-179 210L-203 234M-264 109L-109 270M139 4L78 68M247 -136L127 -8M283 -82L174 39L113 103L20 209L-73 306M-245 -253L-155 -161L-77 -88M-250 -61L-117 -201M119 311L-173 13M45 -18L40 -28L38 -38L-27 -147L-53 -185L-82 -238M50 -23L44 -33L38 -38"/><g class="aparece"><text class="m-texto" transform="translate(-60 92) rotate(-46.2)" dy="3.9">Alsina</text><text class="m-texto" transform="translate(135 124) rotate(44.3)" dy="3.9">Dorrego</text><text class="m-texto" transform="translate(-7 -114) rotate(59)" dy="3.9">Av. Alem</text><text class="m-texto" transform="translate(-99 -65) rotate(-46.4)" dy="3.9">Yrigoyen</text><text class="m-texto" transform="translate(-138 -145) rotate(43.1)" dy="3.9">Zapiola</text><text class="m-texto" transform="translate(-143 45) rotate(46.2)" dy="3.9">Lamadrid</text><text class="m-texto" transform="translate(82 139) rotate(-48.4)" dy="3.9">Belgrano</text><text class="m-grande" x="86.6" y="10">Teatro Municipal</text></g><g class="punto"><circle class="m-pin" r="23"/><g class="m-marca" transform="scale(0.0780) translate(-214.0 -604.0)"><path class="gA" d="M134 508C150 474 190 462 218 462C250 462 286 478 300 508C262 498 240 500 216 502C190 498 164 500 134 508ZM92 524C112 508 138 508 176 524C168 540 148 546 126 540C112 536 102 534 92 524ZM340 522C322 508 292 510 250 526C262 542 286 546 306 538C320 534 332 532 340 522ZM38 550C70 540 120 544 172 560C150 580 104 582 78 570C62 562 46 562 38 550ZM388 548C356 540 304 544 246 562C268 580 318 580 346 568C362 562 380 560 388 548ZM58 588C84 584 116 588 148 600C132 618 98 620 78 610C66 604 58 598 58 588ZM386 588C358 584 316 588 282 602C300 618 338 620 360 610C374 604 384 598 386 588Z"/><path class="gA tr" stroke-width="7" d="M214 540C176 560 236 574 206 596C190 608 176 604 168 612M226 556C246 580 208 590 222 612M232 590C250 590 262 598 266 606"/><path class="gB" d="M112 634H328C326 684 300 732 262 736H176C140 732 114 684 112 634Z"/><path class="gB tr" stroke-width="12" d="M324 648C356 640 358 690 310 692"/></g></g><text class="m-osm" x="158" y="-157" text-anchor="end">© OpenStreetMap</text></svg></div>
+      <div class="datos">
+        <p class="direccion">Dorrego 89<span>Por la ventana se ve el Teatro Municipal</span></p><p class="estado" data-estado="0"></p><dl class="horas" data-casa="0"></dl><p class="datos-links"><a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bonsai%20Casa%20de%20Caf%C3%A9%2C%20Dorrego%2089%2C%20Bah%C3%ADa%20Blanca" target="_blank" rel="noopener">Cómo llegar</a><a class="enlace" href="https://www.instagram.com/bonsai.casadecafe/" target="_blank" rel="noopener">Escribirles por Instagram</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-tono="claro">
+  <svg class="gallo" viewBox="28 418 372 372" aria-hidden="true"><path class="gA" d="M134 508C150 474 190 462 218 462C250 462 286 478 300 508C262 498 240 500 216 502C190 498 164 500 134 508ZM92 524C112 508 138 508 176 524C168 540 148 546 126 540C112 536 102 534 92 524ZM340 522C322 508 292 510 250 526C262 542 286 546 306 538C320 534 332 532 340 522ZM38 550C70 540 120 544 172 560C150 580 104 582 78 570C62 562 46 562 38 550ZM388 548C356 540 304 544 246 562C268 580 318 580 346 568C362 562 380 560 388 548ZM58 588C84 584 116 588 148 600C132 618 98 620 78 610C66 604 58 598 58 588ZM386 588C358 584 316 588 282 602C300 618 338 620 360 610C374 604 384 598 386 588Z"/><path class="gA tr" stroke-width="7" d="M214 540C176 560 236 574 206 596C190 608 176 604 168 612M226 556C246 580 208 590 222 612M232 590C250 590 262 598 266 606"/><path class="gB" d="M112 634H328C326 684 300 732 262 736H176C140 732 114 684 112 634Z"/><path class="gB tr" stroke-width="12" d="M324 648C356 640 358 690 310 692"/></svg>
+  <svg class="nombre" viewBox="0 -84 313.1 90" role="img" aria-label="Bonsai"><use href="#nombre"/></svg>
+  <p>Página de muestra, hecha para que Bonsai la vea. Todavía no es su página oficial.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="nombre"><path class="gA" d="M0 0V-1.1H0.1Q2.9 -1.1 4.8 -3.4Q6.6 -5.6 6.6 -9.2V-73.3Q6.4 -77 4.7 -79.2Q2.9 -81.4 0.1 -81.4H0V-82.5H24.2Q30.8 -82.5 35.6 -80.2Q40.5 -77.9 43.1 -73.8Q45.8 -69.6 45.8 -64Q45.8 -57.6 41.8 -53Q37.8 -48.4 31.3 -47.3Q37.3 -46.9 41.8 -44.1Q46.3 -41.2 48.9 -36.5Q51.4 -31.8 51.4 -25.5Q51.4 -18 48.2 -12.3Q45 -6.5 39.2 -3.2Q33.3 0 25.3 0ZM19.1 -48.1H24.2Q28.3 -48.1 30.9 -52.5Q33.5 -57 33.5 -64.5Q33.5 -72 30.9 -76.6Q28.3 -81.1 24.2 -81.1H19.1ZM25.3 -1.4Q31.3 -1.4 34.9 -7.6Q38.4 -13.8 38.4 -24.2Q38.4 -34.2 34.6 -40.3Q30.7 -46.4 24.2 -46.4H19.1V-9.2Q19.1 -1.4 25.3 -1.4ZM90.8 1.5Q81.1 1.5 73.7 -3.8Q66.3 -9.1 62.2 -18.8Q58.1 -28.4 58.1 -41.2Q58.1 -54.1 62.2 -63.7Q66.3 -73.4 73.7 -78.7Q81.1 -84 90.8 -84Q100.6 -84 108 -78.7Q115.3 -73.4 119.5 -63.7Q123.6 -54.1 123.6 -41.2Q123.6 -28.4 119.5 -18.8Q115.3 -9.1 108 -3.8Q100.6 1.5 90.8 1.5ZM90.8 -0.2Q95.1 -0.2 98.6 -3.2Q102.1 -6.2 104.6 -11.6Q107 -16.9 108.4 -24.5Q109.7 -32.1 109.7 -41.4Q109.7 -50.6 108.4 -58.2Q107 -65.9 104.6 -71.3Q102.1 -76.7 98.6 -79.6Q95.1 -82.6 90.8 -82.6Q86.6 -82.6 83.1 -79.6Q79.6 -76.7 77.2 -71.3Q74.6 -65.9 73.3 -58.2Q72 -50.6 72 -41.4Q72 -32.1 73.3 -24.5Q74.6 -16.9 77.2 -11.6Q79.6 -6.2 83.1 -3.2Q86.6 -0.2 90.8 -0.2ZM179.6 1.5 136.9 -71.9Q136.3 -72.9 135.7 -73.9Q135 -74.9 134.4 -75.6V-12.7Q134.4 -7.9 136.5 -4.5Q138.6 -1.1 142.1 -1.1V0H125.2V-1.1Q128.8 -1.1 130.9 -4.5Q133 -7.9 133 -12.8V-77.1Q129.3 -80.8 125.3 -81.4V-82.5H146.2L178.2 -26.7V-69.8Q178.2 -74.6 176.1 -78Q174 -81.4 170.5 -81.4V-82.5H187.3V-81.4Q183.8 -81.4 181.7 -78Q179.6 -74.6 179.6 -69.8ZM206 1.5Q203.9 1.5 202.6 1.3Q201.2 1.1 199.9 0.8Q198.6 0.4 196.7 0.2Q194.9 0 191.6 0L188.8 -28.6H189.7Q191 -15.1 195.3 -7.8Q199.7 -0.4 206.5 -0.4Q211.6 -0.4 214.7 -4.3Q217.9 -8.1 217.9 -14.3Q217.9 -16.9 217.2 -19.4Q216.5 -21.8 214.9 -24.5Q213.3 -27.3 210.6 -30.5Q207.9 -33.8 203.9 -37.8L200.6 -41.2Q194.5 -47.5 192.1 -52.5Q189.7 -57.4 189.7 -63.2Q189.7 -72.9 195 -78.5Q200.2 -84 208.9 -84Q211 -84 212.3 -83.8Q213.7 -83.6 214.9 -83.3Q216.2 -82.9 217.9 -82.7Q219.6 -82.5 222.3 -82.5L223.1 -60.3H222.3Q221.2 -70.5 217.4 -76.5Q213.7 -82.4 208.4 -82.4Q204.6 -82.4 202.4 -79.4Q200.2 -76.5 200.2 -71.5Q200.2 -67.2 202.2 -63.3Q204.3 -59.4 209.4 -54.2L212.9 -50.7Q218.3 -45.4 221.4 -41Q224.6 -36.5 226 -32.3Q227.4 -28.2 227.4 -23.4Q227.4 -16.2 224.7 -10.6Q222 -5 217.2 -1.8Q212.5 1.3 206 1.5ZM228.1 0V-1.1Q229.6 -1.3 231.2 -3.1Q232.8 -5 234.2 -7.7Q235.6 -10.4 236.3 -13.1L257.8 -84.2H258.5L279.7 -13.1Q283.3 -1.1 287.7 -1.1H287.9V0H261.9V-1.1H262.2Q265.9 -1.1 267.1 -4.1Q268.4 -7.2 266.7 -12.5L261.9 -28.9H242.2L237.7 -13.6Q236.2 -8.9 238.1 -5.1Q239.9 -1.3 244 -1.1V0ZM242.7 -30.4H261.5L252.2 -62ZM287.3 0V-1.1H287.4Q290.4 -1.1 292.1 -3.5Q293.9 -5.9 293.9 -9.9V-72.6Q293.9 -76.6 292.1 -79Q290.4 -81.4 287.4 -81.4H287.3V-82.5H313.1V-81.4H313.1Q310.1 -81.4 308.3 -79Q306.6 -76.6 306.6 -72.6V-9.9Q306.6 -5.9 308.3 -3.5Q310.1 -1.1 313.1 -1.1H313.1V0ZM90.8 -51.5Q93.8 -41.5 103.8 -38.5Q93.8 -35.5 90.8 -25.5Q87.8 -35.5 77.8 -38.5Q87.8 -41.5 90.8 -51.5Z"/></g></defs></svg>
+
+<script src="carta.js"></script>
+<script src="horario.js"></script>
+<script src="logo.js"></script>
+<script src="marca.js"></script>
+<script src="librerias/gsap.min.js"></script>
+<script src="librerias/ScrollTrigger.min.js"></script>
+<script src="librerias/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

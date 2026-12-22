@@ -1,0 +1,27 @@
+/* BONSAI: verde salvia, crema y la taza marrón. */
+:root{
+  --noche:#14201d;--cafe:#26372f;--tinta:#333d2b;--tierra:#2f4a45;--teja:#66492f;--toldo:#26372f;--crema:#fff8e6;--papel:#fffaf0;--arena:#efe8d2;
+  --claro:#fff3d6;--sol:#f6e0a8;--punt:#e59a84;--suave2:#67684f;--pie:#b6c0a4;--sobre-teja:#fff8e6;--sobre-tierra:#fff8e6;--corre:#3a4534;
+  --mapa:#e8ead6;--calle:#fffdf6;--plaza:#b9c5a2;--edificio:#d3d6bb;--alba:linear-gradient(#26372f,#7f8a5e 58%,#efe0b4);--dia-quieto:linear-gradient(#fffef4,#c9d1ae);
+  --q1:radial-gradient(circle at 50% 60%,#fffdf2,#d3d8ba);--q2:radial-gradient(circle at 50% 60%,#3b5347,#0f1815);
+  --titulo:Gloock,"Playfair Display",Georgia,serif;--texto:Figtree,system-ui,sans-serif;--ls:-.012em;--alto-t:1;--medio:600;--esquina:4px;--alto-nombre:20px;--cuerpo:18px;
+  --talle-frase:clamp(29px,7.4vw,64px);--alto-frase:1.18;--ls-frase:-.005em;--talle-esp:clamp(54px,14.4vw,134px);
+}
+.nota{font-size:19px}
+/* un círculo salvia detrás del grano, como el mural del local */
+.cielo .c0{background:radial-gradient(circle at 50% var(--cy,41%),#c6d0b2 0,#b3bf9d var(--cr,47vw),transparent calc(var(--cr,47vw) + 1px)),radial-gradient(80vmax 60vmax at 50% 47%,#fffdf4 0,#fbf3dd 46%,#eadfbd 100%)}
+.cielo .c1{background:radial-gradient(80vmax 60vmax at 50% 40%,#e6ead8 0,#c6cfb4 48%,#9ba986 100%)}
+.cielo .t1,.cielo .t2{background:radial-gradient(80vmax 60vmax at 50% 42%,#8f9973 0,#5b6448 48%,#343c2b 100%)}
+.cielo .c2{background:radial-gradient(80vmax 62vmax at 50% 30%,#35504a 0,#1b2c27 42%,#0a1210 100%)}
+.cielo .c3{background:radial-gradient(78vmax 60vmax at 50% 48%,#f6f7ea 0,#dde2cd 46%,#b3bf9d 100%)}
+.cielo .c4{background:radial-gradient(82vmax 62vmax at 50% 46%,#fff 0,#fdf7e8 46%,#eadfc0 100%)}
+.cielo .c5{background:radial-gradient(80vmax 62vmax at 50% 42%,#e6ebd6 0,#bfcaa9 46%,#94a47e 100%)}
+/* pinceladas arriba de la carta */
+.toldo{height:104px} .toldo svg{display:block;width:100%;height:100%;fill:var(--toldo)}
+.barra.lona{color:var(--crema);background:var(--toldo)}
+/* la taza marrón del logo tiene su propio color */
+.barra{--mb:#66492f} .barra[data-tono=claro],.barra.lona,.barra.osc,footer{--mb:#cf9f6e} .m-marca{--mb:#d9a878} .m-pin{fill:#26372f}
+/* el bonsái */
+#especiales{display:grid;gap:26px} .arbol{width:min(100%,520px);height:auto;margin:auto;display:block;overflow:visible} .arbol .tronco{fill:none;stroke:#a27c58;stroke-linecap:round} .arbol .taza{fill:#d9a878} .arbol .asa{fill:none;stroke:#d9a878;stroke-width:12;stroke-linecap:round} .arbol .tierra{fill:#2a1a10}
+@media(min-aspect-ratio:1/1){:root{--cy:50%;--cr:36vh}}
+@media(min-width:900px){#especiales{grid-template-columns:1fr 1.05fr;align-items:center;gap:60px}}
