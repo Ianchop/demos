@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JF Amoblamientos, muebles a medida en Tres Arroyos</title>
+<meta name="description" content="Cocinas, placares, vestidores y muebles a medida. JF Amoblamientos, Víctor Manuel 269, Tres Arroyos. Trabajos hechos y teléfonos de Juan Carlos y Juan Pablo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b2827">
+<meta property="og:title" content="JF Amoblamientos">
+<meta property="og:description" content="Cocinas, placares, vestidores y muebles a medida en Tres Arroyos.">
+<meta property="og:image" content="https://ianchop.github.io/demos/jf-amoblamientos/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/jf-amoblamientos/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preload" href="letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script>/* con 3D la portada es mas larga: la cocina se abre mientras se baja */
+if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('abre')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"JF Amoblamientos",
+ "address":{"@type":"PostalAddress","streetAddress":"Víctor Manuel 269","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},
+ "contactPoint":[{"@type":"ContactPoint","name":"Juan Carlos","telephone":"+5492983508364"},{"@type":"ContactPoint","name":"Juan Pablo","telephone":"+5492983505154"}],
+ "url":"https://ianchop.github.io/demos/jf-amoblamientos/"}
+</script>
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio">JF Amoblamientos</a>
+  <nav aria-label="Secciones">
+    <a class="ancho" href="#cocinas">Cocinas</a><a class="ancho" href="#placares">Placares</a><a class="ancho" href="#vestidores">Vestidores</a><a class="ancho" href="#living">Living y baño</a><a class="ancho" href="#escritorios">Escritorios</a>
+    <a class="angosto" href="#cocinas">Trabajos</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="ventana" id="v-portada" data-ventana="roble isla">
+      <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcset="ventanas/roble-quieta.webp">
+        <img src="ventanas/isla-quieta.webp" alt="Cocina a medida hecha por JF Amoblamientos" fetchpriority="high">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="portada-texto">
+      <h1><span>JF</span> <span>Amoblamientos</span></h1>
+      <div class="portada-lado">
+        <p>Cocinas, placares, vestidores y muebles a medida en Tres Arroyos. Esta cocina la hicimos nosotros<span class="con-3d">: tocá una puerta o un cajón y se abre<span class="con-mov">, <span class="con-mouse">mové el mouse</span><span class="con-celu">incliná el celular</span> y la ves desde otro lado</span></span>.</p>
+        <p class="links">
+          <a class="link" href="#contacto">Pedir presupuesto</a>
+          <button class="link" type="button" data-todo="v-portada">Abrir todo</button>
+          <button class="link" type="button" data-inclinar hidden>Mirar inclinando el celular</button>
+          <button class="link" type="button" data-cabeza hidden>Mirar moviendo la cabeza</button>
+        </p>
+        <p class="aviso" data-aviso role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tramo" id="cocinas">
+    <div class="titular">
+      <h2>Cocinas</h2>
+      <p>Bajo mesadas, alacenas, islas y torres para el horno y la heladera, hechos para la pared que hay.</p>
+    </div>
+    <div class="grilla">
+      <figure class="c7">
+        <div class="ventana marco" id="v-gris" data-ventana="gris" style="--a:1/1;--am:4/5">
+          <picture>
+            <source media="(max-width: 799px)" srcset="ventanas/gris-quieta-m.webp">
+            <img src="ventanas/gris-quieta.webp" alt="Bajo mesada y alacena en madera gris, con mesada de granito" loading="lazy">
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>Bajo mesada y alacena</span> <button class="link" type="button" data-todo="v-gris">Abrir todo</button></figcaption>
+      </figure>
+      <figure class="c5 abajo"><a href="fotos/cocina-estantes.webp" style="--r:1442/1900"><img src="fotos/cocina-estantes.webp" srcset="fotos/cocina-estantes-m.webp 800w, fotos/cocina-estantes.webp 1442w" sizes="(min-width:800px) 44vw, 108vw" width="1442" height="2000" alt="Bajo mesada azul grisáceo con estantes de madera" loading="lazy"></a><figcaption>Bajo mesada azul grisáceo y estantes de madera</figcaption></figure>
+      <figure class="c8"><a href="fotos/cocina-mesada.webp" data-mov="x" style="--r:3/2"><img src="fotos/cocina-mesada.webp" srcset="fotos/cocina-mesada-m.webp 800w, fotos/cocina-mesada.webp 1599w" sizes="(min-width:800px) 80vw, 130vw" width="1599" height="899" alt="Cocina gris con mesada de madera y barra" loading="lazy"></a><figcaption>Mesada de madera y barra para desayunar</figcaption></figure>
+      <figure class="c4 llena medio"><a href="fotos/cocina-roble-blanco.webp"><img src="fotos/cocina-roble-blanco.webp" srcset="fotos/cocina-roble-blanco-m.webp 800w, fotos/cocina-roble-blanco.webp 1200w" sizes="(min-width:800px) 38vw, 56vw" width="1200" height="1600" alt="Cocina blanca y madera con hornos empotrados" loading="lazy"></a><figcaption>Blanco y madera, con los hornos empotrados</figcaption></figure>
+      <figure class="c4 llena medio"><a href="fotos/cocina-barra.webp"><img src="fotos/cocina-barra.webp" srcset="fotos/cocina-barra-m.webp 800w, fotos/cocina-barra.webp 960w" sizes="(min-width:800px) 38vw, 56vw" width="960" height="1280" alt="Cocina blanca con barra de madera" loading="lazy"></a><figcaption>Cocina blanca con barra de madera</figcaption></figure>
+      <figure class="c8"><a href="fotos/cocina-cajones.webp" data-mov="x" style="--r:3/2"><img src="fotos/cocina-cajones.webp" srcset="fotos/cocina-cajones-m.webp 800w, fotos/cocina-cajones.webp 1599w" sizes="(min-width:800px) 80vw, 130vw" width="1599" height="899" alt="Cajones abiertos bajo la mesada de madera" loading="lazy"></a><figcaption>Los cajones de la cocina con barra, abiertos</figcaption></figure>
+      <figure class="c8">
+        <div class="ventana marco" id="v-otra" data-ventana="isla roble" style="--a:4/3;--am:1/1">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1)" srcset="ventanas/isla-quieta.webp">
+            <img class="otra" src="ventanas/roble-quieta.webp" alt="Otra cocina a medida, vista completa" loading="lazy">
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span><span class="cap-isla">Cocina con isla y torre para el horno</span><span class="cap-roble">Cocina en esquina, con torre</span></span> <button class="link" type="button" data-todo="v-otra">Abrir todo</button></figcaption>
+      </figure>
+      <figure class="c4 llena recorrida"><div class="cine"><video muted loop playsinline preload="none" poster="videos/cocina.jpg" data-video="videos/cocina.mp4" aria-label="Recorrida por la cocina con isla"></video></div><figcaption>La cocina con isla, recorrida con el celular</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tramo oscuro" id="placares">
+    <div class="titular">
+      <h2>Placares</h2>
+      <p>Tocá una puerta o un cajón y se abre o se cierra. Las puertas también las podés arrastrar.</p>
+    </div>
+    <div class="grilla">
+      <figure class="c8">
+        <div class="ventana marco" id="v-tele" data-ventana="tele" style="--a:5/4;--am:1/1">
+          <picture>
+            <source media="(max-width: 799px)" srcset="ventanas/tele-quieta-m.webp">
+            <img src="ventanas/tele-quieta.webp" alt="Placard gris con cajones y un hueco para la tele" loading="lazy">
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>Con cajones y lugar para la tele</span> <button class="link" type="button" data-todo="v-tele">Abrir todo</button></figcaption>
+      </figure>
+      <figure class="c4 abajo"><a href="fotos/placard-abierto.webp" style="--r:3/4"><img src="fotos/placard-abierto.webp" srcset="fotos/placard-abierto-m.webp 800w, fotos/placard-abierto.webp 1546w" sizes="(min-width:800px) 36vw, 108vw" width="1546" height="2000" alt="Placard con puertas y cajones abiertos, y lugar para la tele" loading="lazy"></a><figcaption>El mismo placard, fotografiado abierto</figcaption></figure>
+      <figure class="c7">
+        <div class="placard" data-placard="95.7 -104.4">
+          <img class="interior" src="fotos/placard-interior.webp" width="1415" height="1500" alt="Interior del placard, con quince cubos y un estante alto" loading="lazy">
+          <div class="hueco">
+            <button type="button" class="puerta derecha" aria-pressed="false" aria-label="Correr la puerta derecha"><img src="fotos/placard-puerta-d.webp" alt="" draggable="false" loading="lazy"></button>
+            <button type="button" class="puerta izquierda" aria-pressed="false" aria-label="Correr la puerta izquierda"><img src="fotos/placard-puerta-i.webp" alt="" draggable="false" loading="lazy"></button>
+          </div>
+        </div>
+        <figcaption>Placard corredizo con cubos adentro. Corré las puertas para verlos.</figcaption>
+      </figure>
+      <figure class="c5 abajo">
+        <div class="ventana marco" id="v-tirad" data-ventana="tirad" style="--a:4/5;--am:4/5">
+          <picture><img src="ventanas/tirad-quieta.webp" alt="Placard blanco con tiradores largos de madera" loading="lazy"></picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>Tiradores largos de madera</span> <button class="link" type="button" data-todo="v-tirad">Abrir todo</button></figcaption>
+      </figure>
+      <figure class="c5 abajo">
+        <div class="placard claro" data-placard="70.3 -83.4" data-abre="d">
+          <img class="interior" src="fotos/claro-interior.webp" width="1208" height="1500" alt="Interior del placard, con barral de un lado y estantes del otro" loading="lazy">
+          <div class="hueco">
+            <button type="button" class="puerta izquierda" aria-pressed="false" aria-label="Correr la puerta izquierda"><img src="fotos/claro-puerta-i.webp" alt="" draggable="false" loading="lazy"></button>
+            <button type="button" class="puerta derecha" aria-pressed="false" aria-label="Correr la puerta derecha"><img src="fotos/claro-puerta-d.webp" alt="" draggable="false" loading="lazy"></button>
+          </div>
+        </div>
+        <figcaption>Corredizo de madera clara, con barral de un lado y estantes del otro</figcaption>
+      </figure>
+      <figure class="c7"><a href="fotos/placard-tres.webp" data-foco="50 88" style="--r:1/1"><img src="fotos/placard-tres.webp" srcset="fotos/placard-tres-m.webp 800w, fotos/placard-tres.webp 1500w" sizes="(min-width:800px) 62vw, 108vw" width="1500" height="2000" alt="Placard blanco de tres puertas corredizas, abierto, con estantes, cajones y dos barrales" loading="lazy"></a><figcaption>Corredizo blanco de tres puertas, con cajones y dos barrales</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tramo" id="vestidores">
+    <div class="vestidor">
+      <figure class="recorrida">
+        <div class="cine"><video muted loop playsinline preload="none" poster="videos/vestidor.jpg" data-video="videos/vestidor.mp4" aria-label="Recorrida por un dormitorio con vestidor"></video></div>
+        <figcaption>Un dormitorio con vestidor, recorrido con el celular</figcaption>
+      </figure>
+      <div class="vestidor-lado">
+        <div class="titular apilado"><h2>Vestidores</h2><p>Barrales, cubos y cajones, del piso al techo.</p></div>
+        <div class="par">
+          <figure><a href="fotos/vestidor-cubos.webp" style="--r:3/4"><img src="fotos/vestidor-cubos.webp" srcset="fotos/vestidor-cubos-m.webp 800w, fotos/vestidor-cubos.webp 1500w" sizes="(min-width:800px) 32vw, 56vw" width="1500" height="2000" alt="Pared entera de cubos símil piedra" loading="lazy"></a><figcaption>Una pared entera de cubos</figcaption></figure>
+          <figure><a href="fotos/vestidor-blanco.webp" style="--r:3/4"><img src="fotos/vestidor-blanco.webp" srcset="fotos/vestidor-blanco-m.webp 800w, fotos/vestidor-blanco.webp 1516w" sizes="(min-width:800px) 32vw, 56vw" width="1516" height="2000" alt="Vestidor blanco con cajones, estantes y banco" loading="lazy"></a><figcaption>Cajones, estantes y un banco con tapa</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tramo" id="living">
+    <div class="titular">
+      <h2>Living, baño y&nbsp;dormitorio</h2>
+      <p>Muebles de guardado, vanitorys, respaldos y paneles para la tele.</p>
+    </div>
+    <div class="grilla">
+      <figure class="c7">
+        <div class="ventana marco" id="v-crist" data-ventana="crist" style="--a:1/1;--am:1/1">
+          <picture><img src="ventanas/crist-quieta.webp" alt="Mueble blanco alto, con puertas de vidrio y cajones" loading="lazy"></picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>Mueble blanco con vidrios y cajones</span> <button class="link" type="button" data-todo="v-crist">Abrir todo</button></figcaption>
+      </figure>
+      <figure class="c5 abajo"><a href="fotos/tele.webp" style="--r:1/1"><img src="fotos/tele.webp" width="720" height="530" alt="Panel y mueble colgante para la tele" loading="lazy"></a><figcaption>Panel y mueble colgado para la tele</figcaption></figure>
+      <figure class="c5 llena"><a href="fotos/bano-torre.webp" style="--r:4/5"><img src="fotos/bano-torre.webp" srcset="fotos/bano-torre-m.webp 800w, fotos/bano-torre.webp 1500w" sizes="(min-width:800px) 46vw, 108vw" width="1500" height="2000" alt="Torre de guardado en un baño" loading="lazy"></a><figcaption>Torre de guardado en un baño</figcaption></figure>
+      <figure class="c7">
+        <div class="ventana marco" id="v-vani" data-ventana="vani" style="--a:1/1;--am:1/1">
+          <picture><img src="ventanas/vani-quieta.webp" alt="Vanitory de madera recién terminado, en el taller" loading="lazy"></picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption><span>Vanitory, todavía en el taller</span> <button class="link" type="button" data-todo="v-vani">Abrir todo</button></figcaption>
+      </figure>
+      <figure class="c12"><a class="panoramica" href="fotos/respaldo.webp" data-foco="50 52" style="--r:2/1"><img src="fotos/respaldo.webp" srcset="fotos/respaldo-m.webp 800w, fotos/respaldo.webp 1600w" sizes="108vw" width="1600" height="1771" alt="Respaldo de cama con mesas de luz colgantes" loading="lazy"></a><figcaption>Respaldo con las mesas de luz colgadas</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tramo" id="escritorios">
+    <div class="titular">
+      <h2>Escritorios y&nbsp;oficinas</h2>
+      <p>Para estudiar en casa o para atender al público.</p>
+    </div>
+    <div class="grilla">
+      <figure class="c12"><a class="panoramica" href="fotos/escritorio-damero.webp" data-foco="50 76" style="--r:2/1"><img src="fotos/escritorio-damero.webp" srcset="fotos/escritorio-damero-m.webp 800w, fotos/escritorio-damero.webp 1600w" sizes="108vw" width="1600" height="1200" alt="Escritorio, armario y mueble bajo negros sobre un piso en damero" loading="lazy"></a><figcaption>Escritorio, armario y mueble bajo</figcaption></figure>
+      <figure class="c6 medio"><a href="fotos/escritorio-esquina.webp" style="--r:1/1"><img src="fotos/escritorio-esquina.webp" srcset="fotos/escritorio-esquina-m.webp 800w, fotos/escritorio-esquina.webp 1600w" sizes="56vw" width="1600" height="1920" alt="Escritorio en esquina con estantes y alacenas" loading="lazy"></a><figcaption>Escritorio en esquina, con estantes</figcaption></figure>
+      <figure class="c6 medio"><a href="fotos/oficina.webp" style="--r:1/1"><img src="fotos/oficina.webp" srcset="fotos/oficina-m.webp 800w, fotos/oficina.webp 1600w" sizes="56vw" width="1600" height="1963" alt="Oficina con mostrador y escritorios" loading="lazy"></a><figcaption>Mostrador y escritorios de una oficina</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <img class="contacto-foto" src="fotos/taller.webp" srcset="fotos/taller-m.webp 800w, fotos/taller.webp 1500w" sizes="100vw" width="1500" height="2000" alt="" loading="lazy">
+    <div class="contacto-texto">
+      <h2>Pedí tu presupuesto</h2>
+      <p class="contacto-guia">Completá la frase, elegí a quién mandársela y sale por WhatsApp. Si tenés una foto del lugar, agregala.</p>
+      <form class="pedido" data-pedido>
+        <p>Necesito <select name="que" aria-label="Qué necesitás"><option>una cocina</option><option>un placard</option><option>un vestidor</option><option>un vanitory</option><option>un escritorio</option><option>un mueble para la tele</option><option>un mueble a medida</option></select> de <input name="ancho" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="2,40" aria-label="Ancho en metros"> metros de ancho por <input name="alto" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="2,60" aria-label="Alto en metros"> de alto.</p>
+      </form>
+      <ul class="personas">
+        <li><strong>Juan Carlos</strong><a class="numero" href="tel:+5492983508364">2983 508364</a><a class="link" data-wsp="Juan Carlos" href="https://wa.me/5492983508364?text=Hola%20Juan%20Carlos%2C%20vi%20la%20p%C3%A1gina%20de%20JF%20Amoblamientos%20y%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">Mandárselo por WhatsApp</a></li>
+        <li><strong>Juan Pablo</strong><a class="numero" href="tel:+5492983505154">2983 505154</a><a class="link" data-wsp="Juan Pablo" href="https://wa.me/5492983505154?text=Hola%20Juan%20Pablo%2C%20vi%20la%20p%C3%A1gina%20de%20JF%20Amoblamientos%20y%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">Mandárselo por WhatsApp</a></li>
+        <li><strong>Dirección</strong><span class="numero">Víctor Manuel 269</span><a class="link" href="https://www.google.com/maps/search/?api=1&query=V%C3%ADctor%20Manuel%20269%2C%20Tres%20Arroyos%2C%20Buenos%20Aires" target="_blank" rel="noopener">Ver en el mapa</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><p>Página de muestra, hecha para que la vean en JF Amoblamientos. Todavía no es su página oficial.</p></footer>
+
+<dialog class="visor" aria-label="Foto ampliada">
+  <button type="button" class="visor-cerrar">Cerrar</button>
+  <img alt="">
+  <p></p>
+  <button type="button" class="visor-paso antes" aria-label="Foto anterior"></button>
+  <button type="button" class="visor-paso despues" aria-label="Foto siguiente"></button>
+</dialog>
+
+<script src="ventana.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
