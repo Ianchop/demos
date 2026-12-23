@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empilchados, ropa urbana y zapatillas en Tres Arroyos</title>
+<meta name="description" content="Empilchados, ropa urbana y zapatillas en Colón 542, Tres Arroyos. Recorré el perchero, girá cada prenda, armá tu look y consultá por WhatsApp. Envíos a todo el país.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ececef">
+<meta property="og:title" content="Empilchados, ropa urbana y zapatillas">
+<meta property="og:description" content="Recorré el perchero, girá cada prenda y armá tu look. Colón 542, Tres Arroyos.">
+<meta property="og:image" content="https://ianchop.github.io/demos/empilchados/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ianchop.github.io/demos/empilchados/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Empilchados">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preload" href="librerias/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="librerias/lenis.css">
+<link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"Empilchados","description":"Ropa urbana y zapatillas","telephone":"+5492983655248",
+ "address":{"@type":"PostalAddress","streetAddress":"Colón 542","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},
+ "openingHours":["Mo-Sa 09:00-12:30","Mo-Sa 16:30-20:30"],"url":"https://ianchop.github.io/demos/empilchados/","image":"https://ianchop.github.io/demos/empilchados/og.jpg",
+ "sameAs":["https://www.instagram.com/empilchadosoficial/","https://www.instagram.com/empilchados.zapas/"]}
+</script>
+<script>
+  // antes de pintar: con movimiento y 3D, o la versión quieta
+  (function(){
+    var h = document.documentElement, q = new URLSearchParams(location.search), ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+    var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
+    h.classList.add(mov ? 'mov' : 'quieta');
+    if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/perchero.min.js'; document.head.appendChild(l); }
+  })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#tienda">Ir a la tienda</a>
+
+<div class="carga" aria-hidden="true"><img src="img/logo.svg" width="1003" height="410" alt=""><i><b></b></i></div>
+
+<header class="barra">
+  <nav class="nav" aria-label="Secciones"><a href="#look">Armá tu look</a><a href="#tienda">Tienda</a><a href="#zapas">Zapas</a><a href="#local">El local</a></nav>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <button class="d-cerrar" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>Cerrar</button>
+  <a class="marca" href="#perchero" aria-label="Empilchados, volver al perchero"><img src="img/logo.svg" width="1003" height="410" alt="Empilchados"></a>
+  <button class="abre-bolsa" type="button" aria-haspopup="dialog">Bolsa<b class="cuenta" aria-label="0 prendas">0</b></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <a href="#perchero">El perchero</a><a href="#look">Armá tu look</a><a href="#tienda">Tienda</a><a href="#zapas">Zapas</a><a href="#local">El local</a>
+</div>
+
+<main>
+<!-- EL PERCHERO: queda fijo mientras se baja; cada tramo de scroll trae una prenda al frente -->
+<section class="perchero" id="perchero" aria-label="El perchero">
+  <div class="fijo">
+    <div class="escena"><canvas id="lienzo" role="img" aria-label="Un barral con doce prendas de Empilchados colgadas en perchas"></canvas></div>
+    <h1 class="lema">Tu <span>estilo</span> bien marcado<small>Ropa urbana y zapatillas en Tres Arroyos</small></h1>
+    <div class="hueco"></div>
+    <div class="ficha" aria-live="polite"><p class="f-nombre"></p><p class="f-dato"></p></div>
+    <button class="boton f-ver" type="button">Ver la prenda</button>
+    <div class="avance" aria-hidden="true"><i></i></div>
+    <div class="cinta" aria-label="3 cuotas sin interés. 25&nbsp;% menos en efectivo o por transferencia. Envíos a todo el país. Colón 542, Tres Arroyos."><div aria-hidden="true"></div></div>
+  </div>
+  <ul class="oculto lista"></ul>
+</section>
+
+<section class="look" id="look">
+  <div class="look-texto">
+    <h2>Armá tu look</h2>
+    <p>Elegí algo para arriba, algo para abajo y las zapas. Si te gusta cómo queda, mandánoslo y te pasamos talles y precio.</p>
+  </div>
+  <div class="tablero"><div class="mesa">
+    <div class="pieza p-arriba" data-fila="arriba"></div><div class="pieza p-abajo" data-fila="abajo"></div><div class="pieza p-zapas" data-fila="zapas"></div>
+  </div></div>
+  <div class="look-elige">
+    <div class="fila" data-fila="arriba"><h3>Arriba</h3><p></p><div class="minis"></div></div>
+    <div class="fila" data-fila="abajo"><h3>Abajo</h3><p></p><div class="minis"></div></div>
+    <div class="fila" data-fila="zapas"><h3>Zapas</h3><p></p><div class="minis"></div></div>
+    <div class="look-botones"><a class="boton look-manda" target="_blank" rel="noopener">Consultar este look</a><button class="boton claro look-azar" type="button">Cambiar todo</button></div>
+  </div>
+</section>
+
+<section class="tienda" id="tienda">
+  <div class="tienda-cabeza">
+    <h2>La tienda</h2>
+    <p>Los precios son de lista, en 3 cuotas sin interés. En efectivo o por transferencia pagás un 25&nbsp;% menos.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar la tienda">
+    <button type="button" data-g="todo" aria-pressed="true">Todo</button><button type="button" data-g="remeras" aria-pressed="false">Remeras y chombas</button><button type="button" data-g="abrigo" aria-pressed="false">Buzos, suéteres y camperas</button><button type="button" data-g="pantalones" aria-pressed="false">Jeans y pantalones</button>
+  </div>
+  <div class="grilla"></div>
+</section>
+
+<section class="zapas" id="zapas">
+  <div class="zapas-cabeza"><h2>Zapas</h2><p>Del 36 al 44. Vienen de horma grande: si dudás con el talle, preguntanos.</p></div>
+  <div class="rueda" aria-label="Zapatillas"><div class="aro"></div></div>
+  <div class="zapa-ficha" aria-live="polite"><p class="z-nombre"></p><p class="z-precio"></p></div>
+  <div class="zapa-botones"><button class="flecha" type="button" data-d="-1" aria-label="Zapatilla anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.500 5.500"/></svg></button><button class="boton blanco z-ver" type="button">Ver talles</button><button class="flecha" type="button" data-d="1" aria-label="Zapatilla siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 2.500L11 8l-5.500 5.500"/></svg></button></div>
+</section>
+
+<section class="local" id="local">
+  <div class="local-foto"><img src="img/local.webp" width="1400" height="560" loading="lazy" alt="Zapatillas, gorras y ropa colgada en el local de Empilchados"></div>
+  <h2>Colón 542, Tres Arroyos</h2>
+  <div class="local-datos">
+    <div><h3 class="estado">Horario</h3><p>Lunes a sábados<br>de 9 a 12:30 y de 16:30 a 20:30</p></div>
+    <div><h3>WhatsApp</h3><p><a href="https://wa.me/542983655248" target="_blank" rel="noopener">2983 655 248</a><br><a href="https://wa.me/542983525459" target="_blank" rel="noopener">2983 525 459</a></p></div>
+    <div><h3>Instagram</h3><p><a href="https://www.instagram.com/empilchadosoficial/" target="_blank" rel="noopener">@empilchadosoficial</a><br><a href="https://www.instagram.com/empilchados.zapas/" target="_blank" rel="noopener">@empilchados.zapas</a></p></div>
+    <div><h3>Cómo pagar</h3><p>Efectivo o transferencia, con un 25&nbsp;% menos.<br>Tarjeta, en 3 cuotas sin interés.</p></div>
+  </div>
+  <a class="boton" href="https://maps.app.goo.gl/Cu7QPBgJ5PCXNDH49" target="_blank" rel="noopener">Cómo llegar</a>
+</section>
+</main>
+
+<footer class="pie">
+  <img class="pie-logo" src="img/logo-blanco.svg" width="1003" height="410" loading="lazy" alt="Empilchados">
+  <p class="pie-frase">En todas partes bien empilchado o nada.</p>
+  <p class="pie-nota">Página de muestra, hecha para que la vean en Empilchados. Todavía no es su página oficial. Las prendas en 3D salen de las fotos del local; la espalda es aproximada.</p>
+</footer>
+
+<a class="wsp" href="https://wa.me/542983655248" target="_blank" rel="noopener" aria-label="Escribir a Empilchados por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.200a9.700 9.700 0 0 0-8.300 14.700L2.300 21.700l4.900-1.300A9.700 9.700 0 1 0 12 2.200Zm0 17.700c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-2.900.8.800-2.800-.2-.3A8 8 0 1 1 12 19.900Zm4.400-6c-.2-.1-1.400-.7-1.600-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.500 6.500 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.6.600-.9 1.300-.9 2.100.1 1 .4 1.900 1 2.700a9.900 9.900 0 0 0 3.800 3.400c1.800.8 2.300.7 3 .6.5-.1 1.400-.6 1.600-1.100.2-.5.2-1 .1-1.100l-.4-.2Z"/></svg></a>
+
+<!-- LA PRENDA DE CERCA -->
+<div class="detalle" role="dialog" aria-modal="true" aria-labelledby="d-nombre" hidden>
+  <div class="d-zona"><div class="d-marco"></div><img class="d-foto" alt=""><p class="d-ayuda">Arrastrá para girarla</p>
+    <button class="flecha d-ant" type="button" aria-label="Prenda anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.500 2.500L5 8l5.500 5.500"/></svg></button><button class="flecha d-sig" type="button" aria-label="Prenda siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 2.500L11 8l-5.500 5.500"/></svg></button>
+    <div class="d-lados" role="group" aria-label="Lado de la prenda"><button type="button" aria-pressed="true">Frente</button><button type="button" aria-pressed="false">Espalda</button><button type="button" aria-pressed="false">Foto real</button></div>
+    <figure class="d-real"><img alt=""><p></p></figure>
+  </div>
+  <div class="d-panel">
+    <h2 id="d-nombre" tabindex="-1"></h2>
+    <p class="d-detalle"></p>
+    <div class="d-precio"></div>
+    <div class="etiquetas" role="group" aria-label="Color"></div>
+    <div class="d-talles"></div>
+    <div class="d-botones"><button class="boton d-guardar" type="button">Guardar en la bolsa</button><button class="boton d-verbolsa" type="button" hidden>Ver la bolsa</button></div>
+    <p class="d-consulta"><a class="enlace d-wsp" target="_blank" rel="noopener">Preguntar por WhatsApp</a></p>
+  </div>
+</div>
+
+<!-- LA BOLSA -->
+<div class="velo" hidden></div>
+<aside class="cajon" role="dialog" aria-modal="true" aria-labelledby="c-titulo" hidden>
+  <div class="c-cabeza"><h2 id="c-titulo" tabindex="-1">Tu bolsa</h2><button class="c-cerrar" type="button">Cerrar</button></div>
+  <ul class="c-lista"></ul>
+  <div class="c-pie"><div class="c-total"></div><a class="boton c-pedir" target="_blank" rel="noopener">Consultar por WhatsApp</a><p>Se abre WhatsApp con la lista escrita. Te confirmamos talles, precio y envío por ahí.</p></div>
+</aside>
+
+<div class="rotulo" aria-hidden="true"></div>
+<script src="librerias/lenis.min.js" defer></script>
+<script src="3d/mallas.js" defer></script>
+<script src="prendas.js" defer></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
