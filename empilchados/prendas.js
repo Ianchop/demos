@@ -37,11 +37,11 @@ const n = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
 // --- Las zapas en 3D (van en la estantería). Las del mismo modelo comparten la horma: 3d/zapa-<horma>.bin; cada una lleva su foto: 3d/<id>.webp y 3d/<id>-g.webp. ---
 // v = puntos, t = triángulos, l = triángulos de la versión liviana, min y max = medidas en cm, punta = hacia dónde mira (1 derecha, -1 izquierda). Una zapa sin d3 se muestra sólo con su foto, abajo de la estantería.
 const HORMAS = {
-  hylane: { v: 7789, t: 10400, l: 3000, min: [-15.015, 0.007, -5.709], max: [14.996, 12.766, 5.697], punta: 1 },
-  dunk: { v: 8550, t: 10400, l: 3000, min: [-15.011, -0.004, -5.362], max: [15.015, 13.818, 5.363], punta: 1 },
-  samba: { v: 8260, t: 10400, l: 2999, min: [-15.006, 0.006, -5.808], max: [15.006, 11.304, 5.813], punta: 1 },
-  puma: { v: 7207, t: 10399, l: 3000, min: [-15.001, -0.008, -5.847], max: [15.005, 13.301, 5.857], punta: 1 },
-  fuerza: { v: 8058, t: 10400, l: 2999, min: [-15.01, -0.002, -6.627], max: [15.013, 12.96, 6.634], punta: -1 },
+  hylane: { v: 9016, t: 10400, l: 3000, min: [-15.015, 0.007, -5.709], max: [14.996, 12.766, 5.697], punta: 1 },
+  dunk: { v: 10704, t: 10400, l: 3000, min: [-15.011, -0.004, -5.362], max: [15.015, 13.818, 5.363], punta: 1 },
+  samba: { v: 8884, t: 10400, l: 2999, min: [-15.006, 0.006, -5.808], max: [15.006, 11.304, 5.813], punta: 1 },
+  puma: { v: 7381, t: 10399, l: 3000, min: [-15.001, -0.008, -5.847], max: [15.005, 13.301, 5.857], punta: 1 },
+  fuerza: { v: 9069, t: 10400, l: 2999, min: [-15.01, -0.002, -6.627], max: [15.013, 12.96, 6.634], punta: -1 },
 }, horma = (k) => ({ malla: 'zapa-' + k, ...HORMAS[k] });
 const ZAPAS = [
   { id: '123', nombre: 'Vans Hylane negra y gris', precio: 116100, talles: n(37, 44), foto: ['123-1'], d3: horma('hylane') },
