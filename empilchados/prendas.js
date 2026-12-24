@@ -34,22 +34,31 @@ const TIENDA = [
 
 // --- Las zapas del carrusel ---
 const n = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
+// --- Las zapas en 3D (van en la estantería). Las del mismo modelo comparten la horma: 3d/zapa-<horma>.bin; cada una lleva su foto: 3d/<id>.webp y 3d/<id>-g.webp. ---
+// v = puntos, t = triángulos, l = triángulos de la versión liviana, min y max = medidas en cm, punta = hacia dónde mira (1 derecha, -1 izquierda). Una zapa sin d3 se muestra sólo con su foto, abajo de la estantería.
+const HORMAS = {
+  hylane: { v: 7789, t: 10400, l: 3000, min: [-15.015, 0.007, -5.709], max: [14.996, 12.766, 5.697], punta: 1 },
+  dunk: { v: 8550, t: 10400, l: 3000, min: [-15.011, -0.004, -5.362], max: [15.015, 13.818, 5.363], punta: 1 },
+  samba: { v: 8260, t: 10400, l: 2999, min: [-15.006, 0.006, -5.808], max: [15.006, 11.304, 5.813], punta: 1 },
+  puma: { v: 7207, t: 10399, l: 3000, min: [-15.001, -0.008, -5.847], max: [15.005, 13.301, 5.857], punta: 1 },
+  fuerza: { v: 8058, t: 10400, l: 2999, min: [-15.01, -0.002, -6.627], max: [15.013, 12.96, 6.634], punta: -1 },
+}, horma = (k) => ({ malla: 'zapa-' + k, ...HORMAS[k] });
 const ZAPAS = [
-  { id: '123', nombre: 'Vans Hylane negra y gris', precio: 116100, talles: n(37, 44), foto: ['123-1'] },
-  { id: '334', nombre: 'Vans Hylane nude', precio: 116100, talles: n(36, 43), foto: ['334-1', '334-2'] },
-  { id: '177', nombre: 'Vans Hylane azul', precio: 116100, talles: n(38, 43), foto: ['177-1'] },
-  { id: '381', nombre: 'Nike SB Panda', precio: 97000, talles: n(36, 43), foto: ['381-1', '381-2'] },
-  { id: '163', nombre: 'Vans Hylane blanca y negra', precio: 116100, talles: n(38, 43), foto: ['163-1'] },
-  { id: '199', nombre: 'Adidas Samba negra', precio: 91000, talles: n(38, 43), foto: ['199-1'] },
-  { id: '148', nombre: 'Vans Hylane white', precio: 116100, talles: n(38, 43), foto: ['148-1'] },
-  { id: '192', nombre: 'Vans Hylane total black', precio: 116100, talles: n(37, 43), foto: ['192-1', '192-2'] },
-  { id: '370', nombre: 'Nike SB blanca', precio: 97000, talles: n(36, 43), foto: ['370-1', '370-2'] },
-  { id: '184', nombre: 'Vans Hylane marrón y negra', precio: 116100, talles: n(38, 43), foto: ['184-1'] },
-  { id: '393', nombre: 'Puma 180 total black', precio: 100000, talles: n(36, 43), foto: ['393-1'] },
-  { id: '325', nombre: 'Vans Hylane gris', precio: 116100, talles: n(37, 43), foto: ['325-1', '325-2'] },
-  { id: '349', nombre: 'Nike Air Force One', precio: 97000, talles: n(36, 43), foto: ['349-1'] },
-  { id: '170', nombre: 'Vans Hylane gris y marrón', precio: 116100, talles: n(37, 43), foto: ['170-1'] },
-  { id: '359', nombre: 'Nike SB negra', precio: 97000, talles: n(36, 43), foto: ['359-1'] },
+  { id: '123', nombre: 'Vans Hylane negra y gris', precio: 116100, talles: n(37, 44), foto: ['123-1'], d3: horma('hylane') },
+  { id: '334', nombre: 'Vans Hylane nude', precio: 116100, talles: n(36, 43), foto: ['334-1', '334-2'], d3: horma('hylane') },
+  { id: '177', nombre: 'Vans Hylane azul', precio: 116100, talles: n(38, 43), foto: ['177-1'], d3: horma('hylane') },
+  { id: '381', nombre: 'Nike SB Panda', precio: 97000, talles: n(36, 43), foto: ['381-1', '381-2'], d3: horma('dunk') },
+  { id: '163', nombre: 'Vans Hylane blanca y negra', precio: 116100, talles: n(38, 43), foto: ['163-1'], d3: horma('hylane') },
+  { id: '199', nombre: 'Adidas Samba negra', precio: 91000, talles: n(38, 43), foto: ['199-1'], d3: horma('samba') },
+  { id: '148', nombre: 'Vans Hylane white', precio: 116100, talles: n(38, 43), foto: ['148-1'], d3: horma('hylane') },
+  { id: '192', nombre: 'Vans Hylane total black', precio: 116100, talles: n(37, 43), foto: ['192-1', '192-2'], d3: horma('hylane') },
+  { id: '370', nombre: 'Nike SB blanca', precio: 97000, talles: n(36, 43), foto: ['370-1', '370-2'], d3: horma('dunk') },
+  { id: '184', nombre: 'Vans Hylane marrón y negra', precio: 116100, talles: n(38, 43), foto: ['184-1'], d3: horma('hylane') },
+  { id: '393', nombre: 'Puma 180 total black', precio: 100000, talles: n(36, 43), foto: ['393-1'], d3: horma('puma') },
+  { id: '325', nombre: 'Vans Hylane gris', precio: 116100, talles: n(37, 43), foto: ['325-1', '325-2'], d3: horma('hylane') },
+  { id: '349', nombre: 'Nike Air Force One', precio: 97000, talles: n(36, 43), foto: ['349-1'], d3: horma('fuerza') },
+  { id: '170', nombre: 'Vans Hylane gris y marrón', precio: 116100, talles: n(37, 43), foto: ['170-1'], d3: horma('hylane') },
+  { id: '359', nombre: 'Nike SB negra', precio: 97000, talles: n(36, 43), foto: ['359-1'], d3: horma('dunk') },
 ];
 
 // --- Armá tu look: recortes en img/looks/ · prenda = de qué prenda es (id del perchero, o z y el id de la zapa). Si esa queda sin stock, sale de acá ---

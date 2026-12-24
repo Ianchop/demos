@@ -99,7 +99,7 @@ const sinMalla = () => { E.soltar(); if (!det) return; det.d3 = false; dt.classL
 const trayendo = (p) => { const t = setTimeout(() => dt.classList.add('trayendo'), 900); return p.catch(sinMalla).finally(() => { clearTimeout(t); dt.classList.remove('trayendo'); }); };
 async function abrir(clave, desde = 'perchero') {
   if (det || (MOV && !E && COSAS[clave].tipo === 'perchero')) return; const c = COSAS[clave]; det = { clave, desde, origen: document.activeElement, d3: !!E && c.tipo === 'perchero', ocupado: true, lado: 0 };
-  alAtras(cerrar); rotulo(null); lenis && lenis.stop(); dt.classList.toggle('con-foto', !det.d3); dt.classList.remove('sin-ayuda'); H.classList.toggle('desde-tienda', det.d3 && desde !== 'perchero'); llenar(); H.classList.add('en-detalle'); dt.inert = false; $('main').inert = true; panel.scrollTop = 0; cerrarMenu();
+  alAtras(cerrar); rotulo(null); lenis && lenis.stop(); S && S.activo(false); dt.classList.toggle('con-foto', !det.d3); dt.classList.remove('sin-ayuda'); H.classList.toggle('desde-tienda', det.d3 && desde !== 'perchero'); llenar(); H.classList.add('en-detalle'); dt.inert = false; $('main').inert = true; panel.scrollTop = 0; cerrarMenu();
   if (det.d3) { const y = yDe(c.i); if (desde === 'perchero' && Math.abs(scrollY - y) > 2) irYa(y); E.activo(true); medir(); if (desde !== 'perchero' && c.i < N) E.saltar(c.i); }
   await espera(20); H.classList.add('a-la-vista'); $('#d-nombre').focus({ preventScroll: true }); $$('.etiqueta').forEach((b, i) => setTimeout(() => mecer(b), 420 + i * 90));
   if (det.d3) await trayendo(E.abrir(c.i)); det.ocupado = false;
@@ -108,8 +108,11 @@ async function cerrar() {
   if (!det) return; while (det && det.ocupado) await espera(60); if (!det) return; det.ocupado = true; yaCerre(cerrar); const d = det, c = COSAS[d.clave]; if (det.lado === 2) verReal(false); H.classList.remove('a-la-vista'); dt.inert = true; $('main').inert = false;
   if (d.d3) {
     if (d.desde === 'perchero') { const i = Math.min(c.i, N - 1); irYa(yDe(i)); E.saltar(i); ficha(i, true); } H.classList.add('saliendo'); H.classList.remove('en-detalle'); await E.cerrar(); H.classList.remove('saliendo', 'desde-tienda'); det = null; medir(); if (d.desde !== 'perchero') { E.saltar(focoDe(scrollY)); E.activo(enHero); }
-  } else { await espera(280); H.classList.remove('en-detalle', 'desde-tienda'); det = null; dt.classList.remove('con-foto'); soltarZapa(); if (E) E.activo(enHero); }
-  lenis && lenis.start(); const o = d.origen && d.origen.isConnected && d.origen !== document.body ? d.origen : null; o && o.focus({ preventScroll: true });
+  } else {
+    const i = d.desde === 'zapas' && S ? Z3.findIndex((z) => z.clave === d.clave) : -1; if (i >= 0 && i !== Math.round(tramoZ())) { irYa(yZ(i)); S.saltar(i); fichaZ(i, true); }                                      // vuelve a la que se estaba mirando
+    await espera(280); H.classList.remove('en-detalle', 'desde-tienda'); det = null; dt.classList.remove('con-foto'); soltarZapa(); if (E) E.activo(enHero);
+  }
+  S && S.activo(enEst); lenis && lenis.start(); const o = d.origen && d.origen.isConnected && d.origen !== document.body ? d.origen : null; o && o.focus({ preventScroll: true });
 }
 async function pasar(dir) {
   if (!det || det.ocupado) return; const l = LISTAS[COSAS[det.clave].tipo], n = l[(l.indexOf(det.clave) + dir + l.length) % l.length]; det.ocupado = true; verReal(false); panel.classList.add('cambia'); if (!det.d3) dFoto.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 50}px)` }], { duration: 140, fill: 'forwards' });
@@ -147,7 +150,7 @@ bMenu.onclick = () => (menu.hidden ? abrirMenu() : cerrarMenu());
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { if (H.classList.contains('en-bolsa')) cerrarBolsa(); else if (det) cerrar(); else cerrarMenu(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey || H.classList.contains('en-bolsa')) return; const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-  if (det) { e.preventDefault(); pasar(d); } else if (MOV && enHero && E) { e.preventDefault(); ir(cl(actual + d, 0, N - 1)); }
+  if (det) { e.preventDefault(); pasar(d); } else if (MOV && enHero && E) { e.preventDefault(); ir(cl(actual + d, 0, N - 1)); } else if (S && enEst) { e.preventDefault(); irZ(cl(zE + d, 0, NE - 1)); }
 });
 // el foco del teclado no se escapa de la ventana abierta
 addEventListener('focusin', (e) => { const caja = H.classList.contains('en-bolsa') ? $('.cajon') : null; if (caja && !caja.contains(e.target)) $('#c-titulo').focus({ preventScroll: true }); });
@@ -167,10 +170,10 @@ function medir() {
   if (!E) return; const w = escena.clientWidth, h = escena.clientHeight, fr = fijo.getBoundingClientRect(), hr = hueco.getBoundingClientRect(), y0 = hr.top - fr.top, alto = hr.height, movil = innerWidth <= 760, LARGO = .965, ppm = Math.min((alto - (movil ? 10 : 22)) / LARGO, w / (movil ? 1.12 : 1.78)), sobra = alto - LARGO * ppm;
   const m = $('.d-marco').getBoundingClientRect(); E.medir({ vw: w, vh: h, ppm, riel: y0 + sobra * (movil ? .42 : .3) + .030 * ppm, sep: movil ? .012 : .06, det: { x: m.left, y: m.top, w: m.width, h: m.height } });
 }
-function medirScroll() { tope = per.offsetTop; paso = Math.max(1, (per.offsetHeight - fijo.offsetHeight) / Math.max(1, N - 1)); const c = $('.cinta div').children[0]; cintaW = c ? $('.cinta div').scrollWidth / ($('.cinta div').children.length / FRASES.length) : 1; H.style.setProperty('--largo', $('.avance').clientWidth + 'px'); alMover(); }
+function medirScroll() { tope = per.offsetTop; paso = Math.max(1, (per.offsetHeight - fijo.offsetHeight) / Math.max(1, N - 1)); const c = $('.cinta div').children[0]; cintaW = c ? $('.cinta div').scrollWidth / ($('.cinta div').children.length / FRASES.length) : 1; H.style.setProperty('--largo', $('.avance').clientWidth + 'px'); medirZ(); alMover(); }
 function alMover() {
   const y = scrollY, r = tramo(y); if (MOV) { $('.cinta div').style.transform = `translate3d(${-((y * .42) % cintaW)}px,0,0)`; $('.avance i').style.setProperty('--av', r / Math.max(1, N - 1)); }
-  const pas = y > per.offsetTop + per.offsetHeight - 90; $('.barra').classList.toggle('llena', pas || !MOV); $('.wsp').classList.toggle('si', y > per.offsetTop + per.offsetHeight - innerHeight * .55);
+  const pas = y > per.offsetTop + per.offsetHeight - 90; $('.barra').classList.toggle('llena', pas || !MOV); const ez = conEst ? est.getBoundingClientRect() : null; $('.wsp').classList.toggle('si', y > per.offsetTop + per.offsetHeight - innerHeight * .55 && !(ez && ez.top < innerHeight * .45 && ez.bottom > innerHeight * .8)); moverZ();
   if (!E || det) return; E.foco(agarre && agarre.mueve ? r : focoDe(y)); ficha(Math.round(r)); clearTimeout(quieto); quieto = setTimeout(() => { if (!agarre && !det) E.foco(Math.round(tramo(scrollY))); }, 170);
 }
 const rot = $('.rotulo'); let rx = 0, ry = 0;
@@ -214,31 +217,84 @@ $('.look-azar').onclick = () => { FILAS.forEach((f, i) => { const n = LOOKS[f].l
 const MEZCLA = ['montealto', 'sastrero', 't482', 'rompeviento', 'lastmarron', 'portofino', 't292', 'remolino', 'madness', 't313', 'ochos', 'bermuda', 'ambling', 't468', 'poloblanco', 't484', 'cavalery'], grilla = $('.grilla');
 const nuevas = [...LISTAS.perchero, ...LISTAS.tienda].filter((k) => COSAS[k].propia).sort((a, b) => COSAS[b].creada - COSAS[a].creada), juntas = [...new Set([...nuevas, ...LISTAS.perchero.filter((c) => !MEZCLA.includes(c)), ...MEZCLA.filter((c) => COSAS[c]), ...LISTAS.tienda])];
 const TODAS = [...juntas.filter((k) => !COSAS[k].sin), ...juntas.filter((k) => COSAS[k].sin)];                              // las nuevas van primero; las que no tienen stock, al final
-for (const k of TODAS) {
+function carta(k, desde) {
   const c = COSAS[k], p = c.tipo === 'perchero', quedan = hay(c), b = crea('button', c.sin ? 'carta sin' : 'carta', `<span class="c-foto${p ? '' : ' foto'}">${p ? `<img class="cuelga" src="${mini(c)}" width="630" height="840" alt="" loading="lazy" draggable="false">` : `<img class="impresa" src="${mini(c)}" alt="" loading="lazy" draggable="false">`}</span><span class="c-datos"><span class="c-nombre">${c.nombre}</span><span class="c-precio">${c.sin ? 'Sin stock' : c.precio ? pesos(c.precio) : 'Precio por WhatsApp'}</span><span class="c-talles">${c.sin ? '' : c.colores && c.colores.length > 1 ? c.colores.length + ' colores' + (quedan.length ? ', talles ' + rango(quedan) : '') : quedan.length > 1 ? 'Talles ' + rango(quedan) : quedan.length ? 'Talle ' + quedan[0] : ''}</span></span>`);
-  b.type = 'button'; b.dataset.g = c.grupo; b.onclick = () => abrir(k, 'tienda'); grilla.append(b);
+  b.type = 'button'; b.dataset.g = c.grupo; b.onclick = () => abrir(k, desde);
   if (p) { const im = $('.cuelga', b); const atras = () => { im.src = chica(c, 0, '-atras'); }; b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { const pre = new Image(); pre.src = chica(c, 0, '-atras'); pre.decode().then(() => b.matches(':hover') && atras()).catch(() => {}); } }); b.addEventListener('pointerleave', () => { if (im.src.includes('-atras')) im.src = mini(c); }); }
+  return b;
 }
+for (const k of TODAS) grilla.append(carta(k, 'tienda'));
 // la última de la fila lleva el caño hasta el borde de la pantalla
-const alBorde = () => { const v = $$('.carta').filter((c) => !c.hidden); $$('.carta.ultima').forEach((c) => c.classList.remove('ultima')); v.length && v[v.length - 1].classList.add('ultima'); }; alBorde();
-$$('.filtros button').forEach((b) => { b.hidden = b.dataset.g !== 'todo' && !TODAS.some((k) => COSAS[k].grupo === b.dataset.g); b.onclick = () => { $$('.filtros button').forEach((q) => q.setAttribute('aria-pressed', q === b)); let n = 0; $$('.carta').forEach((c) => { const si = b.dataset.g === 'todo' || c.dataset.g === b.dataset.g; c.hidden = !si; if (si && MOV) { const d = Math.min(n++, 8) * 35, q = $('img', c), t = $('.c-datos', c); [q, t].forEach((x) => x.getAnimations().forEach((a) => a.cancel())); q.animate([{ opacity: 0, transform: 'rotate(7deg)' }, { opacity: 1, offset: .25 }, { transform: 'rotate(-3deg)', offset: .45 }, { transform: 'rotate(1.2deg)', offset: .72 }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, easing: 'ease-out', fill: 'backwards' }); t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: d, fill: 'backwards' }); } }); alBorde(); medirScroll(); }; });
+const alBorde = () => { const v = $$('.carta', grilla).filter((c) => !c.hidden); $$('.carta.ultima', grilla).forEach((c) => c.classList.remove('ultima')); v.length && v[v.length - 1].classList.add('ultima'); }; alBorde();
+$$('.filtros button').forEach((b) => { b.hidden = b.dataset.g !== 'todo' && !TODAS.some((k) => COSAS[k].grupo === b.dataset.g); b.onclick = () => { $$('.filtros button').forEach((q) => q.setAttribute('aria-pressed', q === b)); let n = 0; $$('.carta', grilla).forEach((c) => { const si = b.dataset.g === 'todo' || c.dataset.g === b.dataset.g; c.hidden = !si; if (si && MOV) { const d = Math.min(n++, 8) * 35, q = $('img', c), t = $('.c-datos', c); [q, t].forEach((x) => x.getAnimations().forEach((a) => a.cancel())); q.animate([{ opacity: 0, transform: 'rotate(7deg)' }, { opacity: 1, offset: .25 }, { transform: 'rotate(-3deg)', offset: .45 }, { transform: 'rotate(1.2deg)', offset: .72 }, { opacity: 1, transform: 'none' }], { duration: 760, delay: d, easing: 'ease-out', fill: 'backwards' }); t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: d, fill: 'backwards' }); } }); alBorde(); medirScroll(); }; });
 
-// ---------- las zapas: rueda de fotos ----------
-const vueltas = R.zapas.length ? Math.ceil(7 / R.zapas.length) : 0, GIRAN = Array.from({ length: vueltas }, () => R.zapas).flat(); if (!vueltas) fuera('zapas');               // con pocas zapas se repiten, para que la rueda no quede coja
-const aro = $('.aro'), rueda = $('.rueda'), NZ = GIRAN.length, fotos = GIRAN.map((z, i) => { const b = crea('button', z.sin ? 'sin' : '', `<img src="${fotoDe(z)}" alt="${z.nombre}" loading="lazy" draggable="false">`); b.type = 'button'; b.onclick = () => { if (corrio) return; const d = dist(i); if (Math.abs(d) < .5) abrir(z.clave, 'zapas'); else zT = Math.round(z0 + d); moverZapas(); }; aro.append(b); return b; });
+// ---------- las zapas ----------
+// Las que tienen 3D van a la estantería, que se maneja como el perchero. Las que son sólo foto van abajo, en cartas. Sin 3D (versión quieta) se ven todas en la rueda de fotos.
+if (!R.zapas.length) fuera('zapas');
+const est = $('.estante'), eFijo = $('.e-fijo'), eHueco = $('.e-hueco'), Z3 = R.zapas.filter((z) => z.d3), NE = Z3.length;
+let S = null, enEst = false, pasoZ = 200, zE = -1, agZ = null, quietoZ = 0, conEst = MOV && NE > 0;
+const tramoZ = () => cl(-est.getBoundingClientRect().top / pasoZ, 0, Math.max(0, NE - 1)), yZ = (i) => scrollY + est.getBoundingClientRect().top + i * pasoZ, focoZ = (r) => { const a = Math.floor(r); return a + sv((r - a - .18) / .64); }, anchoZ = () => (S && S.cx.ppm ? S.cx.ppm * .25 : innerWidth * .4);
+const datoZapa = (z) => { const t = hay(z); return z.sin ? 'Sin stock' : [z.precio ? pesos(z.precio) : 'Precio por WhatsApp', t.length > 1 ? `talles ${rango(t)}` : t.length ? `talle ${t[0]}` : ''].filter(Boolean).join(', '); };
+const botonZapa = (z) => (!z.sin && hay(z).length > 1 ? 'Ver talles' : 'Ver la zapa');
+function irZ(i, dur) { const n = Math.abs(i - tramoZ()); lenis.scrollTo(yZ(i), { duration: dur || cl(.55 + n * .14, .6, 1.7), easing: (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) }); }
+function fichaZ(i, ya) {
+  if (i === zE && !ya) return; zE = i; const z = Z3[i], nom = $('.z-nombre', est), dato = $('.z-precio', est); nom.textContent = z.nombre; dato.textContent = datoZapa(z); $('.z-ver', est).textContent = botonZapa(z);
+  if (!ya) for (const e of [nom, dato]) e.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.16,.84,.3,1)' });
+}
+function medirZ() {
+  if (!conEst) return; pasoZ = Math.max(1, (est.offsetHeight - eFijo.offsetHeight) / Math.max(1, NE - 1)); const a = $('.avance', est); a.style.setProperty('--largo', a.clientWidth + 'px');
+  if (S) { const f = eFijo.getBoundingClientRect(), h = eHueco.getBoundingClientRect(); S.medir({ vw: f.width, vh: f.height, y0: h.top - f.top, alto: h.height - 14, movil: f.width <= 760 }); }
+}
+function moverZ() {
+  if (!conEst) return; const r = tramoZ(); $('.avance i', est).style.setProperty('--av', r / Math.max(1, NE - 1)); if (det) return; fichaZ(Math.round(r)); if (!S) return; if (enEst) { rotulo(null); S.sobre(-1); }
+  S.foco(agZ && agZ.mueve ? r : focoZ(r)); clearTimeout(quietoZ); quietoZ = setTimeout(() => { if (S && !agZ && !det) S.foco(Math.round(tramoZ())); }, 170);
+}
+function manejarEstante() {
+  const libre = (e) => !e.target.closest('button,a'), punto = (e) => { const r = eFijo.getBoundingClientRect(); return S ? S.en(e.clientX - r.left, e.clientY - r.top) : null; };
+  eFijo.addEventListener('pointerdown', (e) => { if (e.button || !S || det || !libre(e)) return; agZ = { x: e.clientX, y: e.clientY, r: tramoZ(), id: e.pointerId, mueve: false, tipo: e.pointerType }; });
+  addEventListener('pointermove', (e) => {
+    if (agZ && e.pointerId === agZ.id) { const dx = e.clientX - agZ.x, dy = e.clientY - agZ.y; if (!agZ.mueve && Math.hypot(dx, dy) > 8) { if (agZ.tipo !== 'mouse' && Math.abs(dy) > Math.abs(dx)) { agZ = null; return; } agZ.mueve = true; rotulo(null); S.sobre(-1); } if (agZ.mueve) irYa(yZ(cl(agZ.r - dx / anchoZ(), 0, NE - 1))); return; }
+    if (!fino.matches || !S || det || !enEst || H.classList.contains('en-bolsa')) return; const dentro = e.target.closest('.e-fijo') && libre(e), q = dentro ? punto(e) : null; eFijo.style.cursor = q ? 'pointer' : dentro ? 'grab' : ''; S.sobre(q && !q.fila ? q.i : -1); rotulo(!q ? null : q.i === zE && !q.fila ? botonZapa(Z3[q.i]) : Z3[q.i].nombre, e);
+  });
+  addEventListener('pointerup', (e) => {
+    if (!agZ || e.pointerId !== agZ.id) return; const a = agZ; agZ = null; const dx = e.clientX - a.x; if (a.mueve) { const n = Math.abs(dx) > 30 ? Math.sign(-dx) * Math.max(1, Math.round(Math.abs(dx) / anchoZ())) : 0; return irZ(cl(Math.round(a.r) + n, 0, NE - 1), .55); }
+    const q = punto(e); if (!q) return; if (q.i === zE && !q.fila) abrir(Z3[q.i].clave, 'zapas'); else irZ(q.i);
+  });
+  addEventListener('pointercancel', () => { agZ = null; }); document.addEventListener('pointerleave', () => { S && S.sobre(-1); });
+  $$('.flecha', est).forEach((b) => { b.onclick = () => irZ(cl(zE + +b.dataset.d, 0, NE - 1)); }); $('.z-ver', est).onclick = () => abrir(Z3[zE].clave, 'zapas');
+  Z3.forEach((z, i) => { const li = crea('li'), b = crea('button', '', `${z.nombre}, ${datoZapa(z)}`); b.type = 'button'; b.onfocus = () => S && lenis && !det && irYa(yZ(i)); b.onclick = () => abrir(z.clave, 'zapas'); li.append(b); $('.e-lista').append(li); });
+}
+async function armarEstante() {
+  if (S || !conEst || !lenis) return; const lz = $('#estante');
+  try { const { estante } = await import('./3d/perchero.min.js'); S = await estante({ canvas: lz, base: '3d/', movil: innerWidth <= 760, ligera: !fino.matches, zapas: Z3.map((z) => ({ id: z.id, info: z.d3, base: z.base, cola: z.cola })) }); medirZ(); S.saltar(focoZ(tramoZ())); S.activo(true); await S.listo; lz.classList.add('si'); S.entrada(tramoZ() > .5); S.activo(enEst && !det); }
+  catch (e) { console.error(e); sinEstante(); }
+}
+function sinEstante() { conEst = false; if (S) S.cerrar(); S = null; ponerZapas(); }
+function ponerZapas() {                                                                                                     // qué se ve en la sección
+  est.hidden = !conEst; caja.classList.toggle('con-estante', conEst); const mas = conEst ? R.zapas.filter((z) => !z.d3) : []; $('.zapas-mas').hidden = !mas.length; const g = $('.zapas-mas .grilla'); g.innerHTML = ''; mas.forEach((z) => g.append(carta(z.clave, 'zapas'))); if (mas.length) g.lastElementChild.classList.add('ultima');
+  $('.zapas-rueda').hidden = conEst || !R.zapas.length; if (!conEst) { armarRueda(); pintarZapas(); }
+}
+
+// ---------- la rueda de fotos ----------
+const caja = $('.zapas'), aro = $('.aro'), rueda = $('.rueda'), zr3 = $('.zapas-rueda'); let GIRAN = [], fotos = [], NZ = 0;
 let z0 = MOV ? -3 : 0, zT = 0, zAct = -1, zr = 0, zg = null, corrio = false, zVista = !MOV; const dist = (i) => ((((i - z0) % NZ) + NZ * 1.5) % NZ) - NZ / 2;
+function armarRueda() {
+  if (NZ || !R.zapas.length) return; GIRAN = Array.from({ length: Math.ceil(7 / R.zapas.length) }, () => R.zapas).flat(); NZ = GIRAN.length;                                                   // con pocas zapas se repiten, para que la rueda no quede coja
+  fotos = GIRAN.map((z, i) => { const b = crea('button', z.sin ? 'sin' : '', `<img src="${fotoDe(z)}" alt="${z.nombre}" loading="lazy" draggable="false">`); b.type = 'button'; b.onclick = () => { if (corrio) return; const d = dist(i); if (Math.abs(d) < .5) abrir(z.clave, 'zapas'); else zT = Math.round(z0 + d); moverZapas(); }; aro.append(b); return b; });
+}
 function pintarZapas() {
   if (!NZ) return;
   const an = fotos[0].offsetWidth, movil = innerWidth <= 760, ang = movil ? 58 : innerWidth < 1100 ? 38 : 24, R = an * (movil ? 1.13 : 1.09) / 2 / Math.tan(ang * Math.PI / 360);
   fotos.forEach((b, i) => { const d = dist(i), a = d * ang, ve = Math.abs(a) < 72; b.style.visibility = ve ? 'visible' : 'hidden'; b.tabIndex = Math.abs(d) < .5 ? 0 : -1; if (ve) { b.style.transform = `translateZ(${-R}px) rotateY(${a}deg) translateZ(${R}px)`; b.style.setProperty('--os', cl((Math.abs(a) - 8) / 95) * .75); b.style.opacity = 1 - sv((Math.abs(a) - 60) / 12); } });
-  const n = ((Math.round(z0) % NZ) + NZ) % NZ; if (n !== zAct) { zAct = n; const z = GIRAN[n], t = hay(z); $('.z-nombre').textContent = z.nombre; $('.z-precio').textContent = z.sin ? 'Sin stock' : [z.precio ? pesos(z.precio) : 'Precio por WhatsApp', t.length > 1 ? `talles ${rango(t)}` : t.length ? `talle ${t[0]}` : ''].filter(Boolean).join(', '); }
+  const n = ((Math.round(z0) % NZ) + NZ) % NZ; if (n !== zAct) { zAct = n; $('.z-nombre', zr3).textContent = GIRAN[n].nombre; $('.z-precio', zr3).textContent = datoZapa(GIRAN[n]); $('.z-ver', zr3).textContent = botonZapa(GIRAN[n]); }
 }
 function moverZapas() { if (!zr) zr = requestAnimationFrame(function paso2() { const d = zT - z0; z0 += zg ? d * .5 : d * .11; if (Math.abs(d) < .0015) z0 = zT; pintarZapas(); zr = z0 !== zT || zg ? requestAnimationFrame(paso2) : 0; }); }
 rueda.addEventListener('pointerdown', (e) => { if (e.button) return; corrio = false; zg = { x: e.clientX, y: e.clientY, z: zT, id: e.pointerId, u: e.clientX, t: performance.now(), v: 0 }; });
 addEventListener('pointermove', (e) => { if (!zg || e.pointerId !== zg.id) return; const dx = e.clientX - zg.x; if (!corrio && Math.abs(dx) > 7) corrio = true; if (corrio) { const t = performance.now(), an = fotos[0].offsetWidth; zg.v = zg.v * .6 + (e.clientX - zg.u) / Math.max(8, t - zg.t) * .4; zg.u = e.clientX; zg.t = t; zT = zg.z - dx / (an * .95); moverZapas(); } });
 const sueltaZ = () => { if (!zg) return; const an = fotos[0].offsetWidth, v = performance.now() - zg.t < 90 ? zg.v : 0; zT = Math.round(zT - cl(v * 190 / an, -3, 3)); zg = null; moverZapas(); setTimeout(() => { corrio = false; }, 30); }; addEventListener('pointerup', sueltaZ); addEventListener('pointercancel', sueltaZ);
-$$('.zapa-botones .flecha').forEach((b) => { b.onclick = () => { zT = Math.round(zT) + +b.dataset.d; moverZapas(); }; }); $('.z-ver').onclick = () => abrir(GIRAN[zAct].clave, 'zapas');
+$$('.flecha', zr3).forEach((b) => { b.onclick = () => { zT = Math.round(zT) + +b.dataset.d; moverZapas(); }; }); $('.z-ver', zr3).onclick = () => abrir(GIRAN[zAct].clave, 'zapas');
 new IntersectionObserver((v, o) => { if (v[0].isIntersecting && !zVista) { zVista = true; moverZapas(); o.disconnect(); } }, { threshold: .35 }).observe(rueda);
+ponerZapas(); if (conEst) { est.style.setProperty('--pasos', NE - 1); fichaZ(0, true); manejarEstante(); }
 
 // ---------- horario ----------
 (function () {
@@ -251,7 +307,7 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const d =
 
 // ---------- arranque ----------
 function aQuieta() {                                                                                                        // sin 3D: las mismas prendas en fotos fijas
-  MOV = false; H.classList.remove('mov', 'cargando'); H.classList.add('quieta'); const t = crea('div', 'tira'); R.perchero.slice(0, N).forEach((p) => { const b = crea('button', p.sin ? 'sin' : '', `<span class="c-foto"><img class="cuelga" src="${chica(p)}" width="630" height="840" alt="" draggable="false"></span>${p.nombre}`); b.type = 'button'; b.onclick = () => abrir(p.clave); t.append(b); }); fijo.insertBefore(t, $('.cinta')); $('.lista').remove(); $('.cinta div').innerHTML = FRASES.map((f) => `<span>${f}</span>`).join(''); $('.cinta div').style.transform = ''; actual = 0; z0 = zT; zVista = true; pintarZapas();
+  MOV = false; H.classList.remove('mov', 'cargando'); H.classList.add('quieta'); const t = crea('div', 'tira'); R.perchero.slice(0, N).forEach((p) => { const b = crea('button', p.sin ? 'sin' : '', `<span class="c-foto"><img class="cuelga" src="${chica(p)}" width="630" height="840" alt="" draggable="false"></span>${p.nombre}`); b.type = 'button'; b.onclick = () => abrir(p.clave); t.append(b); }); fijo.insertBefore(t, $('.cinta')); $('.lista').remove(); $('.cinta div').innerHTML = FRASES.map((f) => `<span>${f}</span>`).join(''); $('.cinta div').style.transform = ''; actual = 0; z0 = zT; zVista = true; sinEstante();
 }
 // un enlace puede abrir una prenda de entrada: ?prenda=cavalery
 const pide = new URLSearchParams(location.search).get('prenda'), pedida = pide ? [pide, 'z' + pide, 't' + pide].find((k) => Object.hasOwn(COSAS, k)) : null;
@@ -264,8 +320,9 @@ async function aMover() {
   for (const x of bolsa) if (COSAS[x.c].tipo === 'perchero') { const i = COSAS[x.c].i; E.P[i].guardada = true; E.P[i].tela.visible = E.P[i].so.visible = false; }
   medirScroll(); medir(); E.saltar(focoDe(scrollY)); ficha(Math.round(tramo(scrollY)), true); manejarHero(); await espera(260); H.classList.remove('cargando'); E.entrada(!!pedida || scrollY > paso * .5); window.listo = 1; if (pedida) abrir(pedida, COSAS[pedida].i >= N ? 'tienda' : COSAS[pedida].tipo);
   new IntersectionObserver((v) => { enHero = v[0].isIntersecting; if (!det) E.activo(enHero); if (!enHero) rotulo(null); }).observe(fijo);
-  let w = innerWidth, tr = 0; const re = () => { clearTimeout(tr); tr = setTimeout(() => { const f = Math.round(tramo(scrollY)), cambio = innerWidth !== w; w = innerWidth; medirScroll(); medir(); if (cambio && enHero && !det) irYa(yDe(f)); pintarZapas(); if (det && det.d3) E.saltar(COSAS[det.clave].i); }, 120); }; addEventListener('resize', re); new ResizeObserver(() => medir()).observe(escena);
+  if (conEst) { new IntersectionObserver((v) => { enEst = v[0].isIntersecting; if (S && !det && $('#estante').classList.contains('si')) S.activo(enEst); if (!enEst) rotulo(null); }, { rootMargin: '-3px 0px' }).observe(eFijo); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); armarEstante(); } }, { rootMargin: '150% 0px' }).observe(est); new ResizeObserver(() => medirZ()).observe($('.e-escena')); }
+  let w = innerWidth, tr = 0, fz = -1; const re = () => { if (!tr) fz = enEst && conEst ? zE : -1; clearTimeout(tr); tr = setTimeout(() => { tr = 0; const f = Math.round(tramo(scrollY)), cambio = innerWidth !== w; w = innerWidth; medirScroll(); medir(); if (cambio && enHero && !det) irYa(yDe(f)); if (cambio && fz >= 0 && !det) irYa(yZ(fz)); pintarZapas(); if (det && det.d3) E.saltar(COSAS[det.clave].i); }, 120); }; addEventListener('resize', re); new ResizeObserver(() => medir()).observe(escena);
   $('#lienzo').addEventListener('webglcontextrestored', () => { E.saltar(E.est.f); });
 }
-window.E_ = () => E; window.irYa_ = (s, mas = 0) => irYa($(s).getBoundingClientRect().top + scrollY + mas); pintarBolsa(); pintarZapas(); addEventListener('scroll', () => { if (!MOV) alMover(); }, { passive: true }); addEventListener('resize', () => { if (!MOV) pintarZapas(); });
+window.E_ = () => E; window.S_ = () => S; window.irYa_ = (s, mas = 0) => irYa($(s).getBoundingClientRect().top + scrollY + mas); pintarBolsa(); pintarZapas(); addEventListener('scroll', () => { if (!MOV) alMover(); }, { passive: true }); addEventListener('resize', () => { if (!MOV) pintarZapas(); });
 if (MOV && N) aMover().catch((e) => { console.error(e); aQuieta(); alMover(); }); else { aQuieta(); alMover(); window.listo = 1; if (pedida) abrir(pedida, COSAS[pedida].tipo); }

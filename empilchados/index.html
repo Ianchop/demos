@@ -102,10 +102,27 @@
 </section>
 
 <section class="zapas" id="zapas">
-  <div class="zapas-cabeza"><h2>Zapas</h2><p>Del 36 al 44. Vienen de horma grande: si dudás con el talle, preguntanos.</p></div>
-  <div class="rueda" aria-label="Zapatillas"><div class="aro"></div></div>
-  <div class="zapa-ficha" aria-live="polite"><p class="z-nombre"></p><p class="z-precio"></p></div>
-  <div class="zapa-botones"><button class="flecha" type="button" data-d="-1" aria-label="Zapatilla anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.500 5.500"/></svg></button><button class="boton blanco z-ver" type="button">Ver talles</button><button class="flecha" type="button" data-d="1" aria-label="Zapatilla siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 2.500L11 8l-5.500 5.500"/></svg></button></div>
+  <!-- LA ESTANTERÍA: se maneja igual que el perchero, cada tramo de scroll trae una zapa al frente. Van las que tienen 3D -->
+  <div class="estante" hidden>
+    <div class="e-fijo">
+      <div class="e-escena"><canvas id="estante" role="img" aria-label="Una estantería de madera con las zapatillas de Empilchados"></canvas></div>
+      <div class="zapas-cabeza"><h2>Zapas</h2><p>Del 36 al 44. Vienen de horma grande: si dudás con el talle, preguntanos.</p></div>
+      <div class="e-hueco"></div>
+      <div class="zapa-ficha" aria-live="polite"><p class="z-nombre"></p><p class="z-precio"></p></div>
+      <div class="zapa-botones"><button class="flecha" type="button" data-d="-1" aria-label="Zapatilla anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.5 5.5"/></svg></button><button class="boton blanco z-ver" type="button">Ver talles</button><button class="flecha" type="button" data-d="1" aria-label="Zapatilla siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5L11 8l-5.5 5.5"/></svg></button></div>
+      <div class="avance" aria-hidden="true"><i></i></div>
+    </div>
+    <ul class="oculto e-lista"></ul>
+  </div>
+  <!-- las que son sólo foto, al lado de la estantería -->
+  <div class="zapas-mas" hidden><h3>Más zapas</h3><div class="grilla"></div></div>
+  <!-- la rueda de fotos: para la versión quieta y los equipos sin 3D -->
+  <div class="zapas-rueda" hidden>
+    <div class="zapas-cabeza"><h2>Zapas</h2><p>Del 36 al 44. Vienen de horma grande: si dudás con el talle, preguntanos.</p></div>
+    <div class="rueda" aria-label="Zapatillas"><div class="aro"></div></div>
+    <div class="zapa-ficha" aria-live="polite"><p class="z-nombre"></p><p class="z-precio"></p></div>
+    <div class="zapa-botones"><button class="flecha" type="button" data-d="-1" aria-label="Zapatilla anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.5 5.5"/></svg></button><button class="boton blanco z-ver" type="button">Ver talles</button><button class="flecha" type="button" data-d="1" aria-label="Zapatilla siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5L11 8l-5.5 5.5"/></svg></button></div>
+  </div>
 </section>
 
 <section class="local" id="local">
@@ -124,7 +141,7 @@
 <footer class="pie">
   <img class="pie-logo" src="img/logo-blanco.svg" width="1003" height="410" loading="lazy" alt="Empilchados">
   <p class="pie-frase">En todas partes bien empilchado o nada.</p>
-  <p class="pie-nota">Página de muestra, hecha para que la vean en Empilchados. Todavía no es su página oficial. Las prendas en 3D salen de las fotos del local; la espalda es aproximada.</p>
+  <p class="pie-nota">Página de muestra, hecha para que la vean en Empilchados. Todavía no es su página oficial. Las prendas y las zapas en 3D salen de las fotos del local; lo que no se ve en la foto es aproximado.</p>
   <a class="pie-acceso" href="/empilchados-ropa/" rel="nofollow">Acceso</a>
 </footer>
 
