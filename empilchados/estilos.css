@@ -261,6 +261,8 @@ ul{list-style:none;padding:0}
 .pie-logo{width:100%;height:auto}
 .pie-frase{margin-top:clamp(34px,4vw,60px);font-weight:800;font-size:clamp(20px,2vw,30px);letter-spacing:-.02em;line-height:1.2}
 .pie-nota{margin-top:20px;max-width:64ch;font-size:15px;color:#a9a9b2;padding-right:70px}
+.pie-acceso{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:15px;color:#85858f;text-decoration:none}
+.pie-acceso:hover,.pie-acceso:focus-visible{color:#fff;text-decoration:underline}
 
 .wsp{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;display:grid;place-items:center;border-radius:8px;background:var(--violeta);color:#fff;box-shadow:0 8px 20px -6px rgba(10,10,11,.5);transition:transform .35s var(--sale),background .2s}
 .wsp svg{width:31px;height:31px;fill:currentColor}
@@ -364,7 +366,8 @@ ul{list-style:none;padding:0}
   .rueda{--an:min(50vw,250px);perspective:1100px;height:calc(var(--an)*1.25 + 60px)}
   .local-datos{grid-template-columns:minmax(0,1fr);gap:26px}
   .local .boton{width:100%}
-  .pie-nota{padding-right:0;padding-bottom:64px}
+  .pie-nota{padding-right:0}
+  .pie-acceso{margin-bottom:56px}
 }
 @media (max-width:385px){.d-lados button{padding:0 7px;font-size:14px}.d-zona .flecha{width:44px}.c-datos{padding:12px 12px 0}}
 /* celular acostado */
