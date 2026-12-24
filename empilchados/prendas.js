@@ -52,14 +52,14 @@ const ZAPAS = [
   { id: '359', nombre: 'Nike SB negra', precio: 97000, talles: n(36, 43), foto: ['359-1'] },
 ];
 
-// --- Armá tu look: recortes en img/looks/ · prenda = id del perchero, para poder verla en 3D ---
+// --- Armá tu look: recortes en img/looks/ · prenda = de qué prenda es (id del perchero, o z y el id de la zapa). Si esa queda sin stock, sale de acá ---
 const LOOK = {
   arriba: [
     { tex: 'montealto', nombre: 'Camiseta Monte Alto', prenda: 'montealto' }, { tex: 'lastmarron', nombre: 'Suéter The Last Edition marrón', prenda: 'lastmarron' }, { tex: 'ochos', nombre: 'Suéter trenzado azul', prenda: 'ochos' }, { tex: 'madnegro', nombre: 'Remera Madness negra y beige', prenda: 'madness' }, { tex: 'cavalery', nombre: 'Remera Cavalery chocolate', prenda: 'cavalery' },
     { tex: 'remolino', nombre: 'Campera deportiva negra', prenda: 'remolino' }, { tex: 'poloblanco', nombre: 'Buzo medio cierre blanco', prenda: 'poloblanco' }, { tex: 'stered', nombre: 'Remera St-Ered' }, { tex: 'ambling', nombre: 'Chomba Ambling negra', prenda: 'ambling' }, { tex: 'lastnegro', nombre: 'Suéter The Last Edition negro', prenda: 'lastmarron' },
   ],
   abajo: [{ tex: 'p-azul', nombre: 'Jean baggy azul' }, { tex: 'bermuda', nombre: 'Bermuda mom de jean', prenda: 'bermuda' }, { tex: 'p-gris', nombre: 'Jean gris' }, { tex: 'sastrero', nombre: 'Baggy sastrero negro', prenda: 'sastrero' }, { tex: 'p-claro', nombre: 'Jean gris claro' }],
-  zapas: [{ tex: 'z-negra', nombre: 'Vans negras y grises' }, { tex: 'z-crema', nombre: 'Vans crema' }, { tex: 'z-blanca', nombre: 'Vans blancas y grises' }, { tex: 'z-total', nombre: 'Vans total black' }, { tex: 'z-nude', nombre: 'Vans nude' }],
+  zapas: [{ tex: 'z-negra', nombre: 'Vans negras y grises', prenda: 'z123' }, { tex: 'z-crema', nombre: 'Vans crema', prenda: 'z148' }, { tex: 'z-blanca', nombre: 'Vans blancas y grises', prenda: 'z163' }, { tex: 'z-total', nombre: 'Vans total black', prenda: 'z192' }, { tex: 'z-nude', nombre: 'Vans nude', prenda: 'z334' }],
 };
 
 // --- Horario (para "Abierto ahora"). 1 = lunes ... 6 = sábado, 0 = domingo ---

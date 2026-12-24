@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" data-ropa="/empilchados-ropa/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,6 +22,7 @@
 <link rel="preload" href="librerias/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="librerias/lenis.css">
 <link rel="stylesheet" href="estilos.css">
+<link rel="modulepreload" href="catalogo.js">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"Empilchados","description":"Ropa urbana y zapatillas","telephone":"+5492983655248",
  "address":{"@type":"PostalAddress","streetAddress":"Colón 542","addressLocality":"Tres Arroyos","addressRegion":"Buenos Aires","addressCountry":"AR"},
@@ -35,6 +36,8 @@
     try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
     var mov = ok && window.CSS && CSS.supports('height', '1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('quieta');
     h.classList.add(mov ? 'mov' : 'quieta');
+    // data-ropa = carpeta con la ropa que el local maneja desde el celular (vacío: solo la de prendas.js)
+    if (h.dataset.ropa) window.CATALOGO = fetch(h.dataset.ropa + 'catalogo.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
     if (mov) { h.classList.add('cargando'); var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '3d/perchero.min.js'; document.head.appendChild(l); }
   })();
 </script>
@@ -60,7 +63,7 @@
 <!-- EL PERCHERO: queda fijo mientras se baja; cada tramo de scroll trae una prenda al frente -->
 <section class="perchero" id="perchero" aria-label="El perchero">
   <div class="fijo">
-    <div class="escena"><canvas id="lienzo" role="img" aria-label="Un barral con doce prendas de Empilchados colgadas en perchas"></canvas></div>
+    <div class="escena"><canvas id="lienzo" role="img" aria-label="Un barral con prendas de Empilchados colgadas en perchas"></canvas></div>
     <h1 class="lema">Tu <span>estilo</span> bien marcado<small>Ropa urbana y zapatillas en Tres Arroyos</small></h1>
     <div class="hueco"></div>
     <div class="ficha" aria-live="polite"><p class="f-nombre"></p><p class="f-dato"></p></div>
@@ -139,7 +142,7 @@
     <div class="d-precio"></div>
     <div class="etiquetas" role="group" aria-label="Color"></div>
     <div class="d-talles"></div>
-    <div class="d-botones"><button class="boton d-guardar" type="button">Guardar en la bolsa</button><button class="boton d-verbolsa" type="button" hidden>Ver la bolsa</button></div>
+    <div class="d-botones"><button class="boton d-guardar" type="button">Guardar en la bolsa</button><a class="boton d-avisar" target="_blank" rel="noopener" hidden>Preguntar si vuelve a entrar</a><button class="boton d-verbolsa" type="button" hidden>Ver la bolsa</button></div>
     <p class="d-consulta"><a class="enlace d-wsp" target="_blank" rel="noopener">Preguntar por WhatsApp</a></p>
   </div>
 </div>
@@ -156,6 +159,7 @@
 <script src="librerias/lenis.min.js" defer></script>
 <script src="3d/mallas.js" defer></script>
 <script src="prendas.js" defer></script>
+<script src="nuevas.js" defer></script>
 <script src="app.js" type="module"></script>
 </body>
 </html>
