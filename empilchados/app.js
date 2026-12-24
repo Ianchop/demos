@@ -190,7 +190,7 @@ function manejarHero() {
 }
 const FRASES = [`${CUOTAS} cuotas sin interés`, `${DESCUENTO}\u00a0% menos en efectivo o por transferencia`, 'Envíos a todo el país', 'Colón 542, Tres Arroyos'];
 $('.cinta div').innerHTML = Array.from({ length: MOV ? 5 : 1 }, () => FRASES.map((f) => `<span>${f}</span>`).join('')).join('');
-$('.f-ver').onclick = () => abrir(LISTAS.perchero[actual]);
+$('.f-ver').addEventListener('click', () => { const t = $('.filtros [data-g=todo]'); if (t.getAttribute('aria-pressed') !== 'true') t.click(); });      // va a la tienda con todas las prendas a la vista; la prenda del perchero se abre tocándola
 R.perchero.slice(0, N).forEach((p, i) => { const li = crea('li'), b = crea('button', '', `${p.nombre}, ${p.sin ? 'sin stock' : p.precio ? pesos(p.precio) : 'precio por WhatsApp'}`); b.type = 'button'; b.onfocus = () => MOV && lenis && !det && irYa(yDe(i)); b.onclick = () => abrir(p.id); li.append(b); $('.lista').append(li); });
 
 // ---------- armá tu look ----------
