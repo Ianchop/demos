@@ -33,6 +33,12 @@ function conEstado(c, e = {}) {
   r.oculta = !!e.oculta; return r;
 }
 
+// los datos del objeto 3D de una zapa (puntos, triángulos y medidas en cm). Si algo no cierra, esa zapa se muestra con su foto
+function mallaZapa(m) {
+  const entero = (x) => Number.isInteger(x) && x > 0 && x < 65536, tres = (l) => Array.isArray(l) && l.length === 3 && l.every((x) => Number.isFinite(x) && Math.abs(x) < 40);
+  if (!m || ![m.v, m.t, m.l].every(entero) || !tres(m.min) || !tres(m.max) || !m.max.every((x, i) => x - m.min[i] > 2)) return null;
+  return { v: m.v, t: m.t, l: m.l, min: m.min, max: m.max, punta: m.punta === -1 ? -1 : 1 };
+}
 // una prenda cargada desde el celular, revisada campo por campo
 function delLocal(q, raiz) {
   const f = q && q.ficha; if (!f || !IDE.test(q.id || '')) return null;
@@ -42,7 +48,7 @@ function delLocal(q, raiz) {
     c.colores = (Array.isArray(f.colores) ? f.colores : []).filter((k) => k && IDE.test(k.tex || '')).map((k) => ({ nombre: limpio(k.nombre, 30) || 'Único color', tex: k.tex, muestra: Array.isArray(k.muestra) && k.muestra.length === 2 && k.muestra.every((m) => COLOR.test(m)) ? k.muestra : ['#888888', '#666666'] }));
     const m = q.malla; if (!c.colores.length || !m || !['min', 'max', 'en', 'ep'].every((k) => Array.isArray(m[k])) || !(m.v > 0) || !(m.t > 0)) return null;
     if (f.escala > .3 && f.escala < 1.5) c.escala = +f.escala; c.parte = q.parte === 'abajo' ? 'abajo' : 'arriba';
-  } else { c.foto = (Array.isArray(f.foto) ? f.foto : []).filter((x) => FOTO.test(x)); if (!c.foto.length) return null; }
+  } else { c.foto = (Array.isArray(f.foto) ? f.foto : []).filter((x) => FOTO.test(x)); if (!c.foto.length) return null; const d3 = q.clase === 'zapas' && mallaZapa(q.malla); if (d3) c.d3 = d3; }
   return c;
 }
 
